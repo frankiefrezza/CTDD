@@ -4,322 +4,575 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conti Trans - Driver Dispatch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --bg: #0a0f1d; 
-            --card: #161f33; 
-            --input: #0a0f1d; 
-            --accent: #3b82f6; 
-            --copy-btn: #3b82f6; 
-            --copy-hover: #2563eb;
-            --success: #22c55e; 
-            --clear-btn: #1e293b; 
-            --clear-hover: #334155;
-            --text: #f8fafc; 
-            --border: #2d3a54;
+        :root {
+            /* Clean Modern Light Theme */
+            --bg-base: #f8fafc;
+            --surface: #ffffff;
+            --surface-hover: #f1f5f9;
+            --border: #e2e8f0;
+            --border-focus: #3b82f6;
+            --ring-focus: rgba(59, 130, 246, 0.15);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --danger-hover: rgba(239, 68, 68, 0.1);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 8px;
+            --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
         }
-        body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
-            background: var(--bg); 
-            color: var(--text); 
-            margin: 0; 
-            padding: 20px; 
-            display: flex; 
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            display: flex;
             flex-direction: column;
-            align-items: center; 
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        header { text-align: center; margin-bottom: 30px; }
-        .brand-main {
-            display: block;
-            letter-spacing: 5px;
-            font-weight: 900;
-            font-size: 52px;
-            text-transform: uppercase;
-            background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-        .brand-sub {
-            display: block;
-            letter-spacing: 3px;
-            font-weight: 600;
-            font-size: 16px;
-            color: #94a3b8;
-            text-transform: uppercase;
-            margin-top: 8px;
+        /* Typography & Header */
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            animation: fadeInDown 0.6s ease-out;
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .app-container { 
-            width: 1200px; 
-            background: var(--card); 
-            border-radius: 16px; 
-            padding: 40px; 
-            box-shadow: 0 25px 60px rgba(0,0,0,0.6); 
-            border: 1px solid var(--border); 
+        .header-logo {
+            height: 250px; /* Increased the logo size here */
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        /* Layout Containers */
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            animation: fadeIn 0.8s ease-out;
         }
 
         .alignment-engine {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 30px 0;
-            margin-bottom: 25px;
+            grid-template-columns: 1fr 450px;
+            gap: 32px;
+            align-items: start;
         }
 
-        .side-panel { display: flex; flex-direction: column; }
-        
-        label { 
-            display: block; 
-            font-size: 11px; 
-            font-weight: 800; 
-            text-transform: uppercase; 
-            color: #64748b; 
-            margin-bottom: 6px; 
-            letter-spacing: 1px;
-        }
-        
-        select, input { 
-            width: 100%; 
-            background: var(--input); 
-            border: 1px solid var(--border); 
-            color: #fff; 
-            border-radius: 8px; 
-            padding: 11px; 
-            box-sizing: border-box; 
-            font-size: 13px; 
-            margin-bottom: 14px; 
-            text-transform: uppercase; 
-            outline: none;
+        /* Form Elements */
+        .form-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-subtle);
         }
 
-        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        
-        .dispatch-pane { 
-            background: #050810; 
-            border: 1px solid var(--border); 
-            border-radius: 10px; 
-            padding: 25px; 
-            flex-grow: 1;
+        .section-header {
             display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .dispatch-content { 
-            white-space: pre-wrap; 
-            font-family: 'Inter', -apple-system, sans-serif; 
-            font-size: 12pt; 
+        .section-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            margin-right: 12px;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
             font-weight: 500;
-            line-height: 1.5; 
-            color: #ffffff; 
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        select, input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+            outline: none;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        select:hover, input:hover {
+            border-color: #cbd5e1;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px var(--ring-focus);
+            background: #ffffff;
+        }
+
+        optgroup {
+            background: var(--surface);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        option {
+            background: var(--surface);
+            color: var(--text-main);
+            font-weight: 400;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Dispatch Preview Pane */
+        .preview-container {
+            position: sticky;
+            top: 40px;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-subtle);
+            overflow: hidden;
+        }
+
+        .preview-header {
+            background: var(--bg-base);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .preview-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .dispatch-pane {
+            padding: 24px;
+            background: #f8fafc;
+            min-height: 400px;
+        }
+
+        .dispatch-content {
+            white-space: pre-wrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #1e293b;
             width: 100%;
         }
 
-        .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-
-        .action-btn { 
-            width: 100%; 
-            padding: 18px; 
-            font-size: 15px; 
-            border: none; 
-            border-radius: 8px; 
-            font-weight: 800; 
-            text-transform: uppercase;
-            cursor: pointer; 
-            transition: all 0.3s ease; 
+        /* Buttons */
+        .controls-section {
+            padding: 24px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 16px;
         }
 
-        .copy-btn { background: var(--copy-btn); color: #fff; }
-        .copy-btn:hover { background: var(--copy-hover); transform: translateY(-2px); }
-        .copy-btn.copied { background: var(--success); }
-        
-        .clear-btn { 
-            background: var(--clear-btn); 
-            color: #94a3b8; 
-            border: 1px solid var(--border); 
+        .action-btn {
+            padding: 12px 24px;
+            font-size: 14px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            border: none;
         }
-        .clear-btn:hover { background: var(--clear-hover); }
-        .clear-btn.active-clear { 
-            background: var(--success); 
-            color: #fff; 
+
+        .clear-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .clear-btn:hover {
+            background: var(--surface-hover);
+            border-color: #cbd5e1;
+        }
+
+        .clear-btn.active-clear {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
             border-color: var(--success);
         }
-        
-        footer { margin-top: 30px; color: #334155; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+
+        .copy-btn {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        footer {
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .alignment-engine {
+                grid-template-columns: 1fr;
+            }
+            .preview-container {
+                position: static;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .controls-section {
+                flex-direction: column;
+            }
+            .app-container {
+                padding: 0;
+            }
+            .form-section {
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <span class="brand-main">CONTI TRANS</span>
-    <span class="brand-sub">Driver Dispatch</span>
+    <img src="title_image.png" alt="Conti Trans Logo" class="header-logo">
 </header>
 
 <div class="app-container">
     <div class="alignment-engine">
+        
+        <!-- LEFT COLUMN: INPUTS -->
         <div class="side-panel">
-            <label>1. Select Unit & Driver</label>
-            <select id="unitSelect" onchange="updateDisplay()">
-                <option value="101 - CONTI TRANS">101 - CONTI TRANS</option>
-                <option value="103 - SMIL">103 - SMIL</option>
-                <option value="108 - GAGA">108 - GAGA</option>
-                <option value="218 - DUSTIN">218 - DUSTIN</option>
-                <option value="224 - HAMDO">224 - HAMDO</option>
-                <option value="247 - ETL">247 - ETL</option>
-                <option value="260 - VESO">260 - VESO</option>
-                <option value="289 - ALLAN">289 - ALLAN</option>
-                <option value="300 - SEFER">300 - SEFER</option>
-                <option value="310 - DALLAS">310 - DALLAS</option>
-                <option value="314 - LINDSEY">314 - LINDSEY</option>
-                <option value="316 - NEDJO">316 - NEDJO</option>
-                <option value="325 - DONTE">325 - DONTE</option>
-                <option value="327 - JON/BILL">327 - JON/BILL</option>
-                <option value="328 - DANYALE">328 - DANYALE</option>
-                <option value="339 - NICHOLAS">339 - NICHOLAS</option>
-                <option value="340 - STEVEN">340 - STEVEN</option>
-                <option value="341 - SLAVKO">341 - SLAVKO</option>
-                <option value="342 - BOJAN">342 - BOJAN</option>
-                <option value="343 - TSENE">343 - TSENE</option>
-                <option value="344A - JAMES">344A - JAMES</option>
-                <option value="344B - MICHAEL">344B - MICHAEL</option>
-                <option value="344 - MOHAMMAD ALI">344 - MOHAMMAD ALI</option>
-                <option value="345 - MAHAD">345 - MAHAD</option>
-                <option value="346 - LAMBE">346 - LAMBE</option>
-                <option value="347 - RASHID">347 - RASHID</option>
-                <option value="348 - NEBOJSA">348 - NEBOJSA</option>
-            </select>
-
-            <div class="row">
-                <div>
-                    <label>2A. Pick Up Registry</label>
-                    <select id="puRegistry" onchange="applyRegistry('pu')">
-                        <option value="">-- SELECT PU LOCATION --</option>
-                        <optgroup label="CHARLOTTE, NC">
-                            <option value="LUFTHANSA CARGO|4308 YORKMONT RD|CHARLOTTE, NC 28208">LUFTHANSA CLT</option>
-                            <option value="UNITED AIRLINES|3101 YORKMONT RD|CHARLOTTE, NC 28208">UNITED CLT</option>
-                            <option value="AMERICAN AIRLINES|4706 YORKMONT RD|CHARLOTTE, NC 28208">AMERICAN CLT</option>
-                            <option value="SOUTHWEST CARGO|4818 EXPRESS DR|CHARLOTTE, NC 28208">SOUTHWEST CLT</option>
-                        </optgroup>
-                        <optgroup label="NORTH CAROLINA (OTHER)">
-                            <option value="LUFTHANSA CARGO - RDU|1320 INTERNATIONAL DR|MORRISVILLE, NC 27560">LUFTHANSA RDU</option>
-                            <option value="AIR FRANCE - RDU|1035 CARGO DR|UNIT 1200|MORRISVILLE, NC 27623">AIR FRANCE RDU</option>
-                            <option value="US DUCT|1121 CORPORATION DR|ARCHDALE, NC 27263">US DUCT</option>
-                            <option value="PRECISION PART SYSTEMS|1035 W. NORTHWEST BLVD|WINSTON-SALEM, NC 27101">PRECISION WS</option>
-                            <option value="TE CONNECTIVITY|8000 PIEDMONT TRIAD PKWY|GREENSBORO, NC 27407">TE GREENSBORO</option>
-                        </optgroup>
-                        <optgroup label="SOUTH CAROLINA">
-                            <option value="PLASTIC OMNIUM , LLC.|871 VICTOR HILL RD.|GREER, SC 29651">PLASTIC OMNIUM GREER</option>
-                            <option value="ROBERT BOSCH LLC|100 EXCHANGE LOGISTICS PARK DRIVE|PIEDMONT, SC 29673">BOSCH PIEDMONT</option>
-                            <option value="ROBERT BOSCH LLC|1010 SCOTTS BRIDGE ROAD|ANDERSON, SC 29621">BOSCH ANDERSON</option>
-                            <option value="AMERICAN AIRLINES - GSP|2000 GSP DR|GREER, SC 29651">AMERICAN GSP</option>
-                            <option value="ZF TRANSMISSION - GC|2846 NORTH OLD LAURENS ROAD|GRAY COURT, SC 29645">ZF GC (OLD LAURENS)</option>
-                            <option value="ZF TRANSMISSIONS|452 OWINGS PARK BOULEVARD|GRAY COURT, SC 29645">ZF OWINGS PARK</option>
-                            <option value="CERULEAN AVIATION|3090 TRADE PORT DRIVE|GREER, SC 29651">CERULEAN GREER</option>
-                        </optgroup>
-                        <optgroup label="GEORGIA">
-                            <option value="UNITED AIRLINES|3400 N INNER LOOP RD|HAPEVILLE, GA 30354">UNITED ATL</option>
-                            <option value="KOREAN AIR|4500 ASR RD|BUILDING B|ATLANTA, GA 30320">KOREAN AIR ATL</option>
-                            <option value="TURKISH AIRLINES|4200 S CARGO DR|ATLANTA, GA 30320">TURKISH ATL</option>
-                            <option value="LUFTHANSA CARGO|4301 ASR RD|BUILDING A|ATLANTA, GA 30337">LUFTHANSA ATL</option>
-                            <option value="DELTA AIRLINES - ATL|1600 MH JACKSON SERVICE RD|BLDG B|ATLANTA, GA 30320">DELTA ATL</option>
-                        </optgroup>
-                    </select>
+            
+            <!-- SECTION 1 -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                    </div>
+                    <div class="section-title">Equipment Selection</div>
                 </div>
-                <div>
-                    <label>2B. Delivery Registry</label>
-                    <select id="delRegistry" onchange="applyRegistry('del')">
-                        <option value="">-- SELECT DEL LOCATION --</option>
-                        <optgroup label="CHARLOTTE, NC">
-                            <option value="LUFTHANSA CARGO|4308 YORKMONT RD|CHARLOTTE, NC 28208">LUFTHANSA CLT</option>
-                            <option value="UNITED AIRLINES|3101 YORKMONT RD|CHARLOTTE, NC 28208">UNITED CLT</option>
-                            <option value="AMERICAN AIRLINES|4706 YORKMONT RD|CHARLOTTE, NC 28208">AMERICAN CLT</option>
-                            <option value="SOUTHWEST CARGO|4818 EXPRESS DR|CHARLOTTE, NC 28208">SOUTHWEST CLT</option>
-                        </optgroup>
-                        <optgroup label="NORTH CAROLINA (OTHER)">
-                            <option value="LUFTHANSA CARGO - RDU|1320 INTERNATIONAL DR|MORRISVILLE, NC 27560">LUFTHANSA RDU</option>
-                            <option value="AIR FRANCE - RDU|1035 CARGO DR|UNIT 1200|MORRISVILLE, NC 27623">AIR FRANCE RDU</option>
-                            <option value="US DUCT|1121 CORPORATION DR|ARCHDALE, NC 27263">US DUCT</option>
-                            <option value="PRECISION PART SYSTEMS|1035 W. NORTHWEST BLVD|WINSTON-SALEM, NC 27101">PRECISION WS</option>
-                            <option value="TE CONNECTIVITY|8000 PIEDMONT TRIAD PKWY|GREENSBORO, NC 27407">TE GREENSBORO</option>
-                        </optgroup>
-                        <optgroup label="SOUTH CAROLINA">
-                            <option value="PLASTIC OMNIUM , LLC.|871 VICTOR HILL RD.|GREER, SC 29651">PLASTIC OMNIUM GREER</option>
-                            <option value="ROBERT BOSCH LLC|100 EXCHANGE LOGISTICS PARK DRIVE|PIEDMONT, SC 29673">BOSCH PIEDMONT</option>
-                            <option value="ROBERT BOSCH LLC|1010 SCOTTS BRIDGE ROAD|ANDERSON, SC 29621">BOSCH ANDERSON</option>
-                            <option value="AMERICAN AIRLINES - GSP|2000 GSP DR|GREER, SC 29651">AMERICAN GSP</option>
-                            <option value="ZF TRANSMISSION - GC|2846 NORTH OLD LAURENS ROAD|GRAY COURT, SC 29645">ZF GC (OLD LAURENS)</option>
-                            <option value="ZF TRANSMISSIONS|452 OWINGS PARK BOULEVARD|GRAY COURT, SC 29645">ZF OWINGS PARK</option>
-                            <option value="CERULEAN AVIATION|3090 TRADE PORT DRIVE|GREER, SC 29651">CERULEAN GREER</option>
-                        </optgroup>
-                        <optgroup label="GEORGIA">
-                            <option value="UNITED AIRLINES|3400 N INNER LOOP RD|HAPEVILLE, GA 30354">UNITED ATL</option>
-                            <option value="KOREAN AIR|4500 ASR RD|BUILDING B|ATLANTA, GA 30320">KOREAN AIR ATL</option>
-                            <option value="TURKISH AIRLINES|4200 S CARGO DR|ATLANTA, GA 30320">TURKISH ATL</option>
-                            <option value="LUFTHANSA CARGO|4301 ASR RD|BUILDING A|ATLANTA, GA 30337">LUFTHANSA ATL</option>
-                            <option value="DELTA AIRLINES - ATL|1600 MH JACKSON SERVICE RD|BLDG B|ATLANTA, GA 30320">DELTA ATL</option>
-                        </optgroup>
+                
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Select Unit & Driver</label>
+                    <select id="unitSelect" onchange="updateDisplay()">
+                        <option value="101 - CONTI TRANS">101 - CONTI TRANS</option>
+                        <option value="103 - SMIL">103 - SMIL</option>
+                        <option value="108 - GAGA">108 - GAGA</option>
+                        <option value="218 - DUSTIN">218 - DUSTIN</option>
+                        <option value="224 - HAMDO">224 - HAMDO</option>
+                        <option value="247 - ETL">247 - ETL</option>
+                        <option value="260 - VESO">260 - VESO</option>
+                        <option value="289 - ALLAN">289 - ALLAN</option>
+                        <option value="300 - SEFER">300 - SEFER</option>
+                        <option value="310 - DALLAS">310 - DALLAS</option>
+                        <option value="314 - LINDSEY">314 - LINDSEY</option>
+                        <option value="316 - NEDJO">316 - NEDJO</option>
+                        <option value="325 - DONTE">325 - DONTE</option>
+                        <option value="327 - JON/BILL">327 - JON/BILL</option>
+                        <option value="328 - DANYALE">328 - DANYALE</option>
+                        <option value="339 - NICHOLAS">339 - NICHOLAS</option>
+                        <option value="340 - STEVEN">340 - STEVEN</option>
+                        <option value="341 - SLAVKO">341 - SLAVKO</option>
+                        <option value="342 - BOJAN">342 - BOJAN</option>
+                        <option value="343 - TSENE">343 - TSENE</option>
+                        <option value="344A - JAMES">344A - JAMES</option>
+                        <option value="344B - MICHAEL">344B - MICHAEL</option>
+                        <option value="344 - MOHAMMAD ALI">344 - MOHAMMAD ALI</option>
+                        <option value="345 - MAHAD">345 - MAHAD</option>
+                        <option value="346 - LAMBE">346 - LAMBE</option>
+                        <option value="347 - RASHID">347 - RASHID</option>
+                        <option value="348 - NEBOJSA">348 - NEBOJSA</option>
                     </select>
                 </div>
             </div>
 
-            <label>Manual Addresses (| for new line)</label>
-            <input type="text" id="manualPU" placeholder="PU ADDRESS" oninput="updateDisplay()">
-            <input type="text" id="manualDel" placeholder="DEL ADDRESS" oninput="updateDisplay()">
+            <!-- SECTION 2 -->
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                    </div>
+                    <div class="section-title">Routing & Locations</div>
+                </div>
 
-            <label>3. Load Details</label>
-            <div class="row">
-                <input type="text" id="orderNum" placeholder="ORDER #" oninput="updateDisplay()">
-                <input type="text" id="puNum" placeholder="PU #" oninput="updateDisplay()">
-            </div>
-            <div class="row">
-                <input type="text" id="pcs" placeholder="PCS" oninput="updateDisplay()">
-                <input type="text" id="weight" placeholder="WT LBS" oninput="updateDisplay()">
-            </div>
-            <input type="text" id="dims" placeholder="DIMS (E.G. 404840)" oninput="formatDims(this); updateDisplay()">
+                <div class="row">
+                    <div class="input-group">
+                        <label>Pick Up Registry</label>
+                        <select id="puRegistry" onchange="applyRegistry('pu')">
+                            <option value="">-- SELECT PU LOCATION --</option>
+                            <optgroup label="CHARLOTTE, NC">
+                                <option value="LUFTHANSA CARGO|4308 YORKMONT RD|CHARLOTTE, NC 28208">LUFTHANSA CLT</option>
+                                <option value="UNITED AIRLINES|3101 YORKMONT RD|CHARLOTTE, NC 28208">UNITED CLT</option>
+                                <option value="AMERICAN AIRLINES|4706 YORKMONT RD|CHARLOTTE, NC 28208">AMERICAN CLT</option>
+                                <option value="SOUTHWEST CARGO|4818 EXPRESS DR|CHARLOTTE, NC 28208">SOUTHWEST CLT</option>
+                            </optgroup>
+                            <optgroup label="NORTH CAROLINA (OTHER)">
+                                <option value="LUFTHANSA CARGO - RDU|1320 INTERNATIONAL DR|MORRISVILLE, NC 27560">LUFTHANSA RDU</option>
+                                <option value="AIR FRANCE - RDU|1035 CARGO DR|UNIT 1200|MORRISVILLE, NC 27623">AIR FRANCE RDU</option>
+                                <option value="US DUCT|1121 CORPORATION DR|ARCHDALE, NC 27263">US DUCT</option>
+                                <option value="PRECISION PART SYSTEMS|1035 W. NORTHWEST BLVD|WINSTON-SALEM, NC 27101">PRECISION WS</option>
+                                <option value="TE CONNECTIVITY|8000 PIEDMONT TRIAD PKWY|GREENSBORO, NC 27407">TE GREENSBORO</option>
+                            </optgroup>
+                            <optgroup label="SOUTH CAROLINA">
+                                <option value="PLASTIC OMNIUM , LLC.|871 VICTOR HILL RD.|GREER, SC 29651">PLASTIC OMNIUM GREER</option>
+                                <option value="ROBERT BOSCH LLC|100 EXCHANGE LOGISTICS PARK DRIVE|PIEDMONT, SC 29673">BOSCH PIEDMONT</option>
+                                <option value="ROBERT BOSCH LLC|1010 SCOTTS BRIDGE ROAD|ANDERSON, SC 29621">BOSCH ANDERSON</option>
+                                <option value="AMERICAN AIRLINES - GSP|2000 GSP DR|GREER, SC 29651">AMERICAN GSP</option>
+                                <option value="ZF TRANSMISSION - GC|2846 NORTH OLD LAURENS ROAD|GRAY COURT, SC 29645">ZF GC (OLD LAURENS)</option>
+                                <option value="ZF TRANSMISSIONS|452 OWINGS PARK BOULEVARD|GRAY COURT, SC 29645">ZF OWINGS PARK</option>
+                                <option value="CERULEAN AVIATION|3090 TRADE PORT DRIVE|GREER, SC 29651">CERULEAN GREER</option>
+                                <option value="MAGNA MIRRORS GREER|1150 S. DANZLER RD|DUNCAN, SC 29334">MAGNA MIRRORS DUNCAN</option>
+                            </optgroup>
+                            <optgroup label="GEORGIA">
+                                <option value="UNITED AIRLINES|3400 N INNER LOOP RD|HAPEVILLE, GA 30354">UNITED ATL</option>
+                                <option value="KOREAN AIR|4500 ASR RD|BUILDING B|ATLANTA, GA 30320">KOREAN AIR ATL</option>
+                                <option value="TURKISH AIRLINES|4200 S CARGO DR|ATLANTA, GA 30320">TURKISH ATL</option>
+                                <option value="LUFTHANSA CARGO|4301 ASR RD|BUILDING A|ATLANTA, GA 30337">LUFTHANSA ATL</option>
+                                <option value="DELTA AIRLINES - ATL|1600 MH JACKSON SERVICE RD|BLDG B|ATLANTA, GA 30320">DELTA ATL</option>
+                                <option value="SK ATL CARGO|4200 S CARGO DR|ATLANTA, GA 30320">SK ATL CARGO</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Delivery Registry</label>
+                        <select id="delRegistry" onchange="applyRegistry('del')">
+                            <option value="">-- SELECT DEL LOCATION --</option>
+                            <optgroup label="CHARLOTTE, NC">
+                                <option value="LUFTHANSA CARGO|4308 YORKMONT RD|CHARLOTTE, NC 28208">LUFTHANSA CLT</option>
+                                <option value="UNITED AIRLINES|3101 YORKMONT RD|CHARLOTTE, NC 28208">UNITED CLT</option>
+                                <option value="AMERICAN AIRLINES|4706 YORKMONT RD|CHARLOTTE, NC 28208">AMERICAN CLT</option>
+                                <option value="SOUTHWEST CARGO|4818 EXPRESS DR|CHARLOTTE, NC 28208">SOUTHWEST CLT</option>
+                            </optgroup>
+                            <optgroup label="NORTH CAROLINA (OTHER)">
+                                <option value="LUFTHANSA CARGO - RDU|1320 INTERNATIONAL DR|MORRISVILLE, NC 27560">LUFTHANSA RDU</option>
+                                <option value="AIR FRANCE - RDU|1035 CARGO DR|UNIT 1200|MORRISVILLE, NC 27623">AIR FRANCE RDU</option>
+                                <option value="US DUCT|1121 CORPORATION DR|ARCHDALE, NC 27263">US DUCT</option>
+                                <option value="PRECISION PART SYSTEMS|1035 W. NORTHWEST BLVD|WINSTON-SALEM, NC 27101">PRECISION WS</option>
+                                <option value="TE CONNECTIVITY|8000 PIEDMONT TRIAD PKWY|GREENSBORO, NC 27407">TE GREENSBORO</option>
+                            </optgroup>
+                            <optgroup label="SOUTH CAROLINA">
+                                <option value="PLASTIC OMNIUM , LLC.|871 VICTOR HILL RD.|GREER, SC 29651">PLASTIC OMNIUM GREER</option>
+                                <option value="ROBERT BOSCH LLC|100 EXCHANGE LOGISTICS PARK DRIVE|PIEDMONT, SC 29673">BOSCH PIEDMONT</option>
+                                <option value="ROBERT BOSCH LLC|1010 SCOTTS BRIDGE ROAD|ANDERSON, SC 29621">BOSCH ANDERSON</option>
+                                <option value="AMERICAN AIRLINES - GSP|2000 GSP DR|GREER, SC 29651">AMERICAN GSP</option>
+                                <option value="ZF TRANSMISSION - GC|2846 NORTH OLD LAURENS ROAD|GRAY COURT, SC 29645">ZF GC (OLD LAURENS)</option>
+                                <option value="ZF TRANSMISSIONS|452 OWINGS PARK BOULEVARD|GRAY COURT, SC 29645">ZF OWINGS PARK</option>
+                                <option value="CERULEAN AVIATION|3090 TRADE PORT DRIVE|GREER, SC 29651">CERULEAN GREER</option>
+                                <option value="MAGNA MIRRORS GREER|1150 S. DANZLER RD|DUNCAN, SC 29334">MAGNA MIRRORS DUNCAN</option>
+                            </optgroup>
+                            <optgroup label="GEORGIA">
+                                <option value="UNITED AIRLINES|3400 N INNER LOOP RD|HAPEVILLE, GA 30354">UNITED ATL</option>
+                                <option value="KOREAN AIR|4500 ASR RD|BUILDING B|ATLANTA, GA 30320">KOREAN AIR ATL</option>
+                                <option value="TURKISH AIRLINES|4200 S CARGO DR|ATLANTA, GA 30320">TURKISH ATL</option>
+                                <option value="LUFTHANSA CARGO|4301 ASR RD|BUILDING A|ATLANTA, GA 30337">LUFTHANSA ATL</option>
+                                <option value="DELTA AIRLINES - ATL|1600 MH JACKSON SERVICE RD|BLDG B|ATLANTA, GA 30320">DELTA ATL</option>
+                                <option value="SK ATL CARGO|4200 S CARGO DR|ATLANTA, GA 30320">SK ATL CARGO</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
 
-            <div class="row">
-                <div><label>PU Date/Time</label><input type="text" id="puTime" value="ASAP" onfocus="handleFocus(this, 'ASAP')" onblur="handleBlur(this, 'ASAP')" oninput="updateDisplay()"></div>
-                <div><label>Del Date/Time</label><input type="text" id="delTime" value="TBD" onfocus="handleFocus(this, 'TBD')" onblur="handleBlur(this, 'TBD')" oninput="updateDisplay()"></div>
+                <label>Manual Addresses <span style="text-transform:none; font-weight:400; color:var(--text-muted);">(Use | for new line)</span></label>
+                <div class="row">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <input type="text" id="manualPU" placeholder="Enter PU Address" oninput="updateDisplay()">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <input type="text" id="manualDel" placeholder="Enter DEL Address" oninput="updateDisplay()">
+                    </div>
+                </div>
             </div>
-            <div class="row">
-                <div><label>Miles</label><input type="text" id="miles" value="0" oninput="updateDisplay()"></div>
-                <div><label>Rate</label><input type="text" id="rate" value="0" oninput="updateDisplay()"></div>
+
+            <!-- SECTION 3 -->
+            <div class="form-section" style="margin-bottom: 0;">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <div class="section-title">Load Details</div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Order Numbers</label>
+                        <input type="text" id="orderNum" placeholder="Order #" oninput="updateDisplay()" style="margin-bottom: 12px;">
+                        <input type="text" id="puNum" placeholder="PU #" oninput="updateDisplay()">
+                    </div>
+                    <div class="input-group">
+                        <label>Dimensions & Weight</label>
+                        <div class="row" style="margin-bottom: 12px; gap:12px;">
+                            <input type="text" id="pcs" placeholder="PCS" oninput="updateDisplay()">
+                            <input type="text" id="weight" placeholder="WT (LBS)" oninput="updateDisplay()">
+                        </div>
+                        <input type="text" id="dims" placeholder="DIMS (E.G. 120X48X48)" oninput="formatDimsInput(this); updateDisplay()" onblur="formatDimsBlur(this); updateDisplay()">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="input-group">
+                        <label>PU Date/Time</label>
+                        <input type="text" id="puTime" placeholder="ASAP" oninput="updateDisplay()">
+                    </div>
+                    <div class="input-group">
+                        <label>Del Date/Time</label>
+                        <input type="text" id="delTime" placeholder="TBD" oninput="updateDisplay()">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label>Miles</label>
+                        <input type="text" id="miles" placeholder="0" oninput="updateDisplay()">
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label>Rate ($)</label>
+                        <input type="text" id="rate" placeholder="0" oninput="updateDisplay()">
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="side-panel">
-            <label>Driver Dispatch Preview</label>
+        <!-- RIGHT COLUMN: OUTPUT -->
+        <div class="preview-container">
+            <div class="preview-header">
+                <div class="preview-title">Live Dispatch Preview</div>
+                <div class="status-dot"></div>
+            </div>
+            
             <div class="dispatch-pane">
                 <div id="dispatchOutput" class="dispatch-content"></div>
             </div>
-        </div>
-    </div>
 
-    <div class="button-row">
-        <button id="clearBtn" class="action-btn clear-btn" onclick="clearFields()">Clear All Fields</button>
-        <button id="copyBtn" class="action-btn copy-btn" onclick="copyDispatch()">COPY</button>
+            <!-- CONTROLS -->
+            <div class="controls-section">
+                <button id="clearBtn" class="action-btn clear-btn" onclick="clearFields()">
+                    Clear Fields
+                </button>
+                <button id="copyBtn" class="action-btn copy-btn" onclick="copyDispatch()">
+                    <svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy Dispatch
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
-<footer>VERSION 6.1 - CONTI TRANS CORE</footer>
+<footer>VERSION 6.7 - CONTI TRANS CORE</footer>
 
 <script>
-    function formatDims(input) {
-        let val = input.value.replace(/\D/g, '');
-        if (val.length === 6) {
-            input.value = val.slice(0,2) + 'X' + val.slice(2,4) + 'X' + val.slice(4,6);
+    function formatDimsInput(input) {
+        // While typing, only convert letters to uppercase so 'x' cleanly becomes 'X'
+        input.value = input.value.toUpperCase();
+    }
+
+    function formatDimsBlur(input) {
+        // If the user clicks away and there are exactly 6 digits, format it (e.g. 484848 -> 48X48X48)
+        if (/^\d{6}$/.test(input.value)) {
+            input.value = input.value.slice(0,2) + 'X' + input.value.slice(2,4) + 'X' + input.value.slice(4,6);
         }
-    }
-
-    function handleFocus(input, defaultVal) {
-        if (input.value === defaultVal) input.value = "";
-    }
-
-    function handleBlur(input, defaultVal) {
-        if (input.value === "") input.value = defaultVal;
     }
 
     function applyRegistry(type) {
@@ -330,8 +583,8 @@
 
     function updateDisplay() {
         const unit = document.getElementById('unitSelect').value;
-        const puTime = document.getElementById('puTime').value;
-        const delTime = document.getElementById('delTime').value;
+        const puTime = document.getElementById('puTime').value || "ASAP";
+        const delTime = document.getElementById('delTime').value || "TBD";
         
         const formatAddr = (id) => {
             const val = document.getElementById(id).value;
@@ -354,30 +607,26 @@ PCS: ${document.getElementById('pcs').value || "N/A"}
 WT/LBS: ${document.getElementById('weight').value || "N/A"}
 DIMS: ${document.getElementById('dims').value || "N/A"}
 
-MILES: ${document.getElementById('miles').value}
-RATE: $${document.getElementById('rate').value}`;
+MILES: ${document.getElementById('miles').value || "0"}
+RATE: $${document.getElementById('rate').value || "0"}`;
 
         document.getElementById('dispatchOutput').innerText = output;
     }
 
     function clearFields() {
         const btn = document.getElementById('clearBtn');
-        const ids = ['manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate'];
+        const ids = ['manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
         ids.forEach(id => {
-            const el = document.getElementById(id);
-            if (id === 'miles' || id === 'rate') el.value = '0';
-            else el.value = '';
+            document.getElementById(id).value = '';
         });
-        document.getElementById('puTime').value = 'ASAP';
-        document.getElementById('delTime').value = 'TBD';
         document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
         updateDisplay();
 
         btn.classList.add('active-clear');
-        btn.innerText = "FIELDS CLEARED!";
+        btn.innerText = "Cleared!";
         setTimeout(() => {
             btn.classList.remove('active-clear');
-            btn.innerText = "Clear All Fields";
+            btn.innerText = "Clear Fields";
         }, 2000);
     }
 
@@ -385,10 +634,10 @@ RATE: $${document.getElementById('rate').value}`;
         const btn = document.getElementById('copyBtn');
         navigator.clipboard.writeText(document.getElementById('dispatchOutput').innerText);
         btn.classList.add('copied');
-        btn.innerText = "COPIED!";
+        btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`;
         setTimeout(() => {
             btn.classList.remove('copied');
-            btn.innerText = "COPY";
+            btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy Dispatch`;
         }, 2000);
     }
     updateDisplay();
