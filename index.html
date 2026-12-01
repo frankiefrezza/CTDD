@@ -1349,6 +1349,86 @@
             background: var(--danger-soft);
         }
 
+        .edit-mode-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--amber-soft);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #92400e;
+            border-radius: var(--radius-md);
+            padding: 11px 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow-card);
+        }
+
+        .edit-mode-banner.active {
+            display: flex;
+        }
+
+        .confirm-message {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-main);
+            margin-bottom: 18px;
+        }
+
+        .confirm-detail-box {
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            white-space: pre-line;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-confirm-cancel {
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-confirm-cancel:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+        }
+
+        .btn-confirm-danger {
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: var(--danger);
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.25);
+            transition: all 0.15s ease;
+        }
+
+        .btn-confirm-danger:hover {
+            background: #dc2626;
+        }
+
         .empty-state {
             text-align: center;
             padding: 42px 20px;
@@ -1519,6 +1599,24 @@
     </div>
 </div>
 
+<!-- ==================== ACTION CONFIRMATION MODAL ==================== -->
+<div id="confirmModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeConfirmModal()">
+    <div class="modal-card" style="max-width: 420px;">
+        <div class="modal-header">
+            <div id="confirmModalTitle" class="modal-title">Confirm Action</div>
+            <button type="button" class="modal-close" onclick="closeConfirmModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="confirmModalMessage" class="confirm-message"></div>
+            <div id="confirmModalDetail" class="confirm-detail-box" style="display:none;"></div>
+            <div class="confirm-actions">
+                <button type="button" class="btn-confirm-cancel" onclick="closeConfirmModal()">Cancel</button>
+                <button type="button" id="confirmModalActionBtn" class="btn-confirm-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ==================== TOP NAVIGATION BAR (3-ZONE BALANCED) ==================== -->
 <header id="appTopBar" class="top-bar">
     <div class="brand-zone">
@@ -1568,6 +1666,10 @@
 
     <!-- ==================== VIEW 1: DISPATCH BUILDER ==================== -->
     <div id="viewBuilder" class="view-panel active">
+        <div id="editModeBanner" class="edit-mode-banner">
+            <span id="editModeText">Editing existing history entry — saving updates this entry in place.</span>
+            <button type="button" class="btn-sm" onclick="cancelEditMode()">Cancel Edit</button>
+        </div>
         <div class="alignment-engine">
             
             <!-- LEFT COLUMN: STRUCTURED WORKFLOW -->
@@ -1948,6 +2050,9 @@
     let cloudConnected = false;
     let breakdownMode = 'week'; // 'week' | 'month' | 'year'
     const manualGroupExpanded = {};
+    let editingEntryId = null;
+    let editingEntryOriginalTimestamp = null;
+    let pendingConfirmCallback = null;
 
     const LOCATION_REGISTRY = [
         {
@@ -2759,7 +2864,37 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('dispatchOutput').innerText = output;
     }
 
+    function updateEditBannerUI() {
+        const banner = document.getElementById('editModeBanner');
+        const textEl = document.getElementById('editModeText');
+        const copyBtn = document.getElementById('copyBtn');
+        if (!banner || !copyBtn) return;
+
+        if (editingEntryId) {
+            const target = dispatchRecords.find(x => x.id === editingEntryId);
+            const refLabel = target ? `${target.unit}${target.orderNum ? ' · ORD ' + target.orderNum : ''}` : 'entry';
+            if (textEl) {
+                textEl.textContent = `Editing existing entry (${refLabel}) — saving updates this entry in place without adding a new one.`;
+            }
+            banner.classList.add('active');
+            copyBtn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Copy &amp; Save Edit`;
+        } else {
+            banner.classList.remove('active');
+            copyBtn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy &amp; Log Load`;
+        }
+    }
+
+    function cancelEditMode() {
+        editingEntryId = null;
+        editingEntryOriginalTimestamp = null;
+        updateEditBannerUI();
+    }
+
     function clearFields() {
+        editingEntryId = null;
+        editingEntryOriginalTimestamp = null;
+        updateEditBannerUI();
+
         const btn = document.getElementById('clearBtn');
         const ids = ['manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
         ids.forEach(id => {
@@ -2798,21 +2933,36 @@ RATE: $${rawRate || "0"}`;
         const rate = parseNumber(document.getElementById('rate').value);
 
         const now = Date.now();
-        const recent = dispatchRecords[0];
-        const isQuickDuplicate = recent &&
-            (now - recent.timestamp < 120000) &&
-            recent.unit === unit &&
-            recent.orderNum === orderNum &&
-            recent.puAddr === puAddr &&
-            recent.delAddr === delAddr;
+        const isEditingExisting = Boolean(editingEntryId);
 
-        const docId = isQuickDuplicate
-            ? recent.id
-            : 'load_' + now + '_' + Math.random().toString(36).slice(2, 6);
+        let docId;
+        let entryTimestamp;
+        let isQuickDuplicate = false;
+
+        if (isEditingExisting) {
+            docId = editingEntryId;
+            entryTimestamp = editingEntryOriginalTimestamp || now;
+        } else {
+            const recent = dispatchRecords[0];
+            isQuickDuplicate = recent &&
+                (now - recent.timestamp < 120000) &&
+                recent.unit === unit &&
+                recent.orderNum === orderNum &&
+                recent.puAddr === puAddr &&
+                recent.delAddr === delAddr;
+
+            docId = isQuickDuplicate
+                ? recent.id
+                : 'load_' + now + '_' + Math.random().toString(36).slice(2, 6);
+            entryTimestamp = now;
+        }
+
+        const existingRecord = isEditingExisting ? dispatchRecords.find(x => x.id === docId) : null;
 
         const entry = {
             id: docId,
-            timestamp: now,
+            timestamp: entryTimestamp,
+            ...(isEditingExisting ? { updatedAt: now } : {}),
             unit,
             orderNum,
             puNum,
@@ -2826,14 +2976,26 @@ RATE: $${rawRate || "0"}`;
             miles,
             rate,
             dispatchText,
-            loggedBy: currentUsername || 'admin'
+            loggedBy: existingRecord?.loggedBy || currentUsername || 'admin',
+            ...(isEditingExisting ? { editedBy: currentUsername || 'admin' } : {})
         };
 
-        if (isQuickDuplicate) {
+        if (isEditingExisting) {
+            const idx = dispatchRecords.findIndex(x => x.id === docId);
+            if (idx !== -1) {
+                dispatchRecords[idx] = entry;
+            } else {
+                dispatchRecords.unshift(entry);
+            }
+            editingEntryId = null;
+            editingEntryOriginalTimestamp = null;
+            updateEditBannerUI();
+        } else if (isQuickDuplicate) {
             dispatchRecords[0] = entry;
         } else {
             dispatchRecords.unshift(entry);
         }
+
         writeLocalCache(dispatchRecords);
         updateHistoryBadge();
 
@@ -2856,6 +3018,7 @@ RATE: $${rawRate || "0"}`;
             updateDisplay();
         }
 
+        const wasEditing = shouldLog && Boolean(editingEntryId);
         const btn = document.getElementById('copyBtn');
         const text = document.getElementById('dispatchOutput').innerText;
 
@@ -2865,10 +3028,13 @@ RATE: $${rawRate || "0"}`;
 
         const showCopiedFeedback = () => {
             btn.classList.add('copied');
-            btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> ${shouldLog ? 'Copied & Logged!' : 'Copied!'}`;
+            const statusLabel = !shouldLog
+                ? 'Copied!'
+                : (wasEditing ? 'Copied & Updated!' : 'Copied & Logged!');
+            btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> ${statusLabel}`;
             setTimeout(() => {
                 btn.classList.remove('copied');
-                btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy &amp; Log Load`;
+                updateEditBannerUI();
             }, 1800);
         };
 
@@ -3173,7 +3339,8 @@ RATE: $${rawRate || "0"}`;
                         <td class="num rate-text">${formatCurrency(parseNumber(item.rate))}</td>
                         <td>
                             <div class="row-actions">
-                                <button type="button" class="mini-btn" onclick="loadEntryIntoBuilder('${escapeJsArg(item.id)}')" title="Load back into Dispatch Builder">Load</button>
+                                <button type="button" class="mini-btn" onclick="loadEntryIntoBuilder('${escapeJsArg(item.id)}')" title="Load into Builder as a new entry">Load</button>
+                                <button type="button" class="mini-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit this entry in place without adding a new one">Edit</button>
                                 <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy dispatch text">Copy</button>
                                 <button type="button" class="mini-btn del" onclick="deleteHistoryEntry('${escapeJsArg(item.id)}')" title="Delete entry">✕</button>
                             </div>
@@ -3229,10 +3396,7 @@ RATE: $${rawRate || "0"}`;
         renderHistory();
     }
 
-    function loadEntryIntoBuilder(id) {
-        const item = dispatchRecords.find(x => x.id === id);
-        if (!item) return;
-
+    function populateBuilderFromItem(item) {
         document.getElementById('unitSelect').value = item.unit;
         document.getElementById('orderNum').value = item.orderNum || '';
         document.getElementById('puNum').value = item.puNum || '';
@@ -3245,9 +3409,26 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('dims').value = item.dims || '';
         document.getElementById('miles').value = item.miles || '';
         document.getElementById('rate').value = item.rate || '';
-
         updateDisplay();
         switchTab('builder');
+    }
+
+    function loadEntryIntoBuilder(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+        editingEntryId = null;
+        editingEntryOriginalTimestamp = null;
+        updateEditBannerUI();
+        populateBuilderFromItem(item);
+    }
+
+    function editEntryInBuilder(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+        editingEntryId = item.id;
+        editingEntryOriginalTimestamp = item.timestamp;
+        updateEditBannerUI();
+        populateBuilderFromItem(item);
     }
 
     function copySavedEntry(id, btnEl) {
@@ -3266,7 +3447,46 @@ RATE: $${rawRate || "0"}`;
         });
     }
 
-    async function deleteHistoryEntry(id) {
+    function openConfirmModal({ title, message, detail = '', confirmLabel = 'Delete', onConfirm }) {
+        document.getElementById('confirmModalTitle').textContent = title;
+        document.getElementById('confirmModalMessage').textContent = message;
+
+        const detailEl = document.getElementById('confirmModalDetail');
+        if (detail) {
+            detailEl.textContent = detail;
+            detailEl.style.display = 'block';
+        } else {
+            detailEl.style.display = 'none';
+            detailEl.textContent = '';
+        }
+
+        const actionBtn = document.getElementById('confirmModalActionBtn');
+        actionBtn.textContent = confirmLabel;
+        pendingConfirmCallback = onConfirm;
+
+        document.getElementById('confirmModalBackdrop').classList.add('open');
+    }
+
+    function closeConfirmModal() {
+        document.getElementById('confirmModalBackdrop').classList.remove('open');
+        pendingConfirmCallback = null;
+    }
+
+    async function executeConfirmedAction() {
+        const fn = pendingConfirmCallback;
+        closeConfirmModal();
+        if (typeof fn === 'function') {
+            await fn();
+        }
+    }
+
+    async function performDeleteHistoryEntry(id) {
+        if (editingEntryId === id) {
+            editingEntryId = null;
+            editingEntryOriginalTimestamp = null;
+            updateEditBannerUI();
+        }
+
         dispatchRecords = dispatchRecords.filter(item => item.id !== id);
         writeLocalCache(dispatchRecords);
         updateHistoryBadge();
@@ -3282,23 +3502,25 @@ RATE: $${rawRate || "0"}`;
         }
     }
 
-    let clearConfirmTimer = null;
-    async function clearAllHistory() {
-        const btn = document.getElementById('clearHistoryBtn');
-        const resetBtnLabel = () => {
-            btn.dataset.confirm = 'false';
-            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Clear History`;
-        };
+    function deleteHistoryEntry(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        const routeSummary = item
+            ? `${item.unit}\n${summarizeStop(item.puAddr)} → ${summarizeStop(item.delAddr)}\n${formatCurrency(parseNumber(item.rate))} · ${parseNumber(item.miles).toLocaleString('en-US')} mi`
+            : '';
 
-        if (btn.dataset.confirm !== 'true') {
-            btn.dataset.confirm = 'true';
-            btn.textContent = 'Click again to confirm';
-            clearConfirmTimer = setTimeout(resetBtnLabel, 3000);
-            return;
-        }
+        openConfirmModal({
+            title: 'Delete Dispatch Entry?',
+            message: 'Are you sure you want to permanently remove this entry from history?',
+            detail: routeSummary,
+            confirmLabel: 'Delete Entry',
+            onConfirm: () => performDeleteHistoryEntry(id)
+        });
+    }
 
-        clearTimeout(clearConfirmTimer);
-        resetBtnLabel();
+    async function performClearAllHistory() {
+        editingEntryId = null;
+        editingEntryOriginalTimestamp = null;
+        updateEditBannerUI();
 
         const toDelete = [...dispatchRecords];
         dispatchRecords = [];
@@ -3320,6 +3542,16 @@ RATE: $${rawRate || "0"}`;
             console.error('Clear history failed:', err);
             setCloudStatus('cloud-error', 'Clear Failed');
         }
+    }
+
+    function clearAllHistory() {
+        if (!dispatchRecords.length) return;
+        openConfirmModal({
+            title: 'Clear All Dispatch History?',
+            message: `This will permanently delete all ${dispatchRecords.length} logged ${dispatchRecords.length === 1 ? 'entry' : 'entries'} across all drivers and periods. This action cannot be undone.`,
+            confirmLabel: 'Clear All History',
+            onConfirm: performClearAllHistory
+        });
     }
 
     function downloadLoadsCSV(items, filename) {
@@ -3432,10 +3664,16 @@ RATE: $${rawRate || "0"}`;
         clearAllHistory,
         toggleDriverFilter,
         loadEntryIntoBuilder,
+        editEntryInBuilder,
+        cancelEditMode,
         copySavedEntry,
+        closeConfirmModal,
+        executeConfirmedAction,
         deleteHistoryEntry,
         syncLocalToCloud
     });
+
+    document.getElementById('confirmModalActionBtn').addEventListener('click', executeConfirmedAction);
 
     setupPinInputs();
     populateRegistries();
