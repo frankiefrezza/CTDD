@@ -233,6 +233,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 16px;
             padding-bottom: 11px;
             border-bottom: 1px solid var(--border);
@@ -241,6 +243,14 @@
         .section-header-left {
             display: flex;
             align-items: center;
+            gap: 8px;
+        }
+
+        .section-header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .section-icon {
@@ -251,7 +261,7 @@
             height: 28px;
             background: var(--primary-soft);
             border-radius: var(--radius-sm);
-            margin-right: 10px;
+            margin-right: 2px;
             color: var(--primary);
         }
 
@@ -263,7 +273,7 @@
         }
 
         .section-hint {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
             font-weight: 500;
         }
@@ -678,14 +688,14 @@
         .filter-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .filter-group select {
             width: auto;
-            min-width: 190px;
-            padding: 8px 34px 8px 12px;
+            min-width: 155px;
+            padding: 8px 32px 8px 11px;
             font-size: 13px;
         }
 
@@ -700,7 +710,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 8px 12px;
+            padding: 7px 12px;
             font-size: 12.5px;
             font-weight: 600;
             border-radius: var(--radius-sm);
@@ -734,6 +744,127 @@
         .btn-sm.danger:hover {
             background: var(--danger-soft);
             border-color: var(--danger);
+        }
+
+        /* Segmented Breakdown Switcher (Weeks / Months / Years) */
+        .breakdown-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: var(--surface-sub);
+            padding: 3px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .breakdown-btn {
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .breakdown-btn:hover {
+            color: var(--text-main);
+        }
+
+        .breakdown-btn.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Collapsible Period Group Cards */
+        .period-groups-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .period-group-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            overflow: hidden;
+        }
+
+        .period-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--surface-sub);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.12s ease;
+        }
+
+        .period-group-header:hover {
+            background: #f1f5f9;
+        }
+
+        .period-group-card:not(.collapsed) .period-group-header {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .period-title-cluster {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .period-chevron {
+            color: var(--text-muted);
+            transition: transform 0.16s ease;
+            flex-shrink: 0;
+        }
+
+        .period-group-card.collapsed .period-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .period-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .period-metrics-cluster {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .period-stat {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .period-stat.rate {
+            color: #059669;
+            font-weight: 700;
+        }
+
+        .period-stat.rpm {
+            color: var(--primary);
+        }
+
+        .period-group-body {
+            display: block;
+        }
+
+        .period-group-card.collapsed .period-group-body {
+            display: none;
         }
 
         .alert-banner {
@@ -1204,15 +1335,21 @@
         <!-- FILTER & EXPORT TOOLBAR -->
         <div class="history-toolbar">
             <div class="filter-group">
-                <select id="historyDriverFilter" onchange="renderHistory()">
+                <select id="historyDriverFilter" onchange="renderHistory()" title="Filter by Driver">
                     <option value="ALL">All Drivers &amp; Units</option>
                 </select>
-                <select id="historyDateFilter" onchange="renderHistory()">
-                    <option value="ALL">All Time</option>
-                    <option value="TODAY">Today</option>
-                    <option value="WEEK">Last 7 Days</option>
-                    <option value="MONTH">This Month</option>
+                <select id="historyYearFilter" onchange="onYearFilterChange()" title="Filter by Year">
+                    <option value="ALL">All Years</option>
                 </select>
+                <select id="historyMonthFilter" onchange="onMonthFilterChange()" title="Filter by Month">
+                    <option value="ALL">All Months</option>
+                </select>
+                <select id="historyWeekFilter" onchange="renderHistory()" title="Filter by Week">
+                    <option value="ALL">All Weeks</option>
+                </select>
+                <button type="button" id="resetFiltersBtn" class="btn-sm" style="display:none;" onclick="resetHistoryFilters()">
+                    Reset Filters
+                </button>
             </div>
             <div class="toolbar-actions">
                 <button type="button" id="syncLocalBtn" class="btn-sm primary-tint" style="display:none;" onclick="syncLocalToCloud()">
@@ -1221,7 +1358,7 @@
                 </button>
                 <button type="button" class="btn-sm" onclick="exportHistoryCSV()">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Export CSV
+                    Export Filtered CSV
                 </button>
                 <button type="button" id="clearHistoryBtn" class="btn-sm danger" onclick="clearAllHistory()">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
@@ -1239,7 +1376,7 @@
                     </div>
                     <div class="section-title">Driver Totals Breakdown</div>
                 </div>
-                <span class="section-hint">Click any driver row to filter loads below</span>
+                <span class="section-hint">Click any driver row to filter sections below</span>
             </div>
 
             <div class="table-wrap">
@@ -1259,41 +1396,36 @@
             </div>
         </div>
 
-        <!-- INDIVIDUAL LOGGED LOADS TABLE -->
+        <!-- GROUPED LOGGED DISPATCH HISTORY (WEEKS / MONTHS / YEARS) -->
         <div class="form-section" style="margin-bottom: 0;">
             <div class="section-header">
                 <div class="section-header-left">
                     <div class="section-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     </div>
                     <div class="section-title">Logged Dispatch History</div>
+                    <span id="filteredLogCount" class="section-hint">0 loads</span>
                 </div>
-                <span id="filteredLogCount" class="section-hint">0 loads</span>
+                <div class="section-header-right">
+                    <div class="breakdown-switch" role="group" aria-label="Group History By">
+                        <button type="button" id="modeWeekBtn" class="breakdown-btn active" onclick="setBreakdownMode('week')">Weeks</button>
+                        <button type="button" id="modeMonthBtn" class="breakdown-btn" onclick="setBreakdownMode('month')">Months</button>
+                        <button type="button" id="modeYearBtn" class="breakdown-btn" onclick="setBreakdownMode('year')">Years</button>
+                    </div>
+                    <button type="button" id="toggleAllGroupsBtn" class="btn-sm" onclick="toggleAllPeriodGroups()" style="display:none;">
+                        Expand All
+                    </button>
+                </div>
             </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Logged Date</th>
-                            <th>Unit &amp; Driver</th>
-                            <th>Order / PU #</th>
-                            <th>Route (PU → DEL)</th>
-                            <th class="num">Miles</th>
-                            <th class="num">Rate</th>
-                            <th style="text-align:right;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dispatchLogBody"></tbody>
-                </table>
-            </div>
+            <div id="groupedHistoryContainer" class="period-groups-stack"></div>
         </div>
 
     </div>
 
 </div>
 
-<footer>VERSION 8.3 · CONTI TRANS CORE · FIREBASE CLOUD SYNC</footer>
+<footer>VERSION 8.5 · CONTI TRANS CORE · FIREBASE CLOUD SYNC</footer>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -1326,6 +1458,8 @@
 
     let dispatchRecords = [];
     let cloudConnected = false;
+    let breakdownMode = 'week'; // 'week' | 'month' | 'year'
+    const manualGroupExpanded = {}; // tracks user open/close clicks per mode:groupKey
 
     const LOCATION_REGISTRY = [
         {
@@ -1372,6 +1506,68 @@
             ]
         }
     ];
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsArg(str) {
+        return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    /* ================= PERIOD KEY & LABEL HELPERS ================= */
+    function getYearInfo(ts) {
+        const d = new Date(ts);
+        const year = String(d.getFullYear());
+        return { key: year, label: year, sortTs: new Date(d.getFullYear(), 0, 1).getTime() };
+    }
+
+    function getMonthInfo(ts) {
+        const d = new Date(ts);
+        const y = d.getFullYear();
+        const m = d.getMonth();
+        const key = `${y}-${String(m + 1).padStart(2, '0')}`;
+        const label = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        return { key, label, yearKey: String(y), sortTs: new Date(y, m, 1).getTime() };
+    }
+
+    function getWeekInfo(ts) {
+        const d = new Date(ts);
+        const diffToMonday = (d.getDay() + 6) % 7; // Monday = 0 ... Sunday = 6
+        const start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - diffToMonday); // Monday start
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6); // Sunday end
+
+        const y = start.getFullYear();
+        const m = String(start.getMonth() + 1).padStart(2, '0');
+        const day = String(start.getDate()).padStart(2, '0');
+        const key = `${y}-${m}-${day}`;
+
+        const startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const endStr = end.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        const label = start.getFullYear() !== end.getFullYear()
+            ? `${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} – ${endStr}`
+            : `${startStr} – ${endStr}`;
+
+        const yearKeys = new Set([String(start.getFullYear()), String(end.getFullYear())]);
+        const monthKeys = new Set([
+            `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`,
+            `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}`
+        ]);
+
+        return { key, label, yearKeys, monthKeys, sortTs: start.getTime() };
+    }
+
+    function getPeriodInfo(ts, mode) {
+        if (mode === 'year') return getYearInfo(ts);
+        if (mode === 'month') return getMonthInfo(ts);
+        return getWeekInfo(ts);
+    }
 
     function setCloudStatus(state, label) {
         const pill = document.getElementById('cloudStatusPill');
@@ -1804,27 +2000,165 @@ RATE: $${rawRate || "0"}`;
         return `${lines[0]} (${lines[lines.length - 1]})`;
     }
 
+    /* ================= PERIOD DROPDOWNS & FILTERING ================= */
+    function refreshPeriodFilterOptions() {
+        const yearSel = document.getElementById('historyYearFilter');
+        const monthSel = document.getElementById('historyMonthFilter');
+        const weekSel = document.getElementById('historyWeekFilter');
+
+        const prevYear = yearSel.value || 'ALL';
+        const prevMonth = monthSel.value || 'ALL';
+        const prevWeek = weekSel.value || 'ALL';
+
+        const yearMap = new Map();
+        const monthMap = new Map();
+        const weekMap = new Map();
+
+        dispatchRecords.forEach(item => {
+            const yInfo = getYearInfo(item.timestamp);
+            if (!yearMap.has(yInfo.key)) yearMap.set(yInfo.key, yInfo);
+
+            const mInfo = getMonthInfo(item.timestamp);
+            if (prevYear === 'ALL' || mInfo.yearKey === prevYear) {
+                if (!monthMap.has(mInfo.key)) monthMap.set(mInfo.key, mInfo);
+            }
+
+            const wInfo = getWeekInfo(item.timestamp);
+            const matchesYear = prevYear === 'ALL' || wInfo.yearKeys.has(prevYear);
+            const matchesMonth = prevMonth === 'ALL' || wInfo.monthKeys.has(prevMonth);
+            if (matchesYear && matchesMonth) {
+                if (!weekMap.has(wInfo.key)) weekMap.set(wInfo.key, wInfo);
+            }
+        });
+
+        const years = Array.from(yearMap.values()).sort((a, b) => b.sortTs - a.sortTs);
+        yearSel.innerHTML = `<option value="ALL">All Years</option>` +
+            years.map(y => `<option value="${y.key}">${escapeHtml(y.label)}</option>`).join('');
+        yearSel.value = yearMap.has(prevYear) ? prevYear : 'ALL';
+
+        const months = Array.from(monthMap.values()).sort((a, b) => b.sortTs - a.sortTs);
+        monthSel.innerHTML = `<option value="ALL">All Months</option>` +
+            months.map(m => `<option value="${m.key}">${escapeHtml(m.label)}</option>`).join('');
+        monthSel.value = monthMap.has(prevMonth) ? prevMonth : 'ALL';
+
+        const weeks = Array.from(weekMap.values()).sort((a, b) => b.sortTs - a.sortTs);
+        weekSel.innerHTML = `<option value="ALL">All Weeks</option>` +
+            weeks.map(w => `<option value="${w.key}">${escapeHtml(w.label)}</option>`).join('');
+        weekSel.value = weekMap.has(prevWeek) ? prevWeek : 'ALL';
+    }
+
+    function onYearFilterChange() {
+        document.getElementById('historyMonthFilter').value = 'ALL';
+        document.getElementById('historyWeekFilter').value = 'ALL';
+        renderHistory();
+    }
+
+    function onMonthFilterChange() {
+        document.getElementById('historyWeekFilter').value = 'ALL';
+        renderHistory();
+    }
+
+    function resetHistoryFilters() {
+        document.getElementById('historyDriverFilter').value = 'ALL';
+        document.getElementById('historyYearFilter').value = 'ALL';
+        document.getElementById('historyMonthFilter').value = 'ALL';
+        document.getElementById('historyWeekFilter').value = 'ALL';
+        renderHistory();
+    }
+
+    function matchesPeriodFilters(item) {
+        const yearFilter = document.getElementById('historyYearFilter').value;
+        const monthFilter = document.getElementById('historyMonthFilter').value;
+        const weekFilter = document.getElementById('historyWeekFilter').value;
+
+        if (yearFilter !== 'ALL' && getYearInfo(item.timestamp).key !== yearFilter) return false;
+        if (monthFilter !== 'ALL' && getMonthInfo(item.timestamp).key !== monthFilter) return false;
+        if (weekFilter !== 'ALL' && getWeekInfo(item.timestamp).key !== weekFilter) return false;
+        return true;
+    }
+
     function getFilteredHistory() {
         const driverFilter = document.getElementById('historyDriverFilter').value;
-        const dateFilter = document.getElementById('historyDateFilter').value;
-
-        const now = new Date();
-        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        const sevenDaysAgo = now.getTime() - (7 * 24 * 60 * 60 * 1000);
-        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
         return dispatchRecords.filter(item => {
             if (driverFilter !== 'ALL' && item.unit !== driverFilter) return false;
-            if (dateFilter === 'TODAY' && item.timestamp < startOfToday) return false;
-            if (dateFilter === 'WEEK' && item.timestamp < sevenDaysAgo) return false;
-            if (dateFilter === 'MONTH' && item.timestamp < startOfMonth) return false;
-            return true;
+            return matchesPeriodFilters(item);
         });
     }
 
-    function renderHistory() {
+    function setBreakdownMode(mode) {
+        breakdownMode = mode;
+        document.getElementById('modeWeekBtn').classList.toggle('active', mode === 'week');
+        document.getElementById('modeMonthBtn').classList.toggle('active', mode === 'month');
+        document.getElementById('modeYearBtn').classList.toggle('active', mode === 'year');
+        renderHistory();
+    }
+
+    function buildPeriodGroups(items, mode) {
+        const map = new Map();
+        items.forEach(item => {
+            const info = getPeriodInfo(item.timestamp, mode);
+            if (!map.has(info.key)) {
+                map.set(info.key, {
+                    key: info.key,
+                    label: info.label,
+                    sortTs: info.sortTs,
+                    items: [],
+                    miles: 0,
+                    rate: 0
+                });
+            }
+            const grp = map.get(info.key);
+            grp.items.push(item);
+            grp.miles += parseNumber(item.miles);
+            grp.rate += parseNumber(item.rate);
+        });
+
+        const groups = Array.from(map.values()).sort((a, b) => b.sortTs - a.sortTs);
+        groups.forEach(g => g.items.sort((a, b) => b.timestamp - a.timestamp));
+        return groups;
+    }
+
+    function isGroupExpanded(mode, key, index) {
+        const stateKey = `${mode}:${key}`;
+        if (Object.prototype.hasOwnProperty.call(manualGroupExpanded, stateKey)) {
+            return manualGroupExpanded[stateKey];
+        }
+        return index < 2; // Keep the 2 most recent weeks/months/years open by default
+    }
+
+    function togglePeriodGroup(key) {
         const items = getFilteredHistory();
+        const groups = buildPeriodGroups(items, breakdownMode);
+        const idx = groups.findIndex(g => g.key === key);
+        const current = isGroupExpanded(breakdownMode, key, idx >= 0 ? idx : 0);
+        manualGroupExpanded[`${breakdownMode}:${key}`] = !current;
+        renderHistory();
+    }
+
+    function toggleAllPeriodGroups() {
+        const items = getFilteredHistory();
+        const groups = buildPeriodGroups(items, breakdownMode);
+        if (groups.length === 0) return;
+
+        const anyCollapsed = groups.some((g, idx) => !isGroupExpanded(breakdownMode, g.key, idx));
+        groups.forEach(g => {
+            manualGroupExpanded[`${breakdownMode}:${g.key}`] = anyCollapsed;
+        });
+        renderHistory();
+    }
+
+    function renderHistory() {
+        refreshPeriodFilterOptions();
+
         const driverFilter = document.getElementById('historyDriverFilter').value;
+        const yearFilter = document.getElementById('historyYearFilter').value;
+        const monthFilter = document.getElementById('historyMonthFilter').value;
+        const weekFilter = document.getElementById('historyWeekFilter').value;
+
+        const hasActiveFilter = driverFilter !== 'ALL' || yearFilter !== 'ALL' || monthFilter !== 'ALL' || weekFilter !== 'ALL';
+        document.getElementById('resetFiltersBtn').style.display = hasActiveFilter ? 'inline-flex' : 'none';
+
+        const items = getFilteredHistory();
 
         let totalMiles = 0;
         let totalRate = 0;
@@ -1839,21 +2173,10 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('kpiRate').textContent = formatCurrency(totalRate);
         document.getElementById('kpiRpm').textContent = formatCurrency(avgRpm);
 
-        const dateFilter = document.getElementById('historyDateFilter').value;
-        const now = new Date();
-        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        const sevenDaysAgo = now.getTime() - (7 * 24 * 60 * 60 * 1000);
-        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
-        const dateFilteredAllDrivers = dispatchRecords.filter(item => {
-            if (dateFilter === 'TODAY' && item.timestamp < startOfToday) return false;
-            if (dateFilter === 'WEEK' && item.timestamp < sevenDaysAgo) return false;
-            if (dateFilter === 'MONTH' && item.timestamp < startOfMonth) return false;
-            return true;
-        });
-
+        // Driver Totals Breakdown (filtered by Year/Month/Week)
+        const periodFilteredAllDrivers = dispatchRecords.filter(matchesPeriodFilters);
         const driverMap = {};
-        dateFilteredAllDrivers.forEach(item => {
+        periodFilteredAllDrivers.forEach(item => {
             if (!driverMap[item.unit]) {
                 driverMap[item.unit] = {
                     unit: item.unit,
@@ -1882,8 +2205,8 @@ RATE: $${rawRate || "0"}`;
                 const rpm = d.miles > 0 ? (d.rate / d.miles) : 0;
                 const isSelected = driverFilter === d.unit;
                 return `
-                    <tr class="driver-row ${isSelected ? 'selected-driver' : ''}" onclick="toggleDriverFilter('${d.unit.replace(/'/g, "\\'")}')">
-                        <td><span class="driver-pill">${d.unit}</span></td>
+                    <tr class="driver-row ${isSelected ? 'selected-driver' : ''}" onclick="toggleDriverFilter('${escapeJsArg(d.unit)}')">
+                        <td><span class="driver-pill">${escapeHtml(d.unit)}</span></td>
                         <td class="num"><span class="load-count-badge">${d.loads}</span></td>
                         <td class="num">${d.miles.toLocaleString('en-US')}</td>
                         <td class="num rate-text">${formatCurrency(d.rate)}</td>
@@ -1894,37 +2217,98 @@ RATE: $${rawRate || "0"}`;
             }).join('');
         }
 
-        document.getElementById('filteredLogCount').textContent = `${items.length} ${items.length === 1 ? 'load' : 'loads'}`;
-        const logBody = document.getElementById('dispatchLogBody');
+        // Grouped Sections (Weeks / Months / Years)
+        const groups = buildPeriodGroups(items, breakdownMode);
+        const modeUnitSingular = breakdownMode === 'week' ? 'Week' : (breakdownMode === 'month' ? 'Month' : 'Year');
+        const modeUnitPlural = breakdownMode === 'week' ? 'weeks' : (breakdownMode === 'month' ? 'months' : 'years');
 
-        if (items.length === 0) {
-            logBody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><strong>No loads match the current filter</strong>Try switching the driver or timeframe filter above.</div></td></tr>`;
+        document.getElementById('filteredLogCount').textContent = groups.length > 0
+            ? `· ${items.length} ${items.length === 1 ? 'load' : 'loads'} across ${groups.length} ${groups.length === 1 ? modeUnitSingular.toLowerCase() : modeUnitPlural}`
+            : '· 0 loads';
+
+        const toggleAllBtn = document.getElementById('toggleAllGroupsBtn');
+        if (groups.length > 1) {
+            toggleAllBtn.style.display = 'inline-flex';
+            const anyCollapsed = groups.some((g, idx) => !isGroupExpanded(breakdownMode, g.key, idx));
+            toggleAllBtn.textContent = anyCollapsed ? 'Expand All' : 'Collapse All';
         } else {
-            logBody.innerHTML = items.map(item => {
+            toggleAllBtn.style.display = 'none';
+        }
+
+        const container = document.getElementById('groupedHistoryContainer');
+        if (groups.length === 0) {
+            container.innerHTML = `<div class="empty-state"><strong>No loads match the current filter</strong>Try switching the driver, year, month, or week filter above.</div>`;
+            return;
+        }
+
+        container.innerHTML = groups.map((group, idx) => {
+            const expanded = isGroupExpanded(breakdownMode, group.key, idx);
+            const groupRpm = group.miles > 0 ? (group.rate / group.miles) : 0;
+
+            const rowsHtml = group.items.map(item => {
                 const refParts = [];
-                if (item.orderNum) refParts.push(`ORD: ${item.orderNum}`);
-                if (item.puNum) refParts.push(`PU: ${item.puNum}`);
+                if (item.orderNum) refParts.push(`ORD: ${escapeHtml(item.orderNum)}`);
+                if (item.puNum) refParts.push(`PU: ${escapeHtml(item.puNum)}`);
                 const refText = refParts.length ? refParts.join(' · ') : '---';
 
                 return `
                     <tr>
                         <td style="white-space:nowrap; color:var(--text-muted); font-size:12px;">${formatShortDate(item.timestamp)}</td>
-                        <td style="font-weight:600; white-space:nowrap;">${item.unit}</td>
+                        <td style="font-weight:600; white-space:nowrap;">${escapeHtml(item.unit)}</td>
                         <td style="font-family:'JetBrains Mono', monospace; font-size:12px;">${refText}</td>
-                        <td class="route-cell">${summarizeStop(item.puAddr)}<span class="route-arrow">→</span>${summarizeStop(item.delAddr)}</td>
+                        <td class="route-cell">${escapeHtml(summarizeStop(item.puAddr))}<span class="route-arrow">→</span>${escapeHtml(summarizeStop(item.delAddr))}</td>
                         <td class="num">${parseNumber(item.miles).toLocaleString('en-US')}</td>
                         <td class="num rate-text">${formatCurrency(parseNumber(item.rate))}</td>
                         <td>
                             <div class="row-actions">
-                                <button type="button" class="mini-btn" onclick="loadEntryIntoBuilder('${item.id}')" title="Load back into Dispatch Builder">Load</button>
-                                <button type="button" class="mini-btn" onclick="copySavedEntry('${item.id}', this)" title="Copy dispatch text">Copy</button>
-                                <button type="button" class="mini-btn del" onclick="deleteHistoryEntry('${item.id}')" title="Delete entry">✕</button>
+                                <button type="button" class="mini-btn" onclick="loadEntryIntoBuilder('${escapeJsArg(item.id)}')" title="Load back into Dispatch Builder">Load</button>
+                                <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy dispatch text">Copy</button>
+                                <button type="button" class="mini-btn del" onclick="deleteHistoryEntry('${escapeJsArg(item.id)}')" title="Delete entry">✕</button>
                             </div>
                         </td>
                     </tr>
                 `;
             }).join('');
-        }
+
+            return `
+                <div class="period-group-card ${expanded ? '' : 'collapsed'}">
+                    <div class="period-group-header" onclick="togglePeriodGroup('${escapeJsArg(group.key)}')">
+                        <div class="period-title-cluster">
+                            <svg class="period-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            <span class="period-title">${escapeHtml(group.label)}</span>
+                            <span class="load-count-badge">${group.items.length} ${group.items.length === 1 ? 'load' : 'loads'}</span>
+                        </div>
+                        <div class="period-metrics-cluster">
+                            <span class="period-stat">${group.miles.toLocaleString('en-US')} mi</span>
+                            <span class="period-stat rate">${formatCurrency(group.rate)}</span>
+                            <span class="period-stat rpm">${formatCurrency(groupRpm)}/mi</span>
+                            <button type="button" class="btn-sm primary-tint" onclick="event.stopPropagation(); exportPeriodCSV('${escapeJsArg(group.key)}')" title="Export only this ${modeUnitSingular.toLowerCase()} to CSV">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Export ${modeUnitSingular} CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="period-group-body">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Logged Date</th>
+                                        <th>Unit &amp; Driver</th>
+                                        <th>Order / PU #</th>
+                                        <th>Route (PU → DEL)</th>
+                                        <th class="num">Miles</th>
+                                        <th class="num">Rate</th>
+                                        <th style="text-align:right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHtml}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
     }
 
     function toggleDriverFilter(unit) {
@@ -2026,9 +2410,15 @@ RATE: $${rawRate || "0"}`;
         }
     }
 
-    function exportHistoryCSV() {
-        const items = getFilteredHistory();
-        if (items.length === 0) return;
+    function downloadLoadsCSV(items, filename) {
+        if (!items || items.length === 0) return;
+
+        let totalMiles = 0;
+        let totalRate = 0;
+        items.forEach(i => {
+            totalMiles += parseNumber(i.miles);
+            totalRate += parseNumber(i.rate);
+        });
 
         const headers = ['Date', 'Unit & Driver', 'Order #', 'PU #', 'Pick Up', 'Delivery', 'PCS', 'Weight', 'Dims', 'Miles', 'Rate'];
         const rows = items.map(i => [
@@ -2041,20 +2431,51 @@ RATE: $${rawRate || "0"}`;
             i.pcs,
             i.weight,
             i.dims,
-            i.miles,
-            i.rate
-        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+            parseNumber(i.miles),
+            parseNumber(i.rate).toFixed(2)
+        ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(','));
 
-        const csv = [headers.join(','), ...rows].join('\n');
+        const summaryRow = [
+            `TOTALS (${items.length} LOADS)`,
+            '', '', '', '', '', '', '', '',
+            totalMiles,
+            totalRate.toFixed(2)
+        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
+
+        const csv = [headers.join(','), ...rows, '', summaryRow].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `conti-trans-dispatch-history-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+    }
+
+    function exportPeriodCSV(groupKey) {
+        const items = getFilteredHistory().filter(item => getPeriodInfo(item.timestamp, breakdownMode).key === groupKey);
+        if (items.length === 0) return;
+
+        const driverFilter = document.getElementById('historyDriverFilter').value;
+        const driverSlug = driverFilter !== 'ALL'
+            ? '-' + driverFilter.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')
+            : '';
+
+        downloadLoadsCSV(items, `conti-trans${driverSlug}-${breakdownMode}-${groupKey}.csv`);
+    }
+
+    function exportHistoryCSV() {
+        const items = getFilteredHistory();
+        if (items.length === 0) return;
+
+        const driverFilter = document.getElementById('historyDriverFilter').value;
+        const driverSlug = driverFilter !== 'ALL'
+            ? '-' + driverFilter.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')
+            : '';
+
+        downloadLoadsCSV(items, `conti-trans${driverSlug}-dispatch-history-${new Date().toISOString().slice(0, 10)}.csv`);
     }
 
     document.addEventListener('keydown', (e) => {
@@ -2080,6 +2501,13 @@ RATE: $${rawRate || "0"}`;
         clearFields,
         copyDispatch,
         renderHistory,
+        onYearFilterChange,
+        onMonthFilterChange,
+        resetHistoryFilters,
+        setBreakdownMode,
+        togglePeriodGroup,
+        toggleAllPeriodGroups,
+        exportPeriodCSV,
         exportHistoryCSV,
         clearAllHistory,
         toggleDriverFilter,
