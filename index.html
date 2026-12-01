@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conti Trans - Driver Dispatch</title>
+    <link rel="icon" type="image/png" href="ctdd-appicon.png">
+    <link rel="apple-touch-icon" href="ctdd-appicon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="CTDD">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -1287,7 +1293,7 @@
 
 </div>
 
-<footer>VERSION 8.2 · CONTI TRANS CORE · FIREBASE CLOUD SYNC</footer>
+<footer>VERSION 8.3 · CONTI TRANS CORE · FIREBASE CLOUD SYNC</footer>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -1440,7 +1446,6 @@
     }
 
     function initFirestoreListener() {
-        // Load local cache immediately so UI is instant before first cloud snapshot
         dispatchRecords = readLocalCache();
         updateHistoryBadge();
 
@@ -1716,7 +1721,6 @@ RATE: $${rawRate || "0"}`;
             dispatchText
         };
 
-        // Optimistically update local state & cache immediately
         if (isQuickDuplicate) {
             dispatchRecords[0] = entry;
         } else {
