@@ -560,7 +560,12 @@
             display: grid;
             grid-template-columns: 1fr 430px;
             gap: 20px;
-            align-items: start;
+            align-items: stretch;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
         }
 
         /* Form Cards */
@@ -823,12 +828,11 @@
             font-weight: 400;
         }
 
-        /* Right Column: Live Dispatch Preview */
+        /* Right Column: Live Dispatch Preview (Full Height Aligned) */
         .preview-container {
-            position: sticky;
-            top: 20px;
             display: flex;
             flex-direction: column;
+            height: 100%;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
@@ -843,6 +847,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-shrink: 0;
         }
 
         .preview-header-left {
@@ -879,11 +884,15 @@
         }
 
         .dispatch-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
             padding: 18px;
             background: #f8fafc;
         }
 
         .dispatch-box {
+            flex: 1;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
@@ -908,6 +917,7 @@
             border-top: 1px solid var(--border);
             display: flex;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .action-btn {
@@ -963,6 +973,7 @@
             color: var(--text-muted);
             padding: 4px 18px 14px;
             background: var(--surface);
+            flex-shrink: 0;
         }
 
         kbd {
@@ -1374,9 +1385,6 @@
         @media (max-width: 1100px) {
             .alignment-engine {
                 grid-template-columns: 1fr;
-            }
-            .preview-container {
-                position: static;
             }
             .kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -1888,7 +1896,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 8.8 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 8.9 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
