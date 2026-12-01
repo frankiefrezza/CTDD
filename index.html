@@ -10,7 +10,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="CTDD">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             /* Clean Modern Light Theme */
@@ -37,6 +37,7 @@
             --radius-md: 10px;
             --radius-sm: 6px;
             --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px -4px rgba(15, 23, 42, 0.05);
+            --shadow-modal: 0 20px 45px -12px rgba(15, 23, 42, 0.18);
         }
 
         * {
@@ -57,6 +58,281 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* ================= AUTH / LOGIN GATE SCREEN ================= */
+        .auth-screen {
+            width: 100%;
+            min-height: calc(100vh - 56px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 410px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px 28px 24px;
+            box-shadow: var(--shadow-modal);
+        }
+
+        .auth-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .auth-logo {
+            max-height: 58px;
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .auth-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        .auth-subtitle {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .auth-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            background: var(--surface-sub);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .auth-mode-btn {
+            padding: 7px 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .auth-mode-btn.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        .pin-boxes-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .pin-digit {
+            width: 100%;
+            height: 52px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-sub);
+            color: var(--text-main);
+            -webkit-text-security: disc;
+            transition: all 0.15s ease;
+        }
+
+        .pin-digit.revealed {
+            -webkit-text-security: none;
+        }
+
+        .pin-digit:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px var(--ring-focus);
+            background: var(--surface);
+        }
+
+        .pin-helper-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pin-toggle-link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .pin-toggle-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-error {
+            display: none;
+            background: var(--danger-soft);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            color: #b91c1c;
+            border-radius: var(--radius-sm);
+            padding: 9px 12px;
+            font-size: 12px;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--primary);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+            transition: all 0.15s ease;
+        }
+
+        .auth-submit-btn:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        .auth-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .auth-footer-note {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ================= TEAM ACCESS MODAL ================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 470px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-modal);
+            overflow: hidden;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: var(--surface-sub);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background: var(--border);
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 18px 20px 20px;
+        }
+
+        .team-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .team-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+        }
+
+        .team-user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .role-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
         /* Compact Top Navigation / Header Bar */
         .top-bar {
             width: 100%;
@@ -67,7 +343,7 @@
             padding: 12px 22px;
             margin-bottom: 20px;
             box-shadow: var(--shadow-card);
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
@@ -155,7 +431,8 @@
         .top-bar-meta {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .meta-pill {
@@ -190,6 +467,41 @@
             border-color: rgba(239, 68, 68, 0.3);
         }
 
+        .meta-pill.user-pill {
+            color: var(--text-main);
+            background: var(--surface-sub);
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+        }
+
+        .header-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .header-action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .header-action-btn.lock-btn:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: var(--danger-soft);
+        }
+
         .cloud-dot {
             width: 7px;
             height: 7px;
@@ -201,6 +513,7 @@
         .app-container {
             width: 100%;
             max-width: 1380px;
+            display: none;
             animation: fadeIn 0.45s ease-out;
         }
 
@@ -1060,12 +1373,88 @@
             .form-section {
                 padding: 16px;
             }
+            .auth-card {
+                padding: 22px 18px 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-<header class="top-bar">
+<!-- ==================== AUTHENTICATION / PIN LOGIN SCREEN ==================== -->
+<div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <img src="title_image.png" alt="Conti Trans Logo" class="auth-logo" onerror="this.style.display='none';">
+            <div class="auth-title">Conti Trans Dispatch</div>
+            <div id="authSubtitle" class="auth-subtitle">Enter your username and 4-digit PIN to unlock</div>
+        </div>
+
+        <div id="authModeTabs" class="auth-mode-tabs" style="display:none;">
+            <button type="button" id="authTabSignIn" class="auth-mode-btn active" onclick="setAuthMode('signin')">Sign In</button>
+            <button type="button" id="authTabSetup" class="auth-mode-btn" onclick="setAuthMode('setup')">First-Time Setup</button>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" autocomplete="off">
+            <div class="field" style="margin-bottom: 14px;">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" placeholder="e.g. smil" autocapitalize="none" spellcheck="false" required>
+            </div>
+
+            <div class="field">
+                <label for="pin0">4-Digit PIN</label>
+                <div class="pin-boxes-row">
+                    <input type="text" id="pin0" class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 1" required>
+                    <input type="text" id="pin1" class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 2" required>
+                    <input type="text" id="pin2" class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 3" required>
+                    <input type="text" id="pin3" class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 4" required>
+                </div>
+                <div class="pin-helper-row">
+                    <span id="authModeHint" style="font-size:11px; color:var(--text-muted);">Authorized personnel only</span>
+                    <button type="button" id="togglePinBtn" class="pin-toggle-link" onclick="togglePinVisibility()">Show PIN</button>
+                </div>
+            </div>
+
+            <div id="authErrorBox" class="auth-error"></div>
+
+            <button type="submit" id="authSubmitBtn" class="auth-submit-btn">Unlock Dispatch</button>
+        </form>
+
+        <div class="auth-footer-note">Protected by Firebase Authentication · Conti Trans LLC</div>
+    </div>
+</div>
+
+<!-- ==================== TEAM PINs MODAL (ADMIN) ==================== -->
+<div id="teamModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeTeamModal()">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div class="modal-title">Authorized Team Logins &amp; PINs</div>
+            <button type="button" class="modal-close" onclick="closeTeamModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form onsubmit="handleAddEmployee(event)" autocomplete="off" style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+                <div class="grid-2" style="margin-bottom:10px;">
+                    <div class="field">
+                        <label for="newEmpUsername">Employee Username</label>
+                        <input type="text" id="newEmpUsername" placeholder="e.g. mike" autocapitalize="none" spellcheck="false" required>
+                    </div>
+                    <div class="field">
+                        <label for="newEmpPin">4-Digit PIN</label>
+                        <input type="text" id="newEmpPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 4821" style="font-family:'JetBrains Mono', monospace; font-weight:600;" required>
+                    </div>
+                </div>
+                <div id="teamModalFeedback" class="auth-error" style="margin-bottom:10px;"></div>
+                <button type="submit" id="addEmpBtn" class="auth-submit-btn" style="padding:9px 14px; font-size:13px;">+ Add Authorized User</button>
+            </form>
+
+            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Active Users</div>
+            <div id="teamMembersList" class="team-list"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== TOP NAVIGATION BAR (SHOWN AFTER LOGIN) ==================== -->
+<header id="appTopBar" class="top-bar">
     <div class="brand-cluster">
         <img src="title_image.png" alt="Conti Trans Logo" class="header-logo" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';">
         <div id="headerFallback" class="header-fallback">CONTI TRANS LLC</div>
@@ -1087,11 +1476,23 @@
             <span class="cloud-dot"></span>
             <span id="cloudStatusText">Connecting Firebase...</span>
         </span>
-        <span class="meta-pill"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+        <span id="activeUserPill" class="meta-pill user-pill" title="Signed-in user">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span id="activeUsernameLabel">USER</span>
+        </span>
+        <button type="button" class="header-action-btn" onclick="openTeamModal()" title="Manage employee usernames and 4-digit PINs">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Team PINs
+        </button>
+        <button type="button" class="header-action-btn lock-btn" onclick="lockApp()" title="Lock app and sign out">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Lock
+        </button>
     </div>
 </header>
 
-<div class="app-container">
+<!-- ==================== MAIN APP WORKSPACE (SHOWN AFTER LOGIN) ==================== -->
+<div id="appContainer" class="app-container">
 
     <div id="firestoreErrorBanner" class="alert-banner"></div>
 
@@ -1425,14 +1826,23 @@
 
 </div>
 
-<footer>VERSION 8.5 · CONTI TRANS CORE · FIREBASE CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 8.6 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+        getAuth,
+        onAuthStateChanged,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
         getFirestore,
         collection,
         doc,
+        getDoc,
+        getDocs,
         setDoc,
         deleteDoc,
         onSnapshot,
@@ -1452,14 +1862,22 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
     const DISPATCHES_COL = collection(db, "dispatches");
+    const TEAM_COL = collection(db, "teamMembers");
+    const SETUP_DOC_REF = doc(db, "config", "authSetup");
     const LOCAL_CACHE_KEY = 'ctdd_dispatch_history_v1';
+
+    let currentUser = null;
+    let currentUsername = '';
+    let authMode = 'signin'; // 'signin' | 'setup'
+    let unsubscribeDispatches = null;
 
     let dispatchRecords = [];
     let cloudConnected = false;
     let breakdownMode = 'week'; // 'week' | 'month' | 'year'
-    const manualGroupExpanded = {}; // tracks user open/close clicks per mode:groupKey
+    const manualGroupExpanded = {};
 
     const LOCATION_REGISTRY = [
         {
@@ -1520,7 +1938,417 @@
         return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
-    /* ================= PERIOD KEY & LABEL HELPERS ================= */
+    /* ================= AUTHENTICATION & 4-DIGIT PIN LOGIC ================= */
+    function normalizeUsername(raw) {
+        return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    }
+
+    function usernameToEmail(username) {
+        return `${normalizeUsername(username)}@ctdd.local`;
+    }
+
+    function pinToPassword(pin) {
+        return `CTDD-${String(pin || '').trim()}`;
+    }
+
+    function getPinValue() {
+        return ['pin0', 'pin1', 'pin2', 'pin3']
+            .map(id => document.getElementById(id).value.trim())
+            .join('');
+    }
+
+    function clearPinInputs(focusFirst = false) {
+        ['pin0', 'pin1', 'pin2', 'pin3'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+        if (focusFirst) {
+            document.getElementById('pin0').focus();
+        }
+    }
+
+    function showAuthError(msg) {
+        const box = document.getElementById('authErrorBox');
+        if (!msg) {
+            box.style.display = 'none';
+            box.innerHTML = '';
+            return;
+        }
+        box.innerHTML = msg;
+        box.style.display = 'block';
+    }
+
+    function setAuthMode(mode) {
+        authMode = mode;
+        const isSetup = mode === 'setup';
+        document.getElementById('authTabSignIn').classList.toggle('active', !isSetup);
+        document.getElementById('authTabSetup').classList.toggle('active', isSetup);
+        document.getElementById('authSubmitBtn').textContent = isSetup ? 'Create Admin Account & Unlock' : 'Unlock Dispatch';
+        document.getElementById('authSubtitle').textContent = isSetup
+            ? 'Create the primary admin username & 4-digit PIN'
+            : 'Enter your username and 4-digit PIN to unlock';
+        document.getElementById('authModeHint').textContent = isSetup
+            ? 'Locks automatically after admin setup'
+            : 'Authorized personnel only';
+        showAuthError('');
+        document.getElementById('loginUsername').focus();
+    }
+
+    function togglePinVisibility() {
+        const boxes = ['pin0', 'pin1', 'pin2', 'pin3'].map(id => document.getElementById(id));
+        const btn = document.getElementById('togglePinBtn');
+        const showing = boxes[0].classList.contains('revealed');
+        boxes.forEach(b => b.classList.toggle('revealed', !showing));
+        btn.textContent = showing ? 'Show PIN' : 'Hide PIN';
+    }
+
+    function setupPinInputs() {
+        const boxes = ['pin0', 'pin1', 'pin2', 'pin3'].map(id => document.getElementById(id));
+
+        boxes.forEach((box, idx) => {
+            box.addEventListener('input', (e) => {
+                const digits = box.value.replace(/\D/g, '');
+                if (!digits) {
+                    box.value = '';
+                    return;
+                }
+                if (digits.length > 1) {
+                    digits.slice(0, 4).split('').forEach((d, offset) => {
+                        if (boxes[idx + offset]) boxes[idx + offset].value = d;
+                    });
+                    const nextIdx = Math.min(idx + digits.length, 3);
+                    boxes[nextIdx].focus();
+                } else {
+                    box.value = digits;
+                    if (idx < 3) {
+                        boxes[idx + 1].focus();
+                    }
+                }
+
+                // Auto-submit on 4th digit during normal sign-in
+                if (authMode === 'signin' && getPinValue().length === 4 && normalizeUsername(document.getElementById('loginUsername').value)) {
+                    document.getElementById('authForm').requestSubmit();
+                }
+            });
+
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !box.value && idx > 0) {
+                    boxes[idx - 1].value = '';
+                    boxes[idx - 1].focus();
+                } else if (e.key === 'ArrowLeft' && idx > 0) {
+                    boxes[idx - 1].focus();
+                } else if (e.key === 'ArrowRight' && idx < 3) {
+                    boxes[idx + 1].focus();
+                }
+            });
+
+            box.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+                if (!pasted) return;
+                pasted.split('').forEach((d, i) => {
+                    if (boxes[i]) boxes[i].value = d;
+                });
+                boxes[Math.min(pasted.length - 1, 3)].focus();
+                if (authMode === 'signin' && pasted.length === 4 && normalizeUsername(document.getElementById('loginUsername').value)) {
+                    document.getElementById('authForm').requestSubmit();
+                }
+            });
+        });
+    }
+
+    async function checkInitialSetupAvailability() {
+        try {
+            const snap = await getDoc(SETUP_DOC_REF);
+            const tabs = document.getElementById('authModeTabs');
+            if (!snap.exists()) {
+                tabs.style.display = 'grid';
+            } else {
+                tabs.style.display = 'none';
+                if (authMode === 'setup') setAuthMode('signin');
+            }
+        } catch (err) {
+            // If rules aren't published yet, keep setup tab available so user sees clear error if needed
+            document.getElementById('authModeTabs').style.display = 'grid';
+        }
+    }
+
+    function formatFirebaseAuthError(err) {
+        const code = err?.code || '';
+        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+            return 'Invalid username or 4-digit PIN. Please try again.';
+        }
+        if (code === 'auth/email-already-in-use') {
+            return 'That username is already registered. Switch to <strong>Sign In</strong> or pick another username.';
+        }
+        if (code === 'auth/operation-not-allowed') {
+            return '<strong>Email/Password Sign-In is disabled:</strong> Open Firebase Console → Authentication → Sign-in method and enable <strong>Email/Password</strong>.';
+        }
+        if (code === 'auth/too-many-requests') {
+            return 'Too many failed PIN attempts. Wait a minute and try again.';
+        }
+        if (code === 'permission-denied') {
+            return '<strong>Firestore Rules Blocked Setup:</strong> Update your Firestore Security Rules as shown and click <strong>Publish</strong>.';
+        }
+        return err?.message || 'Authentication error. Please check your connection.';
+    }
+
+    async function handleAuthSubmit(e) {
+        e.preventDefault();
+        showAuthError('');
+
+        const cleanUser = normalizeUsername(document.getElementById('loginUsername').value);
+        const pin = getPinValue();
+
+        if (!cleanUser || cleanUser.length < 2) {
+            showAuthError('Enter a valid username (letters or numbers, at least 2 characters).');
+            document.getElementById('loginUsername').focus();
+            return;
+        }
+        if (!/^\d{4}$/.test(pin)) {
+            showAuthError('Enter a complete 4-digit numeric PIN.');
+            clearPinInputs(true);
+            return;
+        }
+
+        const btn = document.getElementById('authSubmitBtn');
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = authMode === 'setup' ? 'Creating Admin...' : 'Verifying PIN...';
+
+        try {
+            const email = usernameToEmail(cleanUser);
+            const password = pinToPassword(pin);
+
+            if (authMode === 'setup') {
+                const setupSnap = await getDoc(SETUP_DOC_REF);
+                if (setupSnap.exists()) {
+                    setAuthMode('signin');
+                    throw new Error('Admin setup is already complete. Please sign in.');
+                }
+
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await setDoc(doc(db, "teamMembers", cred.user.uid), {
+                    uid: cred.user.uid,
+                    username: cleanUser,
+                    role: 'Admin',
+                    createdAt: Date.now()
+                });
+                await setDoc(SETUP_DOC_REF, {
+                    initialized: true,
+                    adminUid: cred.user.uid,
+                    adminUsername: cleanUser,
+                    createdAt: Date.now()
+                });
+            } else {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                // If user was created manually in Firebase Console before first login, auto-register team membership if setup isn't locked yet
+                const memberRef = doc(db, "teamMembers", cred.user.uid);
+                const memberSnap = await getDoc(memberRef);
+                if (!memberSnap.exists()) {
+                    const setupSnap = await getDoc(SETUP_DOC_REF);
+                    if (!setupSnap.exists()) {
+                        await setDoc(memberRef, {
+                            uid: cred.user.uid,
+                            username: cleanUser,
+                            role: 'Admin',
+                            createdAt: Date.now()
+                        });
+                        await setDoc(SETUP_DOC_REF, {
+                            initialized: true,
+                            adminUid: cred.user.uid,
+                            adminUsername: cleanUser,
+                            createdAt: Date.now()
+                        });
+                    } else {
+                        await signOut(auth);
+                        throw new Error('This account is not on the authorized team list.');
+                    }
+                }
+            }
+            clearPinInputs(false);
+        } catch (err) {
+            console.error('Auth failed:', err);
+            showAuthError(formatFirebaseAuthError(err));
+            clearPinInputs(true);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = origLabel;
+        }
+    }
+
+    async function lockApp() {
+        closeTeamModal();
+        if (unsubscribeDispatches) {
+            unsubscribeDispatches();
+            unsubscribeDispatches = null;
+        }
+        dispatchRecords = [];
+        await signOut(auth);
+    }
+
+    function initAuthObserver() {
+        onAuthStateChanged(auth, async (user) => {
+            const authScreen = document.getElementById('authScreen');
+            const topBar = document.getElementById('appTopBar');
+            const appContainer = document.getElementById('appContainer');
+            const footer = document.getElementById('appFooter');
+
+            if (user) {
+                currentUser = user;
+                const fallbackName = (user.email || 'user').split('@')[0];
+                currentUsername = fallbackName;
+
+                try {
+                    const memberSnap = await getDoc(doc(db, "teamMembers", user.uid));
+                    if (memberSnap.exists() && memberSnap.data().username) {
+                        currentUsername = memberSnap.data().username;
+                    }
+                } catch (err) {
+                    console.warn('Could not read team member profile:', err);
+                }
+
+                document.getElementById('activeUsernameLabel').textContent = currentUsername.toUpperCase();
+                authScreen.style.display = 'none';
+                topBar.style.display = 'flex';
+                appContainer.style.display = 'block';
+                footer.style.display = 'block';
+
+                initFirestoreListener();
+            } else {
+                currentUser = null;
+                currentUsername = '';
+                if (unsubscribeDispatches) {
+                    unsubscribeDispatches();
+                    unsubscribeDispatches = null;
+                }
+                topBar.style.display = 'none';
+                appContainer.style.display = 'none';
+                footer.style.display = 'none';
+                authScreen.style.display = 'flex';
+                checkInitialSetupAvailability();
+            }
+        });
+    }
+
+    /* ================= TEAM PINs MANAGEMENT MODAL ================= */
+    async function openTeamModal() {
+        document.getElementById('teamModalBackdrop').classList.add('open');
+        const fb = document.getElementById('teamModalFeedback');
+        fb.style.display = 'none';
+        await loadTeamMembersList();
+    }
+
+    function closeTeamModal() {
+        document.getElementById('teamModalBackdrop').classList.remove('open');
+    }
+
+    async function loadTeamMembersList() {
+        const listEl = document.getElementById('teamMembersList');
+        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">Loading authorized users...</div>`;
+        try {
+            const snap = await getDocs(TEAM_COL);
+            const members = [];
+            snap.forEach(d => members.push({ id: d.id, ...d.data() }));
+            members.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+            if (members.length === 0) {
+                listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">No team members found.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = members.map(m => {
+                const isSelf = currentUser && m.id === currentUser.uid;
+                return `
+                    <div class="team-item">
+                        <div class="team-user-info">
+                            <span>${escapeHtml(m.username)}</span>
+                            <span class="role-tag">${escapeHtml(m.role || 'Dispatcher')}</span>
+                            ${isSelf ? '<span style="font-size:11px; color:var(--text-muted); font-weight:500;">(You)</span>' : ''}
+                        </div>
+                        ${isSelf ? '' : `<button type="button" class="mini-btn del" onclick="revokeTeamMember('${escapeJsArg(m.id)}', '${escapeJsArg(m.username)}')">Revoke</button>`}
+                    </div>
+                `;
+            }).join('');
+        } catch (err) {
+            listEl.innerHTML = `<div style="font-size:12px; color:var(--danger);">Unable to load team list. Check Firestore rules.</div>`;
+        }
+    }
+
+    async function handleAddEmployee(e) {
+        e.preventDefault();
+        const fb = document.getElementById('teamModalFeedback');
+        fb.style.display = 'none';
+        fb.style.background = 'var(--danger-soft)';
+        fb.style.borderColor = 'rgba(239, 68, 68, 0.28)';
+        fb.style.color = '#b91c1c';
+
+        const cleanUser = normalizeUsername(document.getElementById('newEmpUsername').value);
+        const pin = document.getElementById('newEmpPin').value.trim();
+
+        if (!cleanUser || cleanUser.length < 2) {
+            fb.textContent = 'Enter a valid username (letters/numbers, at least 2 characters).';
+            fb.style.display = 'block';
+            return;
+        }
+        if (!/^\d{4}$/.test(pin)) {
+            fb.textContent = 'PIN must be exactly 4 digits (0–9).';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('addEmpBtn');
+        btn.disabled = true;
+        btn.textContent = 'Creating User...';
+
+        let secondaryApp = null;
+        try {
+            // Secondary app instance prevents signing out the currently logged-in admin
+            secondaryApp = initializeApp(firebaseConfig, 'TeamCreator_' + Date.now());
+            const secondaryAuth = getAuth(secondaryApp);
+            const cred = await createUserWithEmailAndPassword(secondaryAuth, usernameToEmail(cleanUser), pinToPassword(pin));
+            const newUid = cred.user.uid;
+            await signOut(secondaryAuth);
+
+            await setDoc(doc(db, "teamMembers", newUid), {
+                uid: newUid,
+                username: cleanUser,
+                role: 'Dispatcher',
+                addedBy: currentUsername,
+                createdAt: Date.now()
+            });
+
+            document.getElementById('newEmpUsername').value = '';
+            document.getElementById('newEmpPin').value = '';
+
+            fb.style.background = 'var(--success-soft)';
+            fb.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+            fb.style.color = '#065f46';
+            fb.textContent = `Added "${cleanUser}" with PIN ${pin}.`;
+            fb.style.display = 'block';
+
+            await loadTeamMembersList();
+        } catch (err) {
+            fb.innerHTML = formatFirebaseAuthError(err);
+            fb.style.display = 'block';
+        } finally {
+            if (secondaryApp) {
+                try { await deleteApp(secondaryApp); } catch (_) {}
+            }
+            btn.disabled = false;
+            btn.textContent = '+ Add Authorized User';
+        }
+    }
+
+    async function revokeTeamMember(uid, username) {
+        try {
+            await deleteDoc(doc(db, "teamMembers", uid));
+            await loadTeamMembersList();
+        } catch (err) {
+            console.error('Failed to revoke user:', err);
+        }
+    }
+
+    /* ================= PERIOD KEY & LABEL HELPERS (MON–SUN) ================= */
     function getYearInfo(ts) {
         const d = new Date(ts);
         const year = String(d.getFullYear());
@@ -1637,16 +2465,19 @@
         } catch (err) {
             console.error('Batch sync failed:', err);
             setCloudStatus('cloud-error', 'Sync Blocked (Check Rules)');
-            showFirestoreBanner('<strong>Firebase Permission Error:</strong> Make sure your Firestore Security Rules allow read/write on <code>/dispatches/{docId}</code> and click <strong>Publish</strong>.');
+            showFirestoreBanner('<strong>Firebase Permission Error:</strong> Make sure your Firestore Security Rules allow authorized team members on <code>/dispatches/{docId}</code> and click <strong>Publish</strong>.');
         }
     }
 
     function initFirestoreListener() {
+        if (unsubscribeDispatches) {
+            unsubscribeDispatches();
+        }
         dispatchRecords = readLocalCache();
         updateHistoryBadge();
 
         const q = query(DISPATCHES_COL, orderBy("timestamp", "desc"));
-        onSnapshot(q, (snapshot) => {
+        unsubscribeDispatches = onSnapshot(q, (snapshot) => {
             cloudConnected = true;
             const cloudList = [];
             snapshot.forEach((docSnap) => {
@@ -1666,7 +2497,7 @@
             cloudConnected = false;
             console.error('Firestore listener error:', err);
             setCloudStatus('cloud-error', 'Firebase Offline / Rules');
-            showFirestoreBanner('<strong>Firestore Not Connected:</strong> Check that Cloud Firestore is enabled and your Security Rules allow <code>allow read, write: if true;</code> on <code>/dispatches/{docId}</code>.');
+            showFirestoreBanner('<strong>Firestore Access Blocked:</strong> Ensure your Firestore Security Rules allow signed-in <code>teamMembers</code> on <code>/dispatches/{docId}</code>.');
         });
     }
 
@@ -1914,7 +2745,8 @@ RATE: $${rawRate || "0"}`;
             dims,
             miles,
             rate,
-            dispatchText
+            dispatchText,
+            loggedBy: currentUsername || 'admin'
         };
 
         if (isQuickDuplicate) {
@@ -1933,7 +2765,7 @@ RATE: $${rawRate || "0"}`;
         } catch (err) {
             console.error('Firestore write failed:', err);
             setCloudStatus('cloud-error', 'Save Blocked (Check Rules)');
-            showFirestoreBanner('<strong>Load copied, but Firebase save failed:</strong> Check your Firestore Rules in the Firebase Console and make sure <code>allow read, write: if true;</code> is published.');
+            showFirestoreBanner('<strong>Load copied, but Firebase save failed:</strong> Check your Firestore Rules in the Firebase Console.');
         }
     }
 
@@ -2123,7 +2955,7 @@ RATE: $${rawRate || "0"}`;
         if (Object.prototype.hasOwnProperty.call(manualGroupExpanded, stateKey)) {
             return manualGroupExpanded[stateKey];
         }
-        return index < 2; // Keep the 2 most recent weeks/months/years open by default
+        return index < 2;
     }
 
     function togglePeriodGroup(key) {
@@ -2480,7 +3312,7 @@ RATE: $${rawRate || "0"}`;
 
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-            if (document.getElementById('viewBuilder').classList.contains('active')) {
+            if (currentUser && document.getElementById('viewBuilder').classList.contains('active')) {
                 e.preventDefault();
                 copyDispatch(true);
             }
@@ -2489,6 +3321,14 @@ RATE: $${rawRate || "0"}`;
 
     // Expose handlers globally for inline HTML attributes
     Object.assign(window, {
+        setAuthMode,
+        togglePinVisibility,
+        handleAuthSubmit,
+        lockApp,
+        openTeamModal,
+        closeTeamModal,
+        handleAddEmployee,
+        revokeTeamMember,
         switchTab,
         updateDisplay,
         swapLocations,
@@ -2517,9 +3357,10 @@ RATE: $${rawRate || "0"}`;
         syncLocalToCloud
     });
 
+    setupPinInputs();
     populateRegistries();
     updateDisplay();
-    initFirestoreListener();
+    initAuthObserver();
 </script>
 </body>
 </html>
