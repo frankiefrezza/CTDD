@@ -8,23 +8,29 @@
     <style>
         :root {
             /* Clean Modern Light Theme */
-            --bg-base: #f8fafc;
+            --bg-base: #f1f5f9;
             --surface: #ffffff;
+            --surface-sub: #f8fafc;
             --surface-hover: #f1f5f9;
             --border: #e2e8f0;
+            --border-strong: #cbd5e1;
             --border-focus: #3b82f6;
-            --ring-focus: rgba(59, 130, 246, 0.15);
+            --ring-focus: rgba(59, 130, 246, 0.14);
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --primary-soft: rgba(59, 130, 246, 0.08);
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: rgba(37, 99, 235, 0.08);
             --success: #10b981;
-            --success-soft: rgba(16, 185, 129, 0.1);
+            --success-soft: rgba(16, 185, 129, 0.12);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.14);
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.1);
             --radius-lg: 14px;
             --radius-md: 10px;
             --radius-sm: 6px;
-            --shadow-subtle: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px -4px rgba(15, 23, 42, 0.05);
         }
 
         * {
@@ -41,51 +47,169 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 24px 20px 40px;
+            padding: 20px 24px 36px;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Compact Header */
-        header {
-            text-align: center;
-            margin-bottom: 24px;
-            animation: fadeInDown 0.45s ease-out;
+        /* Compact Top Navigation / Header Bar */
+        .top-bar {
             width: 100%;
-            max-width: 1360px;
+            max-width: 1380px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 12px 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
             display: flex;
-            flex-direction: column;
             align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            animation: fadeInDown 0.4s ease-out;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
 
         .header-logo {
-            max-height: 110px;
+            max-height: 54px;
             width: auto;
             object-fit: contain;
+            display: block;
         }
 
         .header-fallback {
             display: none;
-            font-size: 20px;
+            font-size: 17px;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             color: var(--text-main);
-            padding: 8px 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
         }
 
-        /* Layout Containers */
+        .brand-divider {
+            width: 1px;
+            height: 28px;
+            background: var(--border);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-sub);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .nav-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-main);
+        }
+
+        .nav-tab.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        .tab-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--border);
+            color: var(--text-main);
+        }
+
+        .nav-tab.active .tab-count {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .top-bar-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        .meta-pill.cloud-online {
+            color: #059669;
+            background: var(--success-soft);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .meta-pill.cloud-syncing {
+            color: #b45309;
+            background: var(--amber-soft);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .meta-pill.cloud-error {
+            color: var(--danger);
+            background: var(--danger-soft);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .cloud-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Main Workspace Container */
         .app-container {
             width: 100%;
-            max-width: 1360px;
-            animation: fadeIn 0.55s ease-out;
+            max-width: 1380px;
+            animation: fadeIn 0.45s ease-out;
+        }
+
+        .view-panel {
+            display: none;
+        }
+
+        .view-panel.active {
+            display: block;
         }
 
         .alignment-engine {
             display: grid;
-            grid-template-columns: 1fr 440px;
-            gap: 24px;
+            grid-template-columns: 1fr 430px;
+            gap: 20px;
             align-items: start;
         }
 
@@ -94,17 +218,17 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 22px 24px;
-            margin-bottom: 18px;
-            box-shadow: var(--shadow-subtle);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-card);
         }
 
         .section-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 11px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -117,32 +241,108 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 30px;
-            height: 30px;
-            background: var(--bg-base);
+            width: 28px;
+            height: 28px;
+            background: var(--primary-soft);
             border-radius: var(--radius-sm);
             margin-right: 10px;
             color: var(--primary);
-            border: 1px solid var(--border);
         }
 
         .section-title {
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 700;
             color: var(--text-main);
             letter-spacing: -0.2px;
+        }
+
+        .section-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Grid Helpers */
+        .grid-assignment {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .grid-stops {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.35fr;
+            gap: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* Stop Sub-Panels (Pick Up vs Delivery) */
+        .stop-card {
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .stop-badge-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stop-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+
+        .stop-badge.pu {
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        .stop-badge.del {
+            background: var(--amber-soft);
+            color: #b45309;
+        }
+
+        .stop-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
         }
 
         .swap-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: var(--bg-base);
+            background: var(--surface);
             border: 1px solid var(--border);
-            color: var(--text-muted);
+            color: var(--text-main);
             font-size: 12px;
-            font-weight: 500;
-            padding: 6px 10px;
+            font-weight: 600;
+            padding: 5px 11px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             transition: all 0.15s ease;
@@ -154,24 +354,26 @@
             background: var(--primary-soft);
         }
 
-        .input-group {
-            margin-bottom: 16px;
+        /* Form Inputs */
+        .field {
+            display: flex;
+            flex-direction: column;
         }
 
         .label-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 6px;
-            gap: 8px;
+            margin-bottom: 5px;
+            gap: 6px;
         }
 
         label {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--text-muted);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .label-row label {
@@ -184,12 +386,12 @@
         }
 
         .pill-btn {
-            background: var(--bg-base);
+            background: var(--surface);
             border: 1px solid var(--border);
             color: var(--text-muted);
             font-size: 10px;
-            font-weight: 600;
-            padding: 2px 7px;
+            font-weight: 700;
+            padding: 2px 6px;
             border-radius: 4px;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -206,49 +408,52 @@
             background: var(--surface);
             border: 1px solid var(--border);
             color: var(--text-main);
-            border-radius: var(--radius-md);
-            padding: 10px 14px;
-            font-size: 14px;
+            border-radius: var(--radius-sm);
+            padding: 9px 12px;
+            font-size: 13.5px;
             font-family: 'Inter', sans-serif;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             outline: none;
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
         }
 
         textarea {
             resize: vertical;
-            min-height: 68px;
+            min-height: 78px;
             line-height: 1.45;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
         }
 
         input::placeholder, textarea::placeholder {
             color: #94a3b8;
+            font-family: 'Inter', sans-serif;
         }
 
         select {
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            font-weight: 500;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 14px center;
-            background-size: 16px;
-            padding-right: 38px;
+            background-position: right 11px center;
+            background-size: 15px;
+            padding-right: 34px;
             cursor: pointer;
         }
 
         select:hover, input:hover, textarea:hover {
-            border-color: #cbd5e1;
+            border-color: var(--border-strong);
         }
 
         select:focus, input:focus, textarea:focus {
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 4px var(--ring-focus);
+            box-shadow: 0 0 0 3px var(--ring-focus);
             background: #ffffff;
         }
 
         optgroup {
             background: var(--surface);
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 12px;
         }
 
@@ -258,28 +463,22 @@
             font-weight: 400;
         }
 
-        .row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        /* Dispatch Preview Pane */
+        /* Right Column: Live Dispatch Preview */
         .preview-container {
             position: sticky;
-            top: 24px;
+            top: 20px;
             display: flex;
             flex-direction: column;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-subtle);
+            box-shadow: var(--shadow-card);
             overflow: hidden;
         }
 
         .preview-header {
-            background: var(--bg-base);
-            padding: 14px 20px;
+            background: var(--surface-sub);
+            padding: 13px 18px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -295,18 +494,18 @@
         .preview-title {
             font-size: 12px;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .rpm-badge {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--primary);
             background: var(--primary-soft);
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
             display: none;
         }
@@ -316,13 +515,20 @@
             height: 8px;
             background: var(--success);
             border-radius: 50%;
-            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 0 3px var(--success-soft);
         }
 
         .dispatch-pane {
-            padding: 20px;
+            padding: 18px;
             background: #f8fafc;
-            min-height: 360px;
+        }
+
+        .dispatch-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            min-height: 365px;
         }
 
         .dispatch-content {
@@ -335,38 +541,38 @@
             user-select: all;
         }
 
-        /* Buttons */
+        /* Action Buttons */
         .controls-section {
-            padding: 18px 20px;
+            padding: 16px 18px 10px;
             background: var(--surface);
             border-top: 1px solid var(--border);
             display: flex;
-            gap: 12px;
+            gap: 10px;
         }
 
         .action-btn {
-            padding: 11px 18px;
-            font-size: 14px;
+            padding: 11px 16px;
+            font-size: 13.5px;
             border-radius: var(--radius-md);
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex: 1;
             border: none;
         }
 
         .clear-btn {
-            background: transparent;
+            flex: 0.85;
+            background: var(--surface-sub);
             color: var(--text-main);
             border: 1px solid var(--border);
         }
 
         .clear-btn:hover {
             background: var(--surface-hover);
-            border-color: #cbd5e1;
+            border-color: var(--border-strong);
         }
 
         .clear-btn.active-clear {
@@ -376,8 +582,10 @@
         }
 
         .copy-btn {
+            flex: 1.45;
             background: var(--primary);
             color: #fff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
         }
 
         .copy-btn:hover {
@@ -386,256 +594,733 @@
 
         .copy-btn.copied {
             background: var(--success);
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
         }
 
         .shortcut-hint {
             text-align: center;
             font-size: 11px;
             color: var(--text-muted);
-            padding-bottom: 12px;
+            padding: 4px 18px 14px;
             background: var(--surface);
         }
 
-        footer {
-            margin-top: 36px;
+        kbd {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: var(--text-main);
+        }
+
+        /* ================= HISTORY TAB STYLES ================= */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .kpi-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
             color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .kpi-value.green {
+            color: #059669;
+        }
+
+        .kpi-value.blue {
+            color: var(--primary);
+        }
+
+        .history-toolbar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group select {
+            width: auto;
+            min-width: 190px;
+            padding: 8px 34px 8px 12px;
+            font-size: 13px;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sm:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-strong);
+        }
+
+        .btn-sm.primary-tint {
+            color: var(--primary);
+            background: var(--primary-soft);
+            border-color: rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-sm.primary-tint:hover {
+            background: rgba(37, 99, 235, 0.14);
+        }
+
+        .btn-sm.danger {
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-sm.danger:hover {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+        }
+
+        .alert-banner {
+            display: none;
+            background: var(--danger-soft);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #991b1b;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-sub);
+        }
+
+        th.num, td.num {
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr.driver-row {
+            cursor: pointer;
+            transition: background 0.12s ease;
+        }
+
+        tbody tr.driver-row:hover {
+            background: var(--primary-soft);
+        }
+
+        tbody tr.driver-row.selected-driver {
+            background: var(--primary-soft);
+            font-weight: 600;
+        }
+
+        .driver-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .load-count-badge {
+            font-family: 'JetBrains Mono', monospace;
             font-size: 12px;
+            font-weight: 700;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .rate-text {
+            font-weight: 600;
+            color: #059669;
+        }
+
+        .route-cell {
+            font-size: 12.5px;
+            line-height: 1.4;
+        }
+
+        .route-arrow {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0 5px;
+        }
+
+        .row-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            padding: 5px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .mini-btn.del:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: var(--danger-soft);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 42px 20px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            margin-top: 28px;
+            color: var(--text-muted);
+            font-size: 11.5px;
             font-weight: 500;
             text-align: center;
         }
 
         /* Animations */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
         @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-8px); }
+            from { opacity: 0; transform: translateY(-6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         /* Responsive */
-        @media (max-width: 1024px) {
+        @media (max-width: 1100px) {
             .alignment-engine {
                 grid-template-columns: 1fr;
             }
             .preview-container {
                 position: static;
             }
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 740px) {
             body {
-                padding: 16px 12px 32px;
+                padding: 14px 12px 28px;
             }
-            .row {
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 14px 16px;
+            }
+            .brand-divider {
+                display: none;
+            }
+            .grid-assignment, .grid-stops, .grid-3, .grid-2, .kpi-grid {
                 grid-template-columns: 1fr;
             }
             .controls-section {
                 flex-direction: column;
             }
             .form-section {
-                padding: 18px;
+                padding: 16px;
             }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <img src="title_image.png" alt="Conti Trans Logo" class="header-logo" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';">
-    <div id="headerFallback" class="header-fallback">CONTI TRANS — DRIVER DISPATCH</div>
+<header class="top-bar">
+    <div class="brand-cluster">
+        <img src="title_image.png" alt="Conti Trans Logo" class="header-logo" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';">
+        <div id="headerFallback" class="header-fallback">CONTI TRANS LLC</div>
+        <div class="brand-divider"></div>
+        <nav class="nav-tabs" aria-label="Primary Views">
+            <button type="button" id="tabBuilder" class="nav-tab active" onclick="switchTab('builder')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Dispatch Builder
+            </button>
+            <button type="button" id="tabHistory" class="nav-tab" onclick="switchTab('history')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Driver History
+                <span id="historyTabBadge" class="tab-count">0</span>
+            </button>
+        </nav>
+    </div>
+    <div class="top-bar-meta">
+        <span id="cloudStatusPill" class="meta-pill cloud-syncing">
+            <span class="cloud-dot"></span>
+            <span id="cloudStatusText">Connecting Firebase...</span>
+        </span>
+        <span class="meta-pill"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+    </div>
 </header>
 
 <div class="app-container">
-    <div class="alignment-engine">
-        
-        <!-- LEFT COLUMN: INPUTS -->
-        <div class="side-panel">
+
+    <div id="firestoreErrorBanner" class="alert-banner"></div>
+
+    <!-- ==================== VIEW 1: DISPATCH BUILDER ==================== -->
+    <div id="viewBuilder" class="view-panel active">
+        <div class="alignment-engine">
             
-            <!-- SECTION 1: EQUIPMENT -->
-            <div class="form-section">
-                <div class="section-header">
-                    <div class="section-header-left">
-                        <div class="section-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+            <!-- LEFT COLUMN: STRUCTURED WORKFLOW -->
+            <div class="side-panel">
+                
+                <!-- CARD 1: ASSIGNMENT & REFERENCE -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+                            </div>
+                            <div class="section-title">Assignment &amp; Reference</div>
                         </div>
-                        <div class="section-title">Equipment Selection</div>
+                        <span class="section-hint">Step 1 · Unit &amp; Load IDs</span>
+                    </div>
+                    
+                    <div class="grid-assignment">
+                        <div class="field">
+                            <label for="unitSelect">Unit &amp; Driver</label>
+                            <select id="unitSelect" onchange="updateDisplay()">
+                                <option value="101 - CONTI TRANS">101 - CONTI TRANS</option>
+                                <option value="101 - MIKE">101 - MIKE</option>
+                                <option value="103 - SMIL">103 - SMIL</option>
+                                <option value="108 - GAGA">108 - GAGA</option>
+                                <option value="218 - DUSTIN">218 - DUSTIN</option>
+                                <option value="224 - HAMDO">224 - HAMDO</option>
+                                <option value="247 - ETL">247 - ETL</option>
+                                <option value="260 - VESO">260 - VESO</option>
+                                <option value="289 - ALLAN">289 - ALLAN</option>
+                                <option value="300 - SEFER">300 - SEFER</option>
+                                <option value="310 - DALLAS">310 - DALLAS</option>
+                                <option value="314 - LINDSEY">314 - LINDSEY</option>
+                                <option value="316 - NEDJO">316 - NEDJO</option>
+                                <option value="325 - DONTE">325 - DONTE</option>
+                                <option value="327 - JON/BILL">327 - JON/BILL</option>
+                                <option value="328 - DANYALE">328 - DANYALE</option>
+                                <option value="339 - NICHOLAS">339 - NICHOLAS</option>
+                                <option value="340 - STEVEN">340 - STEVEN</option>
+                                <option value="341 - SLAVKO">341 - SLAVKO</option>
+                                <option value="342 - BOJAN">342 - BOJAN</option>
+                                <option value="343 - TSENE">343 - TSENE</option>
+                                <option value="344A - JAMES">344A - JAMES</option>
+                                <option value="344B - MICHAEL">344B - MICHAEL</option>
+                                <option value="344 - MOHAMMAD ALI">344 - MOHAMMAD ALI</option>
+                                <option value="345 - MAHAD">345 - MAHAD</option>
+                                <option value="346 - LAMBE">346 - LAMBE</option>
+                                <option value="347 - RASHID">347 - RASHID</option>
+                                <option value="348 - NEBOJSA">348 - NEBOJSA</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="orderNum">Order #</label>
+                            <input type="text" id="orderNum" placeholder="e.g. 849201" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <label for="puNum">PU #</label>
+                            <input type="text" id="puNum" placeholder="e.g. PU-4410" oninput="updateDisplay()">
+                        </div>
                     </div>
                 </div>
-                
-                <div class="input-group" style="margin-bottom: 0;">
-                    <label for="unitSelect">Select Unit &amp; Driver</label>
-                    <select id="unitSelect" onchange="updateDisplay()">
-                        <option value="101 - CONTI TRANS">101 - CONTI TRANS</option>
-                        <option value="101 - MIKE">101 - MIKE</option>
-                        <option value="103 - SMIL">103 - SMIL</option>
-                        <option value="108 - GAGA">108 - GAGA</option>
-                        <option value="218 - DUSTIN">218 - DUSTIN</option>
-                        <option value="224 - HAMDO">224 - HAMDO</option>
-                        <option value="247 - ETL">247 - ETL</option>
-                        <option value="260 - VESO">260 - VESO</option>
-                        <option value="289 - ALLAN">289 - ALLAN</option>
-                        <option value="300 - SEFER">300 - SEFER</option>
-                        <option value="310 - DALLAS">310 - DALLAS</option>
-                        <option value="314 - LINDSEY">314 - LINDSEY</option>
-                        <option value="316 - NEDJO">316 - NEDJO</option>
-                        <option value="325 - DONTE">325 - DONTE</option>
-                        <option value="327 - JON/BILL">327 - JON/BILL</option>
-                        <option value="328 - DANYALE">328 - DANYALE</option>
-                        <option value="339 - NICHOLAS">339 - NICHOLAS</option>
-                        <option value="340 - STEVEN">340 - STEVEN</option>
-                        <option value="341 - SLAVKO">341 - SLAVKO</option>
-                        <option value="342 - BOJAN">342 - BOJAN</option>
-                        <option value="343 - TSENE">343 - TSENE</option>
-                        <option value="344A - JAMES">344A - JAMES</option>
-                        <option value="344B - MICHAEL">344B - MICHAEL</option>
-                        <option value="344 - MOHAMMAD ALI">344 - MOHAMMAD ALI</option>
-                        <option value="345 - MAHAD">345 - MAHAD</option>
-                        <option value="346 - LAMBE">346 - LAMBE</option>
-                        <option value="347 - RASHID">347 - RASHID</option>
-                        <option value="348 - NEBOJSA">348 - NEBOJSA</option>
-                    </select>
+
+                <!-- CARD 2: ROUTE & SCHEDULE (STOP-BY-STOP) -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                            </div>
+                            <div class="section-title">Route &amp; Schedule</div>
+                        </div>
+                        <button type="button" class="swap-btn" onclick="swapLocations()" title="Swap Pick Up and Delivery">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                            Swap PU / DEL
+                        </button>
+                    </div>
+
+                    <div class="grid-stops">
+                        <!-- STOP 1: PICK UP -->
+                        <div class="stop-card">
+                            <div class="stop-badge-row">
+                                <span class="stop-badge pu"><span class="stop-dot"></span>Pick Up · Origin</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="puRegistry">Saved Location Preset</label>
+                                <select id="puRegistry" onchange="applyRegistry('pu')">
+                                    <option value="">-- SELECT PU LOCATION --</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="manualPU">Pick Up Address</label>
+                                <textarea id="manualPU" placeholder="Paste or type PU address..." onpaste="handleAddressPaste(event, this)" oninput="handleAddressInput(this)"></textarea>
+                            </div>
+
+                            <div class="field">
+                                <div class="label-row">
+                                    <label for="puTime">Pick Up Date / Time</label>
+                                    <div class="quick-pills">
+                                        <button type="button" class="pill-btn" onclick="setQuickTime('puTime', 'ASAP')">ASAP</button>
+                                        <button type="button" class="pill-btn" onclick="setQuickTime('puTime', 'TODAY')">TODAY</button>
+                                    </div>
+                                </div>
+                                <input type="text" id="puTime" placeholder="ASAP" oninput="updateDisplay()">
+                            </div>
+                        </div>
+
+                        <!-- STOP 2: DELIVERY -->
+                        <div class="stop-card">
+                            <div class="stop-badge-row">
+                                <span class="stop-badge del"><span class="stop-dot"></span>Delivery · Destination</span>
+                            </div>
+
+                            <div class="field">
+                                <label for="delRegistry">Saved Location Preset</label>
+                                <select id="delRegistry" onchange="applyRegistry('del')">
+                                    <option value="">-- SELECT DEL LOCATION --</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="manualDel">Delivery Address</label>
+                                <textarea id="manualDel" placeholder="Paste or type DEL address..." onpaste="handleAddressPaste(event, this)" oninput="handleAddressInput(this)"></textarea>
+                            </div>
+
+                            <div class="field">
+                                <div class="label-row">
+                                    <label for="delTime">Delivery Date / Time</label>
+                                    <div class="quick-pills">
+                                        <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'ASAP')">ASAP</button>
+                                        <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'DIRECT')">DIRECT</button>
+                                        <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'TBD')">TBD</button>
+                                    </div>
+                                </div>
+                                <input type="text" id="delTime" placeholder="ASAP" oninput="updateDisplay()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: FREIGHT SPECS & RATE -->
+                <div class="form-section" style="margin-bottom: 0;">
+                    <div class="section-header">
+                        <div class="section-header-left">
+                            <div class="section-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            </div>
+                            <div class="section-title">Freight Specs &amp; Rate</div>
+                        </div>
+                        <span class="section-hint">Step 3 · Cargo &amp; Pay</span>
+                    </div>
+
+                    <div class="grid-3" style="margin-bottom: 14px;">
+                        <div class="field">
+                            <label for="pcs">Pieces (PCS)</label>
+                            <input type="text" id="pcs" placeholder="e.g. 2" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <label for="weight">Weight (LBS)</label>
+                            <input type="text" id="weight" placeholder="e.g. 1450" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <label for="dims">Dimensions (L×W×H)</label>
+                            <input type="text" id="dims" placeholder="e.g. 1204848 or 48X40X48" oninput="formatDimsInput(this); updateDisplay()" onblur="formatDimsBlur(this); updateDisplay()">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="miles">Total Miles</label>
+                            <input type="text" id="miles" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <label for="rate">Rate ($)</label>
+                            <input type="text" id="rate" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- SECTION 2: ROUTING -->
-            <div class="form-section">
-                <div class="section-header">
-                    <div class="section-header-left">
-                        <div class="section-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
-                        </div>
-                        <div class="section-title">Routing &amp; Locations</div>
+            <!-- RIGHT COLUMN: LIVE DISPATCH PREVIEW -->
+            <div class="preview-container">
+                <div class="preview-header">
+                    <div class="preview-header-left">
+                        <div class="status-dot"></div>
+                        <div class="preview-title">Live Dispatch Preview</div>
                     </div>
-                    <button type="button" class="swap-btn" onclick="swapLocations()" title="Swap Pick Up and Delivery">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-                        Swap PU / DEL
+                    <div id="rpmBadge" class="rpm-badge">$0.00/mi</div>
+                </div>
+                
+                <div class="dispatch-pane">
+                    <div class="dispatch-box">
+                        <div id="dispatchOutput" class="dispatch-content"></div>
+                    </div>
+                </div>
+
+                <!-- CONTROLS -->
+                <div class="controls-section">
+                    <button type="button" id="clearBtn" class="action-btn clear-btn" onclick="clearFields()">
+                        Clear All
+                    </button>
+                    <button type="button" id="copyBtn" class="action-btn copy-btn" onclick="copyDispatch(true)">
+                        <svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy &amp; Log Load
                     </button>
                 </div>
-
-                <div class="row">
-                    <div class="input-group">
-                        <label for="puRegistry">Pick Up Registry</label>
-                        <select id="puRegistry" onchange="applyRegistry('pu')">
-                            <option value="">-- SELECT PU LOCATION --</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <label for="delRegistry">Delivery Registry</label>
-                        <select id="delRegistry" onchange="applyRegistry('del')">
-                            <option value="">-- SELECT DEL LOCATION --</option>
-                        </select>
-                    </div>
-                </div>
-
-                <label>Addresses <span style="text-transform:none; font-weight:400; color:var(--text-muted);">(Paste multi-line or use | for new line)</span></label>
-                <div class="row">
-                    <div class="input-group" style="margin-bottom: 0;">
-                        <textarea id="manualPU" placeholder="Enter or paste PU Address" oninput="updateDisplay()"></textarea>
-                    </div>
-                    <div class="input-group" style="margin-bottom: 0;">
-                        <textarea id="manualDel" placeholder="Enter or paste DEL Address" oninput="updateDisplay()"></textarea>
-                    </div>
-                </div>
+                <div class="shortcut-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to copy &amp; log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy without logging</a></div>
             </div>
-
-            <!-- SECTION 3: LOAD DETAILS -->
-            <div class="form-section" style="margin-bottom: 0;">
-                <div class="section-header">
-                    <div class="section-header-left">
-                        <div class="section-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                        </div>
-                        <div class="section-title">Load Details</div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="input-group">
-                        <label>Order Numbers</label>
-                        <input type="text" id="orderNum" placeholder="Order #" oninput="updateDisplay()" style="margin-bottom: 10px;">
-                        <input type="text" id="puNum" placeholder="PU #" oninput="updateDisplay()">
-                    </div>
-                    <div class="input-group">
-                        <label>Dimensions &amp; Weight</label>
-                        <div class="row" style="margin-bottom: 10px; gap:10px;">
-                            <input type="text" id="pcs" placeholder="PCS" oninput="updateDisplay()">
-                            <input type="text" id="weight" placeholder="WT (LBS)" oninput="updateDisplay()">
-                        </div>
-                        <input type="text" id="dims" placeholder="DIMS (E.G. 120X48X48)" oninput="formatDimsInput(this); updateDisplay()" onblur="formatDimsBlur(this); updateDisplay()">
-                    </div>
-                </div>
-                
-                <div class="row">
-                    <div class="input-group">
-                        <div class="label-row">
-                            <label for="puTime">PU Date/Time</label>
-                            <div class="quick-pills">
-                                <button type="button" class="pill-btn" onclick="setQuickTime('puTime', 'ASAP')">ASAP</button>
-                                <button type="button" class="pill-btn" onclick="setQuickTime('puTime', 'TODAY')">TODAY</button>
-                            </div>
-                        </div>
-                        <input type="text" id="puTime" placeholder="ASAP" oninput="updateDisplay()">
-                    </div>
-                    <div class="input-group">
-                        <div class="label-row">
-                            <label for="delTime">Del Date/Time</label>
-                            <div class="quick-pills">
-                                <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'ASAP')">ASAP</button>
-                                <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'DIRECT')">DIRECT</button>
-                                <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'TBD')">TBD</button>
-                            </div>
-                        </div>
-                        <input type="text" id="delTime" placeholder="ASAP" oninput="updateDisplay()">
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="input-group" style="margin-bottom: 0;">
-                        <label for="miles">Miles</label>
-                        <input type="text" id="miles" placeholder="0" oninput="updateDisplay()">
-                    </div>
-                    <div class="input-group" style="margin-bottom: 0;">
-                        <label for="rate">Rate ($)</label>
-                        <input type="text" id="rate" placeholder="0" oninput="updateDisplay()">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT COLUMN: OUTPUT -->
-        <div class="preview-container">
-            <div class="preview-header">
-                <div class="preview-header-left">
-                    <div class="status-dot"></div>
-                    <div class="preview-title">Live Dispatch Preview</div>
-                </div>
-                <div id="rpmBadge" class="rpm-badge">$0.00/mi</div>
-            </div>
-            
-            <div class="dispatch-pane">
-                <div id="dispatchOutput" class="dispatch-content"></div>
-            </div>
-
-            <!-- CONTROLS -->
-            <div class="controls-section">
-                <button type="button" id="clearBtn" class="action-btn clear-btn" onclick="clearFields()">
-                    Clear Fields
-                </button>
-                <button type="button" id="copyBtn" class="action-btn copy-btn" onclick="copyDispatch()">
-                    <svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    Copy Dispatch
-                </button>
-            </div>
-            <div class="shortcut-hint">Tip: Press Ctrl + Enter (or ⌘ + Enter) anytime to copy</div>
         </div>
     </div>
+
+    <!-- ==================== VIEW 2: DRIVER HISTORY ==================== -->
+    <div id="viewHistory" class="view-panel">
+        
+        <!-- KPI SUMMARY STRIP -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Loads Logged</div>
+                <div id="kpiLoads" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Miles</div>
+                <div id="kpiMiles" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Gross Rate</div>
+                <div id="kpiRate" class="kpi-value green">$0.00</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Fleet Avg $/Mile</div>
+                <div id="kpiRpm" class="kpi-value blue">$0.00</div>
+            </div>
+        </div>
+
+        <!-- FILTER & EXPORT TOOLBAR -->
+        <div class="history-toolbar">
+            <div class="filter-group">
+                <select id="historyDriverFilter" onchange="renderHistory()">
+                    <option value="ALL">All Drivers &amp; Units</option>
+                </select>
+                <select id="historyDateFilter" onchange="renderHistory()">
+                    <option value="ALL">All Time</option>
+                    <option value="TODAY">Today</option>
+                    <option value="WEEK">Last 7 Days</option>
+                    <option value="MONTH">This Month</option>
+                </select>
+            </div>
+            <div class="toolbar-actions">
+                <button type="button" id="syncLocalBtn" class="btn-sm primary-tint" style="display:none;" onclick="syncLocalToCloud()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
+                    <span id="syncLocalLabel">Sync Local Loads to Cloud</span>
+                </button>
+                <button type="button" class="btn-sm" onclick="exportHistoryCSV()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Export CSV
+                </button>
+                <button type="button" id="clearHistoryBtn" class="btn-sm danger" onclick="clearAllHistory()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Clear History
+                </button>
+            </div>
+        </div>
+
+        <!-- DRIVER TOTALS LEADERBOARD TABLE -->
+        <div class="form-section">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <div class="section-title">Driver Totals Breakdown</div>
+                </div>
+                <span class="section-hint">Click any driver row to filter loads below</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Unit &amp; Driver</th>
+                            <th class="num">Loads Done</th>
+                            <th class="num">Total Miles</th>
+                            <th class="num">Total Rate</th>
+                            <th class="num">Avg $/Mi</th>
+                            <th>Last Dispatch</th>
+                        </tr>
+                    </thead>
+                    <tbody id="driverTotalsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- INDIVIDUAL LOGGED LOADS TABLE -->
+        <div class="form-section" style="margin-bottom: 0;">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    </div>
+                    <div class="section-title">Logged Dispatch History</div>
+                </div>
+                <span id="filteredLogCount" class="section-hint">0 loads</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Logged Date</th>
+                            <th>Unit &amp; Driver</th>
+                            <th>Order / PU #</th>
+                            <th>Route (PU → DEL)</th>
+                            <th class="num">Miles</th>
+                            <th class="num">Rate</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dispatchLogBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
 </div>
 
-<footer>VERSION 6.8 - CONTI TRANS CORE</footer>
+<footer>VERSION 8.2 · CONTI TRANS CORE · FIREBASE CLOUD SYNC</footer>
 
-<script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+        getFirestore,
+        collection,
+        doc,
+        setDoc,
+        deleteDoc,
+        onSnapshot,
+        query,
+        orderBy,
+        writeBatch
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAUUIWdGoDIbGKr1pnZ4pEqRXab37vOlRE",
+        authDomain: "ctdd-2492d.firebaseapp.com",
+        projectId: "ctdd-2492d",
+        storageBucket: "ctdd-2492d.firebasestorage.app",
+        messagingSenderId: "255700430967",
+        appId: "1:255700430967:web:861a9f87be0a2d20f85672",
+        measurementId: "G-2S1G0R9Z4S"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const DISPATCHES_COL = collection(db, "dispatches");
+    const LOCAL_CACHE_KEY = 'ctdd_dispatch_history_v1';
+
+    let dispatchRecords = [];
+    let cloudConnected = false;
+
     const LOCATION_REGISTRY = [
         {
             group: "CHARLOTTE, NC",
@@ -682,6 +1367,108 @@
         }
     ];
 
+    function setCloudStatus(state, label) {
+        const pill = document.getElementById('cloudStatusPill');
+        const text = document.getElementById('cloudStatusText');
+        pill.className = 'meta-pill ' + state;
+        text.textContent = label;
+    }
+
+    function showFirestoreBanner(msg) {
+        const banner = document.getElementById('firestoreErrorBanner');
+        if (!msg) {
+            banner.style.display = 'none';
+            return;
+        }
+        banner.innerHTML = msg;
+        banner.style.display = 'block';
+    }
+
+    function readLocalCache() {
+        try {
+            const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
+    function writeLocalCache(list) {
+        try {
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(list));
+        } catch (err) {
+            console.warn('Local cache write skipped:', err);
+        }
+    }
+
+    function checkUnsyncedLocalLoads() {
+        const localItems = readLocalCache();
+        const cloudIds = new Set(dispatchRecords.map(d => d.id));
+        const unsynced = localItems.filter(item => item && item.id && !cloudIds.has(item.id));
+        const btn = document.getElementById('syncLocalBtn');
+        const label = document.getElementById('syncLocalLabel');
+
+        if (cloudConnected && unsynced.length > 0) {
+            label.textContent = `Sync ${unsynced.length} Local ${unsynced.length === 1 ? 'Load' : 'Loads'} to Cloud`;
+            btn.style.display = 'inline-flex';
+        } else {
+            btn.style.display = 'none';
+        }
+    }
+
+    async function syncLocalToCloud() {
+        const localItems = readLocalCache();
+        const cloudIds = new Set(dispatchRecords.map(d => d.id));
+        const unsynced = localItems.filter(item => item && item.id && !cloudIds.has(item.id));
+        if (unsynced.length === 0) return;
+
+        setCloudStatus('cloud-syncing', 'Syncing Local Loads...');
+        try {
+            const batch = writeBatch(db);
+            unsynced.forEach(item => {
+                batch.set(doc(db, "dispatches", item.id), item);
+            });
+            await batch.commit();
+            setCloudStatus('cloud-online', 'Firebase Synced');
+            showFirestoreBanner('');
+        } catch (err) {
+            console.error('Batch sync failed:', err);
+            setCloudStatus('cloud-error', 'Sync Blocked (Check Rules)');
+            showFirestoreBanner('<strong>Firebase Permission Error:</strong> Make sure your Firestore Security Rules allow read/write on <code>/dispatches/{docId}</code> and click <strong>Publish</strong>.');
+        }
+    }
+
+    function initFirestoreListener() {
+        // Load local cache immediately so UI is instant before first cloud snapshot
+        dispatchRecords = readLocalCache();
+        updateHistoryBadge();
+
+        const q = query(DISPATCHES_COL, orderBy("timestamp", "desc"));
+        onSnapshot(q, (snapshot) => {
+            cloudConnected = true;
+            const cloudList = [];
+            snapshot.forEach((docSnap) => {
+                cloudList.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            dispatchRecords = cloudList;
+            writeLocalCache(cloudList);
+            updateHistoryBadge();
+            setCloudStatus('cloud-online', 'Firebase Synced');
+            showFirestoreBanner('');
+            checkUnsyncedLocalLoads();
+
+            if (document.getElementById('viewHistory').classList.contains('active')) {
+                renderHistory();
+            }
+        }, (err) => {
+            cloudConnected = false;
+            console.error('Firestore listener error:', err);
+            setCloudStatus('cloud-error', 'Firebase Offline / Rules');
+            showFirestoreBanner('<strong>Firestore Not Connected:</strong> Check that Cloud Firestore is enabled and your Security Rules allow <code>allow read, write: if true;</code> on <code>/dispatches/{docId}</code>.');
+        });
+    }
+
     function populateRegistries() {
         ['puRegistry', 'delRegistry'].forEach(selectId => {
             const select = document.getElementById(selectId);
@@ -697,6 +1484,65 @@
                 select.appendChild(optgroup);
             });
         });
+
+        const unitSelect = document.getElementById('unitSelect');
+        const driverFilter = document.getElementById('historyDriverFilter');
+        Array.from(unitSelect.options).forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt.value;
+            o.textContent = opt.textContent;
+            driverFilter.appendChild(o);
+        });
+    }
+
+    function switchTab(tab) {
+        const isBuilder = tab === 'builder';
+        document.getElementById('tabBuilder').classList.toggle('active', isBuilder);
+        document.getElementById('tabHistory').classList.toggle('active', !isBuilder);
+        document.getElementById('viewBuilder').classList.toggle('active', isBuilder);
+        document.getElementById('viewHistory').classList.toggle('active', !isBuilder);
+
+        if (!isBuilder) {
+            checkUnsyncedLocalLoads();
+            renderHistory();
+        }
+    }
+
+    function cleanAddressText(raw) {
+        return raw
+            .replace(/\u00AD/g, '-')
+            .split(/\r?\n|\|/)
+            .map(line => line.trim())
+            .map(line => line.replace(/^(PICK\s*UP|DELIVER(Y)?|SHIPPER|CONSIGNEE|STOP\s*\d*)\s*:\s*/i, ''))
+            .filter(line => {
+                if (!line) return false;
+                if (/^\d{1,2}\/\d{1,2}\/\d{2,4}(\s|$|\[|\(|@)/.test(line)) return false;
+                if (/^\d{4}-\d{2}-\d{2}(\s|$|\[|\(|@)/.test(line)) return false;
+                if (/^\[?\d{1,2}:\d{2}(\s*[-–—]\s*\d{1,2}:\d{2})?\]?(\s*[A-Z]{2,4})?$/i.test(line)) return false;
+                return true;
+            })
+            .map(line => line.toUpperCase())
+            .join('\n');
+    }
+
+    function handleAddressPaste(e, textarea) {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = textarea.value.slice(0, start);
+        const after = textarea.value.slice(end);
+
+        textarea.value = cleanAddressText(before + pasted + after);
+        updateDisplay();
+    }
+
+    function handleAddressInput(textarea) {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        textarea.value = textarea.value.toUpperCase();
+        textarea.setSelectionRange(start, end);
+        updateDisplay();
     }
 
     function formatDimsInput(input) {
@@ -704,8 +1550,18 @@
     }
 
     function formatDimsBlur(input) {
-        if (/^\d{6}$/.test(input.value)) {
-            input.value = input.value.slice(0,2) + 'X' + input.value.slice(2,4) + 'X' + input.value.slice(4,6);
+        const val = input.value.trim();
+        if (/^\d{6}$/.test(val)) {
+            input.value = `${val.slice(0, 2)}X${val.slice(2, 4)}X${val.slice(4, 6)}`;
+        } else if (/^\d{7}$/.test(val)) {
+            input.value = `${val.slice(0, 3)}X${val.slice(3, 5)}X${val.slice(5, 7)}`;
+        } else if (/^\d{8}$/.test(val)) {
+            const midThree = parseInt(val.slice(3, 6), 10);
+            if (midThree >= 100 && midThree <= 120) {
+                input.value = `${val.slice(0, 3)}X${val.slice(3, 6)}X${val.slice(6, 8)}`;
+            } else {
+                input.value = `${val.slice(0, 3)}X${val.slice(3, 5)}X${val.slice(5, 8)}`;
+            }
         }
     }
 
@@ -741,27 +1597,26 @@
         updateDisplay();
     }
 
+    function parseNumber(val) {
+        const num = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
+        return Number.isFinite(num) ? num : 0;
+    }
+
     function updateDisplay() {
         const unit = document.getElementById('unitSelect').value;
         const puTime = document.getElementById('puTime').value.trim() || "ASAP";
         const delTime = document.getElementById('delTime').value.trim() || "ASAP";
         
         const formatAddr = (id) => {
-            const val = document.getElementById(id).value.trim();
-            if (!val) return "TBD";
-            return val
-                .split(/\r?\n|\|/)
-                .map(line => line.trim())
-                .filter(Boolean)
-                .join('\n');
+            const cleaned = cleanAddressText(document.getElementById(id).value);
+            return cleaned || "TBD";
         };
 
         const rawMiles = document.getElementById('miles').value.trim();
         const rawRate = document.getElementById('rate').value.trim().replace(/^\$/, '');
 
-        // Live RPM Badge calculation
-        const numMiles = parseFloat(rawMiles.replace(/,/g, ''));
-        const numRate = parseFloat(rawRate.replace(/,/g, ''));
+        const numMiles = parseNumber(rawMiles);
+        const numRate = parseNumber(rawRate);
         const rpmBadge = document.getElementById('rpmBadge');
         if (numMiles > 0 && numRate > 0) {
             rpmBadge.textContent = `$${(numRate / numMiles).toFixed(2)}/mi`;
@@ -798,34 +1653,121 @@ RATE: $${rawRate || "0"}`;
         ids.forEach(id => {
             document.getElementById(id).value = '';
         });
-        document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+        document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
         updateDisplay();
 
         btn.classList.add('active-clear');
         btn.innerText = "Cleared!";
         setTimeout(() => {
             btn.classList.remove('active-clear');
-            btn.innerText = "Clear Fields";
+            btn.innerText = "Clear All";
         }, 1800);
     }
 
-    function copyDispatch() {
+    function updateHistoryBadge() {
+        const badge = document.getElementById('historyTabBadge');
+        if (badge) {
+            badge.textContent = dispatchRecords.length;
+        }
+    }
+
+    async function logCurrentDispatch(dispatchText) {
+        const unit = document.getElementById('unitSelect').value;
+        const orderNum = document.getElementById('orderNum').value.trim();
+        const puNum = document.getElementById('puNum').value.trim();
+        const puAddr = cleanAddressText(document.getElementById('manualPU').value);
+        const delAddr = cleanAddressText(document.getElementById('manualDel').value);
+        const puTime = document.getElementById('puTime').value.trim() || 'ASAP';
+        const delTime = document.getElementById('delTime').value.trim() || 'ASAP';
+        const pcs = document.getElementById('pcs').value.trim();
+        const weight = document.getElementById('weight').value.trim();
+        const dims = document.getElementById('dims').value.trim();
+        const miles = parseNumber(document.getElementById('miles').value);
+        const rate = parseNumber(document.getElementById('rate').value);
+
+        const now = Date.now();
+        const recent = dispatchRecords[0];
+        const isQuickDuplicate = recent &&
+            (now - recent.timestamp < 120000) &&
+            recent.unit === unit &&
+            recent.orderNum === orderNum &&
+            recent.puAddr === puAddr &&
+            recent.delAddr === delAddr;
+
+        const docId = isQuickDuplicate
+            ? recent.id
+            : 'load_' + now + '_' + Math.random().toString(36).slice(2, 6);
+
+        const entry = {
+            id: docId,
+            timestamp: now,
+            unit,
+            orderNum,
+            puNum,
+            puAddr,
+            delAddr,
+            puTime,
+            delTime,
+            pcs,
+            weight,
+            dims,
+            miles,
+            rate,
+            dispatchText
+        };
+
+        // Optimistically update local state & cache immediately
+        if (isQuickDuplicate) {
+            dispatchRecords[0] = entry;
+        } else {
+            dispatchRecords.unshift(entry);
+        }
+        writeLocalCache(dispatchRecords);
+        updateHistoryBadge();
+
+        setCloudStatus('cloud-syncing', 'Saving to Firebase...');
+        try {
+            await setDoc(doc(db, "dispatches", docId), entry);
+            setCloudStatus('cloud-online', 'Firebase Synced');
+            showFirestoreBanner('');
+        } catch (err) {
+            console.error('Firestore write failed:', err);
+            setCloudStatus('cloud-error', 'Save Blocked (Check Rules)');
+            showFirestoreBanner('<strong>Load copied, but Firebase save failed:</strong> Check your Firestore Rules in the Firebase Console and make sure <code>allow read, write: if true;</code> is published.');
+        }
+    }
+
+    function copyDispatch(shouldLog = true) {
+        const dimsInput = document.getElementById('dims');
+        if (dimsInput) {
+            formatDimsBlur(dimsInput);
+            updateDisplay();
+        }
+
         const btn = document.getElementById('copyBtn');
         const text = document.getElementById('dispatchOutput').innerText;
 
+        if (shouldLog) {
+            logCurrentDispatch(text);
+        }
+
         const showCopiedFeedback = () => {
             btn.classList.add('copied');
-            btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`;
+            btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> ${shouldLog ? 'Copied & Logged!' : 'Copied!'}`;
             setTimeout(() => {
                 btn.classList.remove('copied');
-                btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy Dispatch`;
+                btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy &amp; Log Load`;
             }, 1800);
         };
 
+        writeClipboard(text, showCopiedFeedback);
+    }
+
+    function writeClipboard(text, callback) {
         if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(() => fallbackCopy(text, showCopiedFeedback));
+            navigator.clipboard.writeText(text).then(callback).catch(() => fallbackCopy(text, callback));
         } else {
-            fallbackCopy(text, showCopiedFeedback);
+            fallbackCopy(text, callback);
         }
     }
 
@@ -838,18 +1780,314 @@ RATE: $${rawRate || "0"}`;
         tempArea.select();
         document.execCommand('copy');
         document.body.removeChild(tempArea);
-        callback();
+        if (callback) callback();
+    }
+
+    function formatCurrency(num) {
+        return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatShortDate(ts) {
+        const d = new Date(ts);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' +
+               d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
+    function summarizeStop(addr) {
+        if (!addr) return 'TBD';
+        const lines = addr.split('\n').filter(Boolean);
+        if (lines.length === 1) return lines[0];
+        return `${lines[0]} (${lines[lines.length - 1]})`;
+    }
+
+    function getFilteredHistory() {
+        const driverFilter = document.getElementById('historyDriverFilter').value;
+        const dateFilter = document.getElementById('historyDateFilter').value;
+
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const sevenDaysAgo = now.getTime() - (7 * 24 * 60 * 60 * 1000);
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+        return dispatchRecords.filter(item => {
+            if (driverFilter !== 'ALL' && item.unit !== driverFilter) return false;
+            if (dateFilter === 'TODAY' && item.timestamp < startOfToday) return false;
+            if (dateFilter === 'WEEK' && item.timestamp < sevenDaysAgo) return false;
+            if (dateFilter === 'MONTH' && item.timestamp < startOfMonth) return false;
+            return true;
+        });
+    }
+
+    function renderHistory() {
+        const items = getFilteredHistory();
+        const driverFilter = document.getElementById('historyDriverFilter').value;
+
+        let totalMiles = 0;
+        let totalRate = 0;
+        items.forEach(item => {
+            totalMiles += parseNumber(item.miles);
+            totalRate += parseNumber(item.rate);
+        });
+        const avgRpm = totalMiles > 0 ? (totalRate / totalMiles) : 0;
+
+        document.getElementById('kpiLoads').textContent = items.length.toLocaleString('en-US');
+        document.getElementById('kpiMiles').textContent = totalMiles.toLocaleString('en-US');
+        document.getElementById('kpiRate').textContent = formatCurrency(totalRate);
+        document.getElementById('kpiRpm').textContent = formatCurrency(avgRpm);
+
+        const dateFilter = document.getElementById('historyDateFilter').value;
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const sevenDaysAgo = now.getTime() - (7 * 24 * 60 * 60 * 1000);
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+        const dateFilteredAllDrivers = dispatchRecords.filter(item => {
+            if (dateFilter === 'TODAY' && item.timestamp < startOfToday) return false;
+            if (dateFilter === 'WEEK' && item.timestamp < sevenDaysAgo) return false;
+            if (dateFilter === 'MONTH' && item.timestamp < startOfMonth) return false;
+            return true;
+        });
+
+        const driverMap = {};
+        dateFilteredAllDrivers.forEach(item => {
+            if (!driverMap[item.unit]) {
+                driverMap[item.unit] = {
+                    unit: item.unit,
+                    loads: 0,
+                    miles: 0,
+                    rate: 0,
+                    lastTimestamp: item.timestamp
+                };
+            }
+            const grp = driverMap[item.unit];
+            grp.loads += 1;
+            grp.miles += parseNumber(item.miles);
+            grp.rate += parseNumber(item.rate);
+            if (item.timestamp > grp.lastTimestamp) {
+                grp.lastTimestamp = item.timestamp;
+            }
+        });
+
+        const driverRows = Object.values(driverMap).sort((a, b) => b.rate - a.rate || b.loads - a.loads);
+        const driverBody = document.getElementById('driverTotalsBody');
+
+        if (driverRows.length === 0) {
+            driverBody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><strong>No dispatches logged yet</strong>Build a load and click "Copy & Log Load" to start tracking driver totals in Firebase.</div></td></tr>`;
+        } else {
+            driverBody.innerHTML = driverRows.map(d => {
+                const rpm = d.miles > 0 ? (d.rate / d.miles) : 0;
+                const isSelected = driverFilter === d.unit;
+                return `
+                    <tr class="driver-row ${isSelected ? 'selected-driver' : ''}" onclick="toggleDriverFilter('${d.unit.replace(/'/g, "\\'")}')">
+                        <td><span class="driver-pill">${d.unit}</span></td>
+                        <td class="num"><span class="load-count-badge">${d.loads}</span></td>
+                        <td class="num">${d.miles.toLocaleString('en-US')}</td>
+                        <td class="num rate-text">${formatCurrency(d.rate)}</td>
+                        <td class="num">${formatCurrency(rpm)}</td>
+                        <td style="color:var(--text-muted); font-size:12px;">${formatShortDate(d.lastTimestamp)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('filteredLogCount').textContent = `${items.length} ${items.length === 1 ? 'load' : 'loads'}`;
+        const logBody = document.getElementById('dispatchLogBody');
+
+        if (items.length === 0) {
+            logBody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><strong>No loads match the current filter</strong>Try switching the driver or timeframe filter above.</div></td></tr>`;
+        } else {
+            logBody.innerHTML = items.map(item => {
+                const refParts = [];
+                if (item.orderNum) refParts.push(`ORD: ${item.orderNum}`);
+                if (item.puNum) refParts.push(`PU: ${item.puNum}`);
+                const refText = refParts.length ? refParts.join(' · ') : '---';
+
+                return `
+                    <tr>
+                        <td style="white-space:nowrap; color:var(--text-muted); font-size:12px;">${formatShortDate(item.timestamp)}</td>
+                        <td style="font-weight:600; white-space:nowrap;">${item.unit}</td>
+                        <td style="font-family:'JetBrains Mono', monospace; font-size:12px;">${refText}</td>
+                        <td class="route-cell">${summarizeStop(item.puAddr)}<span class="route-arrow">→</span>${summarizeStop(item.delAddr)}</td>
+                        <td class="num">${parseNumber(item.miles).toLocaleString('en-US')}</td>
+                        <td class="num rate-text">${formatCurrency(parseNumber(item.rate))}</td>
+                        <td>
+                            <div class="row-actions">
+                                <button type="button" class="mini-btn" onclick="loadEntryIntoBuilder('${item.id}')" title="Load back into Dispatch Builder">Load</button>
+                                <button type="button" class="mini-btn" onclick="copySavedEntry('${item.id}', this)" title="Copy dispatch text">Copy</button>
+                                <button type="button" class="mini-btn del" onclick="deleteHistoryEntry('${item.id}')" title="Delete entry">✕</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    }
+
+    function toggleDriverFilter(unit) {
+        const select = document.getElementById('historyDriverFilter');
+        select.value = (select.value === unit) ? 'ALL' : unit;
+        renderHistory();
+    }
+
+    function loadEntryIntoBuilder(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        document.getElementById('unitSelect').value = item.unit;
+        document.getElementById('orderNum').value = item.orderNum || '';
+        document.getElementById('puNum').value = item.puNum || '';
+        document.getElementById('manualPU').value = item.puAddr || '';
+        document.getElementById('manualDel').value = item.delAddr || '';
+        document.getElementById('puTime').value = item.puTime === 'ASAP' ? '' : (item.puTime || '');
+        document.getElementById('delTime').value = item.delTime === 'ASAP' ? '' : (item.delTime || '');
+        document.getElementById('pcs').value = item.pcs || '';
+        document.getElementById('weight').value = item.weight || '';
+        document.getElementById('dims').value = item.dims || '';
+        document.getElementById('miles').value = item.miles || '';
+        document.getElementById('rate').value = item.rate || '';
+
+        updateDisplay();
+        switchTab('builder');
+    }
+
+    function copySavedEntry(id, btnEl) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item || !item.dispatchText) return;
+        writeClipboard(item.dispatchText, () => {
+            const orig = btnEl.textContent;
+            btnEl.textContent = 'Copied!';
+            btnEl.style.color = '#059669';
+            btnEl.style.borderColor = '#10b981';
+            setTimeout(() => {
+                btnEl.textContent = orig;
+                btnEl.style.color = '';
+                btnEl.style.borderColor = '';
+            }, 1400);
+        });
+    }
+
+    async function deleteHistoryEntry(id) {
+        dispatchRecords = dispatchRecords.filter(item => item.id !== id);
+        writeLocalCache(dispatchRecords);
+        updateHistoryBadge();
+        renderHistory();
+
+        setCloudStatus('cloud-syncing', 'Deleting...');
+        try {
+            await deleteDoc(doc(db, "dispatches", id));
+            setCloudStatus('cloud-online', 'Firebase Synced');
+        } catch (err) {
+            console.error('Delete failed:', err);
+            setCloudStatus('cloud-error', 'Delete Failed');
+        }
+    }
+
+    let clearConfirmTimer = null;
+    async function clearAllHistory() {
+        const btn = document.getElementById('clearHistoryBtn');
+        const resetBtnLabel = () => {
+            btn.dataset.confirm = 'false';
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Clear History`;
+        };
+
+        if (btn.dataset.confirm !== 'true') {
+            btn.dataset.confirm = 'true';
+            btn.textContent = 'Click again to confirm';
+            clearConfirmTimer = setTimeout(resetBtnLabel, 3000);
+            return;
+        }
+
+        clearTimeout(clearConfirmTimer);
+        resetBtnLabel();
+
+        const toDelete = [...dispatchRecords];
+        dispatchRecords = [];
+        writeLocalCache([]);
+        updateHistoryBadge();
+        renderHistory();
+
+        setCloudStatus('cloud-syncing', 'Clearing Cloud...');
+        try {
+            for (let i = 0; i < toDelete.length; i += 450) {
+                const batch = writeBatch(db);
+                toDelete.slice(i, i + 450).forEach(item => {
+                    batch.delete(doc(db, "dispatches", item.id));
+                });
+                await batch.commit();
+            }
+            setCloudStatus('cloud-online', 'Firebase Synced');
+        } catch (err) {
+            console.error('Clear history failed:', err);
+            setCloudStatus('cloud-error', 'Clear Failed');
+        }
+    }
+
+    function exportHistoryCSV() {
+        const items = getFilteredHistory();
+        if (items.length === 0) return;
+
+        const headers = ['Date', 'Unit & Driver', 'Order #', 'PU #', 'Pick Up', 'Delivery', 'PCS', 'Weight', 'Dims', 'Miles', 'Rate'];
+        const rows = items.map(i => [
+            new Date(i.timestamp).toLocaleString(),
+            i.unit,
+            i.orderNum,
+            i.puNum,
+            (i.puAddr || '').replace(/\n/g, ', '),
+            (i.delAddr || '').replace(/\n/g, ', '),
+            i.pcs,
+            i.weight,
+            i.dims,
+            i.miles,
+            i.rate
+        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `conti-trans-dispatch-history-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
     }
 
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-            e.preventDefault();
-            copyDispatch();
+            if (document.getElementById('viewBuilder').classList.contains('active')) {
+                e.preventDefault();
+                copyDispatch(true);
+            }
         }
+    });
+
+    // Expose handlers globally for inline HTML attributes
+    Object.assign(window, {
+        switchTab,
+        updateDisplay,
+        swapLocations,
+        applyRegistry,
+        handleAddressPaste,
+        handleAddressInput,
+        setQuickTime,
+        formatDimsInput,
+        formatDimsBlur,
+        clearFields,
+        copyDispatch,
+        renderHistory,
+        exportHistoryCSV,
+        clearAllHistory,
+        toggleDriverFilter,
+        loadEntryIntoBuilder,
+        copySavedEntry,
+        deleteHistoryEntry,
+        syncLocalToCloud
     });
 
     populateRegistries();
     updateDisplay();
+    initFirestoreListener();
 </script>
 </body>
 </html>
