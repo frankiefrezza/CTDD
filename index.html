@@ -233,7 +233,7 @@
             color: var(--text-muted);
         }
 
-        /* ================= TEAM ACCESS MODAL ================= */
+        /* ================= MODALS ================= */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -301,7 +301,7 @@
             flex-direction: column;
             gap: 8px;
             margin-top: 10px;
-            max-height: 210px;
+            max-height: 240px;
             overflow-y: auto;
         }
 
@@ -309,6 +309,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             padding: 9px 12px;
             background: var(--surface-sub);
             border: 1px solid var(--border);
@@ -316,11 +317,92 @@
             font-size: 13px;
         }
 
+        .team-item.inactive-row {
+            opacity: 0.72;
+            background: #f8fafc;
+        }
+
         .team-user-info {
             display: flex;
             align-items: center;
             gap: 8px;
             font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .status-badge.active {
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        .status-badge.inactive {
+            background: var(--border);
+            color: var(--text-muted);
+        }
+
+        .driver-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .driver-search-input {
+            flex: 1;
+            min-width: 160px;
+            padding: 6px 10px;
+            font-size: 12.5px;
+        }
+
+        .saved-loc-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .saved-loc-header {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .saved-loc-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .saved-loc-group-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .saved-loc-addr {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: pre-line;
+            line-height: 1.35;
         }
 
         .role-tag {
@@ -630,7 +712,7 @@
         /* Grid Helpers */
         .grid-assignment {
             display: grid;
-            grid-template-columns: 1.45fr 1fr 1fr;
+            grid-template-columns: 1.55fr 1fr 1fr;
             gap: 14px;
         }
 
@@ -731,6 +813,7 @@
             justify-content: space-between;
             margin-bottom: 5px;
             gap: 6px;
+            min-height: 19px;
         }
 
         label {
@@ -746,7 +829,8 @@
         }
 
         .quick-pills {
-            display: flex;
+            display: inline-flex;
+            align-items: center;
             gap: 4px;
         }
 
@@ -760,12 +844,42 @@
             border-radius: 4px;
             cursor: pointer;
             transition: all 0.15s ease;
+            white-space: nowrap;
         }
 
         .pill-btn:hover {
             background: var(--primary-soft);
             border-color: var(--primary);
             color: var(--primary);
+        }
+
+        .pill-btn.save-pill {
+            color: var(--primary);
+            border-color: rgba(37, 99, 235, 0.3);
+            background: var(--primary-soft);
+        }
+
+        .pill-btn.save-pill:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .pill-btn.remove-pill {
+            display: none;
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.3);
+            background: var(--danger-soft);
+        }
+
+        .pill-btn.remove-pill.visible {
+            display: inline-block;
+        }
+
+        .pill-btn.remove-pill:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
         }
 
         select, input, textarea {
@@ -901,14 +1015,16 @@
         }
 
         .dispatch-content {
-            white-space: pre-wrap;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-            line-height: 1.65;
-            color: #1e293b;
-            width: 100%;
-            user-select: all;
-        }
+    white-space: pre-wrap;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; /* or keep 'JetBrains Mono', monospace */
+    font-size: 15px;      /* bumped up from 13px for readability */
+    font-weight: 500;     /* 500 or 600 makes characters much clearer */
+    line-height: 1.65;
+    color: #0f172a;       /* crisp dark slate instead of lighter #1e293b */
+    width: 100%;
+    user-select: all;
+}
+
 
         /* Action Buttons */
         .controls-section {
@@ -1052,6 +1168,34 @@
             min-width: 155px;
             padding: 8px 32px 8px 11px;
             font-size: 13px;
+        }
+
+        .toggle-check-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+
+        .toggle-check-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .toggle-check-pill input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--primary);
+            cursor: pointer;
         }
 
         .toolbar-actions {
@@ -1335,12 +1479,19 @@
             color: var(--text-main);
             cursor: pointer;
             transition: all 0.12s ease;
+            white-space: nowrap;
         }
 
         .mini-btn:hover {
             border-color: var(--primary);
             color: var(--primary);
             background: var(--primary-soft);
+        }
+
+        .mini-btn.toggle-status:hover {
+            border-color: var(--amber);
+            color: #b45309;
+            background: var(--amber-soft);
         }
 
         .mini-btn.del:hover {
@@ -1599,6 +1750,101 @@
     </div>
 </div>
 
+<!-- ==================== MANAGE DRIVERS MODAL ==================== -->
+<div id="manageDriversModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeManageDriversModal()">
+    <div class="modal-card" style="max-width: 520px;">
+        <div class="modal-header">
+            <div class="modal-title">Manage Drivers &amp; Units</div>
+            <button type="button" class="modal-close" onclick="closeManageDriversModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form onsubmit="handleAddDriverSubmit(event)" autocomplete="off" style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+                <div class="grid-2" style="margin-bottom:10px;">
+                    <div class="field">
+                        <label for="newDriverUnit">Unit #</label>
+                        <input type="text" id="newDriverUnit" placeholder="e.g. 350 or 101A" required>
+                    </div>
+                    <div class="field">
+                        <label for="newDriverName">Driver / Fleet Name</label>
+                        <input type="text" id="newDriverName" placeholder="e.g. MARKO" required>
+                    </div>
+                </div>
+                <div id="driverModalFeedback" class="auth-error" style="margin-bottom:10px;"></div>
+                <button type="submit" id="addDriverBtn" class="auth-submit-btn" style="padding:9px 14px; font-size:13px;">+ Add Active Driver to Firebase</button>
+            </form>
+
+            <div class="driver-filter-bar">
+                <input type="text" id="driverSearchInput" class="driver-search-input" placeholder="Search unit or driver..." oninput="renderDriversManagerList()">
+                <div class="breakdown-switch" role="group" aria-label="Filter Drivers by Status">
+                    <button type="button" id="drvFilterAllBtn" class="breakdown-btn active" onclick="setDriverManagerFilter('all')">All</button>
+                    <button type="button" id="drvFilterActiveBtn" class="breakdown-btn" onclick="setDriverManagerFilter('active')">Active</button>
+                    <button type="button" id="drvFilterInactiveBtn" class="breakdown-btn" onclick="setDriverManagerFilter('inactive')">Inactive</button>
+                </div>
+            </div>
+
+            <div id="driversManagerList" class="team-list" style="max-height: 270px;"></div>
+
+            <div class="confirm-actions" style="margin-top: 16px;">
+                <button type="button" class="btn-confirm-cancel" onclick="closeManageDriversModal()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== SAVE FREQUENT LOCATION MODAL ==================== -->
+<div id="saveLocationModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeSaveLocationModal()">
+    <div class="modal-card" style="max-width: 460px;">
+        <div class="modal-header">
+            <div class="modal-title">Add Frequent Location</div>
+            <button type="button" class="modal-close" onclick="closeSaveLocationModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form onsubmit="handleSaveLocationSubmit(event)" autocomplete="off">
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="saveLocLabelInput">Dropdown Preset Name</label>
+                    <input type="text" id="saveLocLabelInput" placeholder="e.g. SWISSPORT CLT or GREENSBORO HUB" required>
+                </div>
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="saveLocAddressInput">Full Address (Added to Both PU &amp; DEL)</label>
+                    <textarea id="saveLocAddressInput" placeholder="Paste or type full address including city and state..." onpaste="handleAddressPaste(event, this)" oninput="onSaveAddressChanged()" required></textarea>
+                </div>
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="saveLocGroupSelect">City / State Category</label>
+                    <select id="saveLocGroupSelect" onchange="toggleCustomGroupInput()"></select>
+                </div>
+                <div id="customGroupField" class="field" style="display:none; margin-bottom: 12px;">
+                    <label for="saveLocCustomGroupInput">Custom Category Name (NC City or State)</label>
+                    <input type="text" id="saveLocCustomGroupInput" placeholder="e.g. DURHAM, NC or TENNESSEE">
+                </div>
+                <div id="saveLocFeedback" class="auth-error" style="margin-bottom: 12px;"></div>
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeSaveLocationModal()">Cancel</button>
+                    <button type="submit" id="saveLocSubmitBtn" class="auth-submit-btn" style="width:auto; padding:9px 16px; font-size:13px;">Save to List</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MANAGE SAVED LOCATIONS MODAL ==================== -->
+<div id="manageLocationsModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeManageLocationsModal()">
+    <div class="modal-card" style="max-width: 510px;">
+        <div class="modal-header">
+            <div class="modal-title">Manage Saved Locations</div>
+            <button type="button" class="modal-close" onclick="closeManageLocationsModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                Remove any custom location below. Built-in defaults stay in their city/state groups.
+            </div>
+            <div id="savedLocationsList" class="team-list" style="max-height: 300px;"></div>
+            <div class="confirm-actions" style="margin-top: 16px;">
+                <button type="button" class="btn-confirm-cancel" onclick="closeManageLocationsModal()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ==================== ACTION CONFIRMATION MODAL ==================== -->
 <div id="confirmModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeConfirmModal()">
     <div class="modal-card" style="max-width: 420px;">
@@ -1689,44 +1935,25 @@
                     
                     <div class="grid-assignment">
                         <div class="field">
-                            <label for="unitSelect">Unit &amp; Driver</label>
-                            <select id="unitSelect" onchange="updateDisplay()">
-                                <option value="101 - CONTI TRANS">101 - CONTI TRANS</option>
-                                <option value="101 - MIKE">101 - MIKE</option>
-                                <option value="103 - SMIL">103 - SMIL</option>
-                                <option value="108 - GAGA">108 - GAGA</option>
-                                <option value="218 - DUSTIN">218 - DUSTIN</option>
-                                <option value="224 - HAMDO">224 - HAMDO</option>
-                                <option value="247 - ETL">247 - ETL</option>
-                                <option value="260 - VESO">260 - VESO</option>
-                                <option value="289 - ALLAN">289 - ALLAN</option>
-                                <option value="300 - SEFER">300 - SEFER</option>
-                                <option value="310 - DALLAS">310 - DALLAS</option>
-                                <option value="314 - LINDSEY">314 - LINDSEY</option>
-                                <option value="316 - NEDJO">316 - NEDJO</option>
-                                <option value="325 - DONTE">325 - DONTE</option>
-                                <option value="327 - JON/BILL">327 - JON/BILL</option>
-                                <option value="328 - DANYALE">328 - DANYALE</option>
-                                <option value="339 - NICHOLAS">339 - NICHOLAS</option>
-                                <option value="340 - STEVEN">340 - STEVEN</option>
-                                <option value="341 - SLAVKO">341 - SLAVKO</option>
-                                <option value="342 - BOJAN">342 - BOJAN</option>
-                                <option value="343 - TSENE">343 - TSENE</option>
-                                <option value="344A - JAMES">344A - JAMES</option>
-                                <option value="344B - MICHAEL">344B - MICHAEL</option>
-                                <option value="344 - MOHAMMAD ALI">344 - MOHAMMAD ALI</option>
-                                <option value="345 - MAHAD">345 - MAHAD</option>
-                                <option value="346 - LAMBE">346 - LAMBE</option>
-                                <option value="347 - RASHID">347 - RASHID</option>
-                                <option value="348 - NEBOJSA">348 - NEBOJSA</option>
-                            </select>
+                            <div class="label-row">
+                                <label for="unitSelect">Unit &amp; Driver</label>
+                                <div class="quick-pills">
+                                    <button type="button" class="pill-btn save-pill" onclick="openManageDriversModal('add')" title="Add a new driver to Firebase">+ Add</button>
+                                    <button type="button" class="pill-btn" onclick="openManageDriversModal('all')" title="Manage active and inactive drivers">Manage</button>
+                                </div>
+                            </div>
+                            <select id="unitSelect" onchange="updateDisplay()"></select>
                         </div>
                         <div class="field">
-                            <label for="orderNum">Order #</label>
+                            <div class="label-row">
+                                <label for="orderNum">Order #</label>
+                            </div>
                             <input type="text" id="orderNum" placeholder="e.g. 849201" oninput="updateDisplay()">
                         </div>
                         <div class="field">
-                            <label for="puNum">PU #</label>
+                            <div class="label-row">
+                                <label for="puNum">PU #</label>
+                            </div>
                             <input type="text" id="puNum" placeholder="e.g. PU-4410" oninput="updateDisplay()">
                         </div>
                     </div>
@@ -1755,14 +1982,25 @@
                             </div>
 
                             <div class="field">
-                                <label for="puRegistry">Saved Location Preset</label>
+                                <div class="label-row">
+                                    <label for="puRegistry">Saved Location Preset</label>
+                                    <div class="quick-pills">
+                                        <button type="button" id="puRemoveBtn" class="pill-btn remove-pill" onclick="removeSelectedLocation('pu')" title="Remove selected custom location">Remove</button>
+                                        <button type="button" class="pill-btn" onclick="openManageLocationsModal()" title="View or remove custom locations">Manage</button>
+                                    </div>
+                                </div>
                                 <select id="puRegistry" onchange="applyRegistry('pu')">
                                     <option value="">-- SELECT PU LOCATION --</option>
                                 </select>
                             </div>
 
                             <div class="field">
-                                <label for="manualPU">Pick Up Address</label>
+                                <div class="label-row">
+                                    <label for="manualPU">Pick Up Address</label>
+                                    <div class="quick-pills">
+                                        <button type="button" class="pill-btn save-pill" onclick="openSaveLocationModal('pu')" title="Save this address into its NC city or state group">+ Save</button>
+                                    </div>
+                                </div>
                                 <textarea id="manualPU" placeholder="Paste or type PU address..." onpaste="handleAddressPaste(event, this)" oninput="handleAddressInput(this)"></textarea>
                             </div>
 
@@ -1785,14 +2023,25 @@
                             </div>
 
                             <div class="field">
-                                <label for="delRegistry">Saved Location Preset</label>
+                                <div class="label-row">
+                                    <label for="delRegistry">Saved Location Preset</label>
+                                    <div class="quick-pills">
+                                        <button type="button" id="delRemoveBtn" class="pill-btn remove-pill" onclick="removeSelectedLocation('del')" title="Remove selected custom location">Remove</button>
+                                        <button type="button" class="pill-btn" onclick="openManageLocationsModal()" title="View or remove custom locations">Manage</button>
+                                    </div>
+                                </div>
                                 <select id="delRegistry" onchange="applyRegistry('del')">
                                     <option value="">-- SELECT DEL LOCATION --</option>
                                 </select>
                             </div>
 
                             <div class="field">
-                                <label for="manualDel">Delivery Address</label>
+                                <div class="label-row">
+                                    <label for="manualDel">Delivery Address</label>
+                                    <div class="quick-pills">
+                                        <button type="button" class="pill-btn save-pill" onclick="openSaveLocationModal('del')" title="Save this address into its NC city or state group">+ Save</button>
+                                    </div>
+                                </div>
                                 <textarea id="manualDel" placeholder="Paste or type DEL address..." onpaste="handleAddressPaste(event, this)" oninput="handleAddressInput(this)"></textarea>
                             </div>
 
@@ -1920,11 +2169,19 @@
                 <select id="historyWeekFilter" onchange="renderHistory()" title="Filter by Week">
                     <option value="ALL">All Weeks</option>
                 </select>
+                <label class="toggle-check-pill" title="Include inactive drivers in Driver Totals Breakdown">
+                    <input type="checkbox" id="showInactiveDriversToggle" onchange="renderHistory()">
+                    <span>Show Inactive Drivers</span>
+                </label>
                 <button type="button" id="resetFiltersBtn" class="btn-sm" style="display:none;" onclick="resetHistoryFilters()">
                     Reset Filters
                 </button>
             </div>
             <div class="toolbar-actions">
+                <button type="button" class="btn-sm" onclick="openManageDriversModal('all')" title="Add drivers or toggle Active / Inactive status">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                    Drivers
+                </button>
                 <button type="button" id="syncLocalBtn" class="btn-sm primary-tint" style="display:none;" onclick="syncLocalToCloud()">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
                     <span id="syncLocalLabel">Sync Local Loads to Cloud</span>
@@ -1998,7 +2255,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 8.9 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.2 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -2037,16 +2294,58 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const DISPATCHES_COL = collection(db, "dispatches");
+    const LOCATIONS_COL = collection(db, "locations");
+    const DRIVERS_COL = collection(db, "drivers");
     const TEAM_COL = collection(db, "teamMembers");
     const SETUP_DOC_REF = doc(db, "config", "authSetup");
     const LOCAL_CACHE_KEY = 'ctdd_dispatch_history_v1';
+    const LOCAL_LOCATIONS_KEY = 'ctdd_saved_locations_v1';
+    const LOCAL_DRIVERS_KEY = 'ctdd_drivers_v1';
+
+    const DEFAULT_DRIVERS = [
+        "101 - CONTI TRANS",
+        "101 - MIKE",
+        "103 - SMIL",
+        "108 - GAGA",
+        "218 - DUSTIN",
+        "224 - HAMDO",
+        "247 - ETL",
+        "260 - VESO",
+        "289 - ALLAN",
+        "300 - SEFER",
+        "310 - DALLAS",
+        "314 - LINDSEY",
+        "316 - NEDJO",
+        "325 - DONTE",
+        "327 - JON/BILL",
+        "328 - DANYALE",
+        "339 - NICHOLAS",
+        "340 - STEVEN",
+        "341 - SLAVKO",
+        "342 - BOJAN",
+        "343 - TSENE",
+        "344A - JAMES",
+        "344B - MICHAEL",
+        "344 - MOHAMMAD ALI",
+        "345 - MAHAD",
+        "346 - LAMBE",
+        "347 - RASHID",
+        "348 - NEBOJSA"
+    ];
 
     let currentUser = null;
     let currentUsername = '';
     let authMode = 'signin'; // 'signin' | 'setup'
     let unsubscribeDispatches = null;
+    let unsubscribeLocations = null;
+    let unsubscribeDrivers = null;
+    let driversSeedAttempted = false;
 
     let dispatchRecords = [];
+    let customLocations = [];
+    let driversList = [];
+    let driverManagerFilter = 'all'; // 'all' | 'active' | 'inactive'
+    let pendingSaveLocationTarget = null; // 'pu' | 'del' | null
     let cloudConnected = false;
     let breakdownMode = 'week'; // 'week' | 'month' | 'year'
     const manualGroupExpanded = {};
@@ -2054,6 +2353,7 @@
     let editingEntryOriginalTimestamp = null;
     let pendingConfirmCallback = null;
 
+    /* North Carolina grouped by city; South Carolina & Georgia grouped by state */
     const LOCATION_REGISTRY = [
         {
             group: "CHARLOTTE, NC",
@@ -2065,12 +2365,27 @@
             ]
         },
         {
-            group: "NORTH CAROLINA (OTHER)",
+            group: "RALEIGH / MORRISVILLE, NC",
             items: [
                 { label: "LUFTHANSA RDU", value: "LUFTHANSA CARGO - RDU\n1320 INTERNATIONAL DR\nMORRISVILLE, NC 27560" },
-                { label: "AIR FRANCE RDU", value: "AIR FRANCE - RDU\n1035 CARGO DR\nUNIT 1200\nMORRISVILLE, NC 27623" },
-                { label: "US DUCT", value: "US DUCT\n1121 CORPORATION DR\nARCHDALE, NC 27263" },
-                { label: "PRECISION WS", value: "PRECISION PART SYSTEMS\n1035 W. NORTHWEST BLVD\nWINSTON-SALEM, NC 27101" },
+                { label: "AIR FRANCE RDU", value: "AIR FRANCE - RDU\n1035 CARGO DR\nUNIT 1200\nMORRISVILLE, NC 27623" }
+            ]
+        },
+        {
+            group: "ARCHDALE, NC",
+            items: [
+                { label: "US DUCT", value: "US DUCT\n1121 CORPORATION DR\nARCHDALE, NC 27263" }
+            ]
+        },
+        {
+            group: "WINSTON-SALEM, NC",
+            items: [
+                { label: "PRECISION WS", value: "PRECISION PART SYSTEMS\n1035 W. NORTHWEST BLVD\nWINSTON-SALEM, NC 27101" }
+            ]
+        },
+        {
+            group: "GREENSBORO, NC",
+            items: [
                 { label: "TE GREENSBORO", value: "TE CONNECTIVITY\n8000 PIEDMONT TRIAD PKWY\nGREENSBORO, NC 27407" }
             ]
         },
@@ -2350,10 +2665,22 @@
 
     async function lockApp() {
         closeTeamModal();
+        closeManageDriversModal();
+        closeSaveLocationModal();
+        closeManageLocationsModal();
         if (unsubscribeDispatches) {
             unsubscribeDispatches();
             unsubscribeDispatches = null;
         }
+        if (unsubscribeLocations) {
+            unsubscribeLocations();
+            unsubscribeLocations = null;
+        }
+        if (unsubscribeDrivers) {
+            unsubscribeDrivers();
+            unsubscribeDrivers = null;
+        }
+        driversSeedAttempted = false;
         dispatchRecords = [];
         await signOut(auth);
     }
@@ -2386,6 +2713,8 @@
                 footer.style.display = 'block';
 
                 initFirestoreListener();
+                initLocationsListener();
+                initDriversListener();
             } else {
                 currentUser = null;
                 currentUsername = '';
@@ -2393,6 +2722,15 @@
                     unsubscribeDispatches();
                     unsubscribeDispatches = null;
                 }
+                if (unsubscribeLocations) {
+                    unsubscribeLocations();
+                    unsubscribeLocations = null;
+                }
+                if (unsubscribeDrivers) {
+                    unsubscribeDrivers();
+                    unsubscribeDrivers = null;
+                }
+                driversSeedAttempted = false;
                 topBar.style.display = 'none';
                 appContainer.style.display = 'none';
                 footer.style.display = 'none';
@@ -2516,6 +2854,322 @@
             await loadTeamMembersList();
         } catch (err) {
             console.error('Failed to revoke user:', err);
+        }
+    }
+
+    /* ================= DRIVERS ROSTER (FIREBASE SYNCED + ACTIVE/INACTIVE) ================= */
+    function buildSeededDrivers() {
+        const baseTs = Date.now() - (DEFAULT_DRIVERS.length * 1000);
+        return DEFAULT_DRIVERS.map((label, idx) => {
+            const parts = label.split(' - ');
+            const unit = (parts[0] || '').trim();
+            const driverName = parts.slice(1).join(' - ').trim() || unit;
+            return {
+                id: 'drv_' + unit.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + idx,
+                label,
+                unit,
+                driverName,
+                active: true,
+                order: idx,
+                createdAt: baseTs + (idx * 1000)
+            };
+        });
+    }
+
+    function readLocalDrivers() {
+        try {
+            const raw = localStorage.getItem(LOCAL_DRIVERS_KEY);
+            if (!raw) return buildSeededDrivers();
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) && parsed.length ? parsed : buildSeededDrivers();
+        } catch (err) {
+            return buildSeededDrivers();
+        }
+    }
+
+    function writeLocalDrivers(list) {
+        try {
+            localStorage.setItem(LOCAL_DRIVERS_KEY, JSON.stringify(list));
+        } catch (err) {
+            console.warn('Local drivers cache write skipped:', err);
+        }
+    }
+
+    function sortDriversList(list) {
+        return [...list].sort((a, b) => {
+            const oa = typeof a.order === 'number' ? a.order : 9999;
+            const ob = typeof b.order === 'number' ? b.order : 9999;
+            if (oa !== ob) return oa - ob;
+            return String(a.label || '').localeCompare(String(b.label || ''));
+        });
+    }
+
+    function renderDriverDropdowns() {
+        const unitSelect = document.getElementById('unitSelect');
+        const driverFilter = document.getElementById('historyDriverFilter');
+        if (!unitSelect || !driverFilter) return;
+
+        const prevUnitVal = unitSelect.value;
+        const prevFilterVal = driverFilter.value;
+
+        const activeDrivers = sortDriversList(driversList).filter(d => d.active !== false);
+
+        unitSelect.innerHTML = activeDrivers.length
+            ? activeDrivers.map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`).join('')
+            : `<option value="">-- NO ACTIVE DRIVERS --</option>`;
+
+        if (prevUnitVal && activeDrivers.some(d => d.label === prevUnitVal)) {
+            unitSelect.value = prevUnitVal;
+        }
+
+        // Preserve all known units in history filter so historical loads remain filterable
+        const allUnitLabels = [];
+        const seen = new Set();
+        sortDriversList(driversList).forEach(d => {
+            if (d.label && !seen.has(d.label)) {
+                seen.add(d.label);
+                allUnitLabels.push(d.label);
+            }
+        });
+        dispatchRecords.forEach(item => {
+            if (item.unit && !seen.has(item.unit)) {
+                seen.add(item.unit);
+                allUnitLabels.push(item.unit);
+            }
+        });
+
+        driverFilter.innerHTML = `<option value="ALL">All Drivers &amp; Units</option>` +
+            allUnitLabels.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('');
+
+        if (prevFilterVal && (prevFilterVal === 'ALL' || seen.has(prevFilterVal))) {
+            driverFilter.value = prevFilterVal;
+        }
+    }
+
+    async function seedDriversToFirebase(seededList) {
+        try {
+            setCloudStatus('cloud-syncing', 'Syncing Drivers...');
+            for (let i = 0; i < seededList.length; i += 450) {
+                const batch = writeBatch(db);
+                seededList.slice(i, i + 450).forEach(drv => {
+                    batch.set(doc(db, "drivers", drv.id), drv);
+                });
+                await batch.commit();
+            }
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.warn('Could not seed drivers collection yet:', err);
+        }
+    }
+
+    function initDriversListener() {
+        if (unsubscribeDrivers) {
+            unsubscribeDrivers();
+        }
+        driversList = sortDriversList(readLocalDrivers());
+        renderDriverDropdowns();
+
+        const q = query(DRIVERS_COL, orderBy("order", "asc"));
+        unsubscribeDrivers = onSnapshot(q, async (snapshot) => {
+            if (snapshot.empty) {
+                if (!driversSeedAttempted) {
+                    driversSeedAttempted = true;
+                    const seeded = buildSeededDrivers();
+                    driversList = seeded;
+                    writeLocalDrivers(seeded);
+                    renderDriverDropdowns();
+                    await seedDriversToFirebase(seeded);
+                }
+                return;
+            }
+
+            driversSeedAttempted = true;
+            const list = [];
+            snapshot.forEach((docSnap) => {
+                list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            driversList = sortDriversList(list);
+            writeLocalDrivers(driversList);
+            renderDriverDropdowns();
+
+            if (document.getElementById('manageDriversModalBackdrop').classList.contains('open')) {
+                renderDriversManagerList();
+            }
+            if (document.getElementById('viewHistory').classList.contains('active')) {
+                renderHistory();
+            }
+        }, (err) => {
+            console.warn('Drivers listener warning:', err);
+        });
+    }
+
+    function openManageDriversModal(focusTarget = 'all') {
+        document.getElementById('driverModalFeedback').style.display = 'none';
+        document.getElementById('manageDriversModalBackdrop').classList.add('open');
+        renderDriversManagerList();
+        if (focusTarget === 'add') {
+            setTimeout(() => document.getElementById('newDriverUnit').focus(), 20);
+        }
+    }
+
+    function closeManageDriversModal() {
+        document.getElementById('manageDriversModalBackdrop').classList.remove('open');
+    }
+
+    function setDriverManagerFilter(mode) {
+        driverManagerFilter = mode;
+        document.getElementById('drvFilterAllBtn').classList.toggle('active', mode === 'all');
+        document.getElementById('drvFilterActiveBtn').classList.toggle('active', mode === 'active');
+        document.getElementById('drvFilterInactiveBtn').classList.toggle('active', mode === 'inactive');
+        renderDriversManagerList();
+    }
+
+    function renderDriversManagerList() {
+        const listEl = document.getElementById('driversManagerList');
+        if (!listEl) return;
+
+        const searchTerm = (document.getElementById('driverSearchInput')?.value || '').trim().toUpperCase();
+        const filtered = sortDriversList(driversList).filter(d => {
+            const isActive = d.active !== false;
+            if (driverManagerFilter === 'active' && !isActive) return false;
+            if (driverManagerFilter === 'inactive' && isActive) return false;
+            if (searchTerm && !String(d.label || '').toUpperCase().includes(searchTerm)) return false;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">No drivers match this filter.</div>`;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(d => {
+            const isActive = d.active !== false;
+            return `
+                <div class="team-item ${isActive ? '' : 'inactive-row'}">
+                    <div class="team-user-info">
+                        <span>${escapeHtml(d.label)}</span>
+                        <span class="status-badge ${isActive ? 'active' : 'inactive'}">${isActive ? 'Active' : 'Inactive'}</span>
+                    </div>
+                    <div class="row-actions">
+                        <button type="button" class="mini-btn toggle-status" onclick="toggleDriverActiveStatus('${escapeJsArg(d.id)}')">
+                            ${isActive ? 'Set Inactive' : 'Set Active'}
+                        </button>
+                        <button type="button" class="mini-btn del" onclick="removeDriverEntry('${escapeJsArg(d.id)}')" title="Remove driver">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function handleAddDriverSubmit(e) {
+        e.preventDefault();
+        const fb = document.getElementById('driverModalFeedback');
+        fb.style.display = 'none';
+
+        const unitRaw = document.getElementById('newDriverUnit').value.trim().toUpperCase();
+        const nameRaw = document.getElementById('newDriverName').value.trim().toUpperCase();
+
+        if (!unitRaw || !nameRaw) {
+            fb.textContent = 'Enter both a Unit # and a Driver / Fleet Name.';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const label = `${unitRaw} - ${nameRaw}`;
+        const existing = driversList.find(d => String(d.label || '').toUpperCase() === label);
+
+        const btn = document.getElementById('addDriverBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving to Firebase...';
+
+        const docId = existing
+            ? existing.id
+            : 'drv_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString(36);
+
+        const maxOrder = driversList.reduce((max, d) => Math.max(max, typeof d.order === 'number' ? d.order : 0), 0);
+        const record = {
+            id: docId,
+            label,
+            unit: unitRaw,
+            driverName: nameRaw,
+            active: true,
+            order: existing ? existing.order : maxOrder + 1,
+            createdAt: existing?.createdAt || Date.now(),
+            updatedAt: Date.now(),
+            savedBy: currentUsername || 'admin'
+        };
+
+        if (existing) {
+            driversList = driversList.map(d => d.id === docId ? record : d);
+        } else {
+            driversList.push(record);
+        }
+        driversList = sortDriversList(driversList);
+        writeLocalDrivers(driversList);
+        renderDriverDropdowns();
+        renderDriversManagerList();
+
+        document.getElementById('unitSelect').value = label;
+        updateDisplay();
+
+        document.getElementById('newDriverUnit').value = '';
+        document.getElementById('newDriverName').value = '';
+
+        try {
+            setCloudStatus('cloud-syncing', 'Saving Driver...');
+            await setDoc(doc(db, "drivers", docId), record);
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.error('Failed to save driver:', err);
+            setCloudStatus('cloud-error', 'Driver Save Blocked');
+            fb.innerHTML = 'Saved locally, but Firebase blocked write. Make sure <code>match /drivers/{driverId}</code> is allowed in your Firestore Security Rules.';
+            fb.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '+ Add Active Driver to Firebase';
+        }
+    }
+
+    async function toggleDriverActiveStatus(id) {
+        const target = driversList.find(d => d.id === id);
+        if (!target) return;
+
+        const nextActive = target.active === false ? true : false;
+        const updated = { ...target, active: nextActive, updatedAt: Date.now() };
+
+        driversList = driversList.map(d => d.id === id ? updated : d);
+        writeLocalDrivers(driversList);
+        renderDriverDropdowns();
+        renderDriversManagerList();
+        updateDisplay();
+        if (document.getElementById('viewHistory').classList.contains('active')) {
+            renderHistory();
+        }
+
+        try {
+            setCloudStatus('cloud-syncing', 'Updating Status...');
+            await setDoc(doc(db, "drivers", id), updated);
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.error('Failed to toggle driver status:', err);
+            setCloudStatus('cloud-error', 'Status Update Failed');
+        }
+    }
+
+    async function removeDriverEntry(id) {
+        driversList = driversList.filter(d => d.id !== id);
+        writeLocalDrivers(driversList);
+        renderDriverDropdowns();
+        renderDriversManagerList();
+        updateDisplay();
+
+        try {
+            setCloudStatus('cloud-syncing', 'Removing Driver...');
+            await deleteDoc(doc(db, "drivers", id));
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.error('Failed to remove driver:', err);
+            setCloudStatus('cloud-error', 'Remove Failed');
         }
     }
 
@@ -2671,6 +3325,7 @@
             dispatchRecords = cloudList;
             writeLocalCache(cloudList);
             updateHistoryBadge();
+            renderDriverDropdowns();
             setCloudStatus('cloud-online', 'Synced');
             showFirestoreBanner('');
             checkUnsyncedLocalLoads();
@@ -2686,30 +3341,403 @@
         });
     }
 
-    function populateRegistries() {
+    /* ================= FREQUENT LOCATIONS (NC BY CITY, SC & GA BY STATE) ================= */
+    function readLocalLocations() {
+        try {
+            const raw = localStorage.getItem(LOCAL_LOCATIONS_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
+    function writeLocalLocations(list) {
+        try {
+            localStorage.setItem(LOCAL_LOCATIONS_KEY, JSON.stringify(list));
+        } catch (err) {
+            console.warn('Local locations cache write skipped:', err);
+        }
+    }
+
+    function getAllCategoryNames() {
+        const names = LOCATION_REGISTRY.map(r => r.group);
+        customLocations.forEach(loc => {
+            const g = String(loc.group || '').trim().toUpperCase();
+            if (g && !names.includes(g)) {
+                names.push(g);
+            }
+        });
+        return names;
+    }
+
+    function detectLocationCategory(addrText) {
+        const upper = String(addrText || '').toUpperCase();
+        if (!upper.trim()) return 'CHARLOTTE, NC';
+
+        if (/\bCHARLOTTE\b/.test(upper)) return 'CHARLOTTE, NC';
+        if (/\b(RALEIGH|MORRISVILLE)\b/.test(upper)) return 'RALEIGH / MORRISVILLE, NC';
+        if (/\bARCHDALE\b/.test(upper)) return 'ARCHDALE, NC';
+        if (/\bWINSTON[-\s]?SALEM\b/.test(upper)) return 'WINSTON-SALEM, NC';
+        if (/\bGREENSBORO\b/.test(upper)) return 'GREENSBORO, NC';
+
+        const ncCityMatch = upper.match(/\b([A-Z][A-Z\s.'-]{1,28}),\s*NC\b/);
+        if (ncCityMatch) {
+            const city = ncCityMatch[1].trim().replace(/\s+/g, ' ');
+            const candidate = `${city}, NC`;
+            const existing = getAllCategoryNames().find(g => g === candidate);
+            return existing || candidate;
+        }
+
+        if (/\bSOUTH CAROLINA\b/.test(upper) || /,\s*SC\b/.test(upper)) {
+            return 'SOUTH CAROLINA';
+        }
+
+        if (/\bGEORGIA\b/.test(upper) || /,\s*GA\b/.test(upper)) {
+            return 'GEORGIA';
+        }
+
+        const existingCustom = getAllCategoryNames().find(g => {
+            const clean = g.replace(/,\s*NC$/i, '').trim();
+            return clean.length > 2 && upper.includes(clean);
+        });
+        if (existingCustom) return existingCustom;
+
+        return 'GREENSBORO, NC';
+    }
+
+    function getMergedLocationGroups() {
+        const groups = LOCATION_REGISTRY.map(r => ({
+            group: r.group,
+            items: r.items.map(i => ({ ...i, isCustom: false }))
+        }));
+
+        const groupLookup = new Map(groups.map(g => [g.group.toUpperCase(), g]));
+
+        customLocations.forEach(loc => {
+            const groupName = String(loc.group || '').trim().toUpperCase() || detectLocationCategory(loc.value);
+            const key = groupName.toUpperCase();
+            if (!groupLookup.has(key)) {
+                const newGrp = { group: groupName, items: [] };
+                groups.push(newGrp);
+                groupLookup.set(key, newGrp);
+            }
+            groupLookup.get(key).items.push({
+                id: loc.id,
+                label: loc.label,
+                value: loc.value,
+                group: groupName,
+                isCustom: true
+            });
+        });
+
+        return groups;
+    }
+
+    function updateRemoveButtonsVisibility() {
+        ['pu', 'del'].forEach(type => {
+            const select = document.getElementById(type === 'pu' ? 'puRegistry' : 'delRegistry');
+            const btn = document.getElementById(type === 'pu' ? 'puRemoveBtn' : 'delRemoveBtn');
+            if (!select || !btn) return;
+            const selectedOption = select.options[select.selectedIndex];
+            const isCustom = selectedOption && selectedOption.dataset.custom === 'true' && selectedOption.dataset.locId;
+            btn.classList.toggle('visible', Boolean(isCustom));
+        });
+    }
+
+    function renderLocationDropdowns() {
+        const mergedGroups = getMergedLocationGroups();
+
         ['puRegistry', 'delRegistry'].forEach(selectId => {
             const select = document.getElementById(selectId);
-            LOCATION_REGISTRY.forEach(region => {
+            const prevValue = select.value;
+            const placeholderText = selectId === 'puRegistry'
+                ? '-- SELECT PU LOCATION --'
+                : '-- SELECT DEL LOCATION --';
+
+            select.innerHTML = `<option value="">${placeholderText}</option>`;
+
+            mergedGroups.forEach(region => {
+                if (!region.items.length) return;
                 const optgroup = document.createElement('optgroup');
                 optgroup.label = region.group;
                 region.items.forEach(loc => {
                     const option = document.createElement('option');
                     option.value = loc.value;
                     option.textContent = loc.label;
+                    if (loc.isCustom && loc.id) {
+                        option.dataset.custom = 'true';
+                        option.dataset.locId = loc.id;
+                    }
                     optgroup.appendChild(option);
                 });
                 select.appendChild(optgroup);
             });
+
+            if (prevValue) {
+                select.value = prevValue;
+            }
         });
 
-        const unitSelect = document.getElementById('unitSelect');
-        const driverFilter = document.getElementById('historyDriverFilter');
-        Array.from(unitSelect.options).forEach(opt => {
-            const o = document.createElement('option');
-            o.value = opt.value;
-            o.textContent = opt.textContent;
-            driverFilter.appendChild(o);
+        updateRemoveButtonsVisibility();
+    }
+
+    function populateSaveCategorySelect(selectedGroup) {
+        const select = document.getElementById('saveLocGroupSelect');
+        const allCategories = getAllCategoryNames();
+        if (!allCategories.includes(selectedGroup) && selectedGroup) {
+            allCategories.unshift(selectedGroup);
+        }
+
+        select.innerHTML =
+            allCategories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('') +
+            `<option value="__CUSTOM__">+ OTHER NC CITY / STATE...</option>`;
+
+        if (selectedGroup && Array.from(select.options).some(o => o.value === selectedGroup)) {
+            select.value = selectedGroup;
+        }
+        toggleCustomGroupInput();
+    }
+
+    function toggleCustomGroupInput() {
+        const select = document.getElementById('saveLocGroupSelect');
+        const customField = document.getElementById('customGroupField');
+        const isCustom = select.value === '__CUSTOM__';
+        customField.style.display = isCustom ? 'flex' : 'none';
+        if (isCustom) {
+            document.getElementById('saveLocCustomGroupInput').focus();
+        }
+    }
+
+    function onSaveAddressChanged() {
+        const addrInput = document.getElementById('saveLocAddressInput');
+        const start = addrInput.selectionStart;
+        const end = addrInput.selectionEnd;
+        addrInput.value = addrInput.value.toUpperCase();
+        addrInput.setSelectionRange(start, end);
+
+        const detected = detectLocationCategory(addrInput.value);
+        const select = document.getElementById('saveLocGroupSelect');
+        if (select.value !== '__CUSTOM__' && Array.from(select.options).some(o => o.value === detected)) {
+            select.value = detected;
+        }
+    }
+
+    function initLocationsListener() {
+        if (unsubscribeLocations) {
+            unsubscribeLocations();
+        }
+        customLocations = readLocalLocations();
+        renderLocationDropdowns();
+
+        const q = query(LOCATIONS_COL, orderBy("label", "asc"));
+        unsubscribeLocations = onSnapshot(q, (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+                list.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            list.sort((a, b) => String(a.label || '').localeCompare(String(b.label || '')));
+            customLocations = list;
+            writeLocalLocations(list);
+            renderLocationDropdowns();
+
+            if (document.getElementById('manageLocationsModalBackdrop').classList.contains('open')) {
+                renderSavedLocationsManagerList();
+            }
+        }, (err) => {
+            console.warn('Locations listener warning:', err);
         });
+    }
+
+    function openSaveLocationModal(target) {
+        pendingSaveLocationTarget = target; // 'pu' | 'del' | null
+        const sourceBox = target === 'pu'
+            ? document.getElementById('manualPU')
+            : (target === 'del' ? document.getElementById('manualDel') : null);
+
+        const cleanedAddr = sourceBox ? cleanAddressText(sourceBox.value) : '';
+        const labelInput = document.getElementById('saveLocLabelInput');
+        const addrInput = document.getElementById('saveLocAddressInput');
+        const customInput = document.getElementById('saveLocCustomGroupInput');
+        const fb = document.getElementById('saveLocFeedback');
+
+        fb.style.display = 'none';
+        customInput.value = '';
+        addrInput.value = cleanedAddr;
+
+        const firstLine = cleanedAddr.split('\n').filter(Boolean)[0] || '';
+        labelInput.value = firstLine;
+
+        const detectedGroup = detectLocationCategory(cleanedAddr);
+        populateSaveCategorySelect(detectedGroup);
+
+        document.getElementById('saveLocationModalBackdrop').classList.add('open');
+        setTimeout(() => {
+            if (labelInput.value) {
+                labelInput.select();
+            } else {
+                labelInput.focus();
+            }
+        }, 20);
+    }
+
+    function closeSaveLocationModal() {
+        document.getElementById('saveLocationModalBackdrop').classList.remove('open');
+        pendingSaveLocationTarget = null;
+    }
+
+    async function handleSaveLocationSubmit(e) {
+        e.preventDefault();
+        const fb = document.getElementById('saveLocFeedback');
+        fb.style.display = 'none';
+
+        const label = document.getElementById('saveLocLabelInput').value.trim().toUpperCase();
+        const value = cleanAddressText(document.getElementById('saveLocAddressInput').value);
+        const chosenGroup = document.getElementById('saveLocGroupSelect').value;
+        const customGroup = document.getElementById('saveLocCustomGroupInput').value.trim().toUpperCase();
+
+        const targetGroup = chosenGroup === '__CUSTOM__'
+            ? (customGroup || detectLocationCategory(value))
+            : (chosenGroup || detectLocationCategory(value));
+
+        if (!label) {
+            fb.textContent = 'Enter a preset name for the dropdown list.';
+            fb.style.display = 'block';
+            return;
+        }
+        if (!value) {
+            fb.textContent = 'Enter a valid street address to save.';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('saveLocSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        const existingMatch = customLocations.find(loc => String(loc.label || '').toUpperCase() === label);
+        const docId = existingMatch
+            ? existingMatch.id
+            : 'loc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+        const record = {
+            id: docId,
+            label,
+            value,
+            group: targetGroup,
+            savedBy: currentUsername || 'admin',
+            updatedAt: Date.now()
+        };
+
+        if (existingMatch) {
+            const idx = customLocations.findIndex(x => x.id === docId);
+            if (idx !== -1) customLocations[idx] = record;
+        } else {
+            customLocations.push(record);
+        }
+        customLocations.sort((a, b) => String(a.label || '').localeCompare(String(b.label || '')));
+        writeLocalLocations(customLocations);
+        renderLocationDropdowns();
+
+        if (pendingSaveLocationTarget === 'pu') {
+            document.getElementById('manualPU').value = value;
+            document.getElementById('puRegistry').value = value;
+            updateRemoveButtonsVisibility();
+            updateDisplay();
+        } else if (pendingSaveLocationTarget === 'del') {
+            document.getElementById('manualDel').value = value;
+            document.getElementById('delRegistry').value = value;
+            updateRemoveButtonsVisibility();
+            updateDisplay();
+        }
+
+        try {
+            setCloudStatus('cloud-syncing', 'Saving Location...');
+            await setDoc(doc(db, "locations", docId), record);
+            setCloudStatus('cloud-online', 'Synced');
+            closeSaveLocationModal();
+        } catch (err) {
+            console.error('Failed to save location:', err);
+            setCloudStatus('cloud-error', 'Location Save Blocked');
+            fb.innerHTML = 'Saved locally, but Firebase blocked cloud sync. Add <code>match /locations/{locationId}</code> to your Firestore Security Rules.';
+            fb.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save to List';
+        }
+    }
+
+    function openManageLocationsModal() {
+        document.getElementById('manageLocationsModalBackdrop').classList.add('open');
+        renderSavedLocationsManagerList();
+    }
+
+    function closeManageLocationsModal() {
+        document.getElementById('manageLocationsModalBackdrop').classList.remove('open');
+    }
+
+    function renderSavedLocationsManagerList() {
+        const listEl = document.getElementById('savedLocationsList');
+        if (!listEl) return;
+
+        if (customLocations.length === 0) {
+            listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); padding:10px 0;">No custom locations saved yet. Enter an address in Pick Up or Delivery and click <strong>+ Save</strong> to add it to its NC city or state group.</div>`;
+            return;
+        }
+
+        listEl.innerHTML = customLocations.map(loc => `
+            <div class="team-item">
+                <div class="saved-loc-meta">
+                    <div class="saved-loc-header">
+                        <span class="saved-loc-label">${escapeHtml(loc.label)}</span>
+                        <span class="saved-loc-group-tag">${escapeHtml(loc.group || detectLocationCategory(loc.value))}</span>
+                    </div>
+                    <span class="saved-loc-addr">${escapeHtml(loc.value)}</span>
+                </div>
+                <button type="button" class="mini-btn del" onclick="removeSavedLocation('${escapeJsArg(loc.id)}')">Remove</button>
+            </div>
+        `).join('');
+    }
+
+    async function removeSavedLocation(id) {
+        const targetLoc = customLocations.find(loc => loc.id === id);
+        customLocations = customLocations.filter(loc => loc.id !== id);
+        writeLocalLocations(customLocations);
+
+        if (targetLoc) {
+            ['puRegistry', 'delRegistry'].forEach(selectId => {
+                const sel = document.getElementById(selectId);
+                if (sel && sel.value === targetLoc.value) {
+                    sel.value = '';
+                }
+            });
+        }
+
+        renderLocationDropdowns();
+        renderSavedLocationsManagerList();
+
+        try {
+            setCloudStatus('cloud-syncing', 'Removing Location...');
+            await deleteDoc(doc(db, "locations", id));
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.error('Failed to remove saved location:', err);
+            setCloudStatus('cloud-error', 'Remove Failed');
+        }
+    }
+
+    function removeSelectedLocation(type) {
+        const select = document.getElementById(type === 'pu' ? 'puRegistry' : 'delRegistry');
+        const selectedOption = select?.options[select.selectedIndex];
+        const locId = selectedOption?.dataset?.locId;
+        if (!locId) return;
+        removeSavedLocation(locId);
+    }
+
+    function populateRegistries() {
+        driversList = sortDriversList(readLocalDrivers());
+        renderDriverDropdowns();
+        renderLocationDropdowns();
     }
 
     function switchTab(tab) {
@@ -2751,7 +3779,11 @@
         const after = textarea.value.slice(end);
 
         textarea.value = cleanAddressText(before + pasted + after);
-        updateDisplay();
+        if (textarea.id === 'saveLocAddressInput') {
+            onSaveAddressChanged();
+        } else if (textarea.id === 'manualPU' || textarea.id === 'manualDel') {
+            updateDisplay();
+        }
     }
 
     function handleAddressInput(textarea) {
@@ -2759,7 +3791,9 @@
         const end = textarea.selectionEnd;
         textarea.value = textarea.value.toUpperCase();
         textarea.setSelectionRange(start, end);
-        updateDisplay();
+        if (textarea.id === 'manualPU' || textarea.id === 'manualDel') {
+            updateDisplay();
+        }
     }
 
     function formatDimsInput(input) {
@@ -2787,6 +3821,7 @@
         if (val) {
             document.getElementById(type === 'pu' ? 'manualPU' : 'manualDel').value = val;
         }
+        updateRemoveButtonsVisibility();
         updateDisplay();
     }
 
@@ -2804,6 +3839,7 @@
         puBox.value = delBox.value;
         delBox.value = tempAddr;
 
+        updateRemoveButtonsVisibility();
         updateDisplay();
     }
 
@@ -2820,7 +3856,7 @@
     }
 
     function updateDisplay() {
-        const unit = document.getElementById('unitSelect').value;
+        const unit = document.getElementById('unitSelect').value || "TBD";
         const puTime = document.getElementById('puTime').value.trim() || "ASAP";
         const delTime = document.getElementById('delTime').value.trim() || "ASAP";
         
@@ -2901,6 +3937,7 @@ RATE: $${rawRate || "0"}`;
             document.getElementById(id).value = '';
         });
         document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
+        updateRemoveButtonsVisibility();
         updateDisplay();
 
         btn.classList.add('active-clear');
@@ -2919,7 +3956,7 @@ RATE: $${rawRate || "0"}`;
     }
 
     async function logCurrentDispatch(dispatchText) {
-        const unit = document.getElementById('unitSelect').value;
+        const unit = document.getElementById('unitSelect').value || 'UNASSIGNED';
         const orderNum = document.getElementById('orderNum').value.trim();
         const puNum = document.getElementById('puNum').value.trim();
         const puAddr = cleanAddressText(document.getElementById('manualPU').value);
@@ -2998,6 +4035,7 @@ RATE: $${rawRate || "0"}`;
 
         writeLocalCache(dispatchRecords);
         updateHistoryBadge();
+        renderDriverDropdowns();
 
         setCloudStatus('cloud-syncing', 'Saving...');
         try {
@@ -3225,6 +4263,12 @@ RATE: $${rawRate || "0"}`;
         renderHistory();
     }
 
+    function isDriverActiveByLabel(unitLabel) {
+        const found = driversList.find(d => d.label === unitLabel);
+        if (!found) return true; // Keep unknown/historical unit labels visible unless filtered out
+        return found.active !== false;
+    }
+
     function renderHistory() {
         refreshPeriodFilterOptions();
 
@@ -3232,6 +4276,7 @@ RATE: $${rawRate || "0"}`;
         const yearFilter = document.getElementById('historyYearFilter').value;
         const monthFilter = document.getElementById('historyMonthFilter').value;
         const weekFilter = document.getElementById('historyWeekFilter').value;
+        const showInactive = Boolean(document.getElementById('showInactiveDriversToggle')?.checked);
 
         const hasActiveFilter = driverFilter !== 'ALL' || yearFilter !== 'ALL' || monthFilter !== 'ALL' || weekFilter !== 'ALL';
         document.getElementById('resetFiltersBtn').style.display = hasActiveFilter ? 'inline-flex' : 'none';
@@ -3251,13 +4296,17 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('kpiRate').textContent = formatCurrency(totalRate);
         document.getElementById('kpiRpm').textContent = formatCurrency(avgRpm);
 
-        // Driver Totals Breakdown (filtered by Year/Month/Week)
+        // Driver Totals Breakdown (filtered by Year/Month/Week & active status unless toggled)
         const periodFilteredAllDrivers = dispatchRecords.filter(matchesPeriodFilters);
         const driverMap = {};
         periodFilteredAllDrivers.forEach(item => {
+            const isActive = isDriverActiveByLabel(item.unit);
+            if (!showInactive && !isActive && driverFilter !== item.unit) return;
+
             if (!driverMap[item.unit]) {
                 driverMap[item.unit] = {
                     unit: item.unit,
+                    active: isActive,
                     loads: 0,
                     miles: 0,
                     rate: 0,
@@ -3284,7 +4333,12 @@ RATE: $${rawRate || "0"}`;
                 const isSelected = driverFilter === d.unit;
                 return `
                     <tr class="driver-row ${isSelected ? 'selected-driver' : ''}" onclick="toggleDriverFilter('${escapeJsArg(d.unit)}')">
-                        <td><span class="driver-pill">${escapeHtml(d.unit)}</span></td>
+                        <td>
+                            <span class="driver-pill">
+                                ${escapeHtml(d.unit)}
+                                ${d.active ? '' : '<span class="status-badge inactive">Inactive</span>'}
+                            </span>
+                        </td>
                         <td class="num"><span class="load-count-badge">${d.loads}</span></td>
                         <td class="num">${d.miles.toLocaleString('en-US')}</td>
                         <td class="num rate-text">${formatCurrency(d.rate)}</td>
@@ -3397,7 +4451,14 @@ RATE: $${rawRate || "0"}`;
     }
 
     function populateBuilderFromItem(item) {
-        document.getElementById('unitSelect').value = item.unit;
+        const unitSelect = document.getElementById('unitSelect');
+        if (item.unit && !Array.from(unitSelect.options).some(o => o.value === item.unit)) {
+            const opt = document.createElement('option');
+            opt.value = item.unit;
+            opt.textContent = `${item.unit} (Inactive/Archived)`;
+            unitSelect.appendChild(opt);
+        }
+        unitSelect.value = item.unit;
         document.getElementById('orderNum').value = item.orderNum || '';
         document.getElementById('puNum').value = item.puNum || '';
         document.getElementById('manualPU').value = item.puAddr || '';
@@ -3409,6 +4470,7 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('dims').value = item.dims || '';
         document.getElementById('miles').value = item.miles || '';
         document.getElementById('rate').value = item.rate || '';
+        updateRemoveButtonsVisibility();
         updateDisplay();
         switchTab('builder');
     }
@@ -3641,6 +4703,22 @@ RATE: $${rawRate || "0"}`;
         closeTeamModal,
         handleAddEmployee,
         revokeTeamMember,
+        openManageDriversModal,
+        closeManageDriversModal,
+        setDriverManagerFilter,
+        renderDriversManagerList,
+        handleAddDriverSubmit,
+        toggleDriverActiveStatus,
+        removeDriverEntry,
+        openSaveLocationModal,
+        closeSaveLocationModal,
+        onSaveAddressChanged,
+        toggleCustomGroupInput,
+        handleSaveLocationSubmit,
+        openManageLocationsModal,
+        closeManageLocationsModal,
+        removeSavedLocation,
+        removeSelectedLocation,
         switchTab,
         updateDisplay,
         swapLocations,
