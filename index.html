@@ -728,10 +728,115 @@
             gap: 14px;
         }
 
+        .grid-3.mixed-mode {
+            grid-template-columns: 180px 1fr;
+            align-items: end;
+        }
+
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
+        }
+
+        /* Multi-Piece Controls & Per-Piece Rows */
+        .multi-piece-toggle-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+        }
+
+        .grid-3.mixed-mode .multi-piece-toggle-bar {
+            margin-bottom: 0;
+            min-height: 39px;
+        }
+
+        .multi-piece-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .multi-piece-check-label input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .multi-piece-total-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #059669;
+            background: var(--success-soft);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .multi-piece-panel {
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .multi-piece-col-headers {
+            display: grid;
+            grid-template-columns: 68px 1fr 1.35fr;
+            gap: 10px;
+            padding: 0 2px;
+        }
+
+        .multi-piece-col-headers span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .piece-row {
+            display: grid;
+            grid-template-columns: 68px 1fr 1.35fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .piece-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 37px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .multi-piece-cap-note {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            padding-top: 2px;
         }
 
         /* Stop Sub-Panels (Pick Up vs Delivery) */
@@ -1686,8 +1791,12 @@
                 justify-self: stretch;
                 justify-content: flex-end;
             }
-            .grid-assignment, .grid-stops, .grid-3, .grid-2, .kpi-grid {
+            .grid-assignment, .grid-stops, .grid-3, .grid-3.mixed-mode, .grid-2, .kpi-grid {
                 grid-template-columns: 1fr;
+            }
+            .multi-piece-col-headers, .piece-row {
+                grid-template-columns: 58px 1fr 1.25fr;
+                gap: 8px;
             }
             .controls-section {
                 flex-direction: column;
@@ -2110,20 +2219,29 @@
                         <span class="section-hint">Step 3 · Cargo &amp; Pay</span>
                     </div>
 
-                    <div class="grid-3" style="margin-bottom: 14px;">
+                    <div id="freightTopGrid" class="grid-3" style="margin-bottom: 14px;">
                         <div class="field">
                             <label for="pcs">Pieces (PCS)</label>
-                            <input type="text" id="pcs" placeholder="e.g. 2" oninput="updateDisplay()">
+                            <input type="text" id="pcs" inputmode="numeric" placeholder="e.g. 2" oninput="handlePiecesChange()">
                         </div>
-                        <div class="field">
+                        <div id="singleWeightField" class="field">
                             <label for="weight">Weight (LBS)</label>
                             <input type="text" id="weight" placeholder="e.g. 1450" oninput="updateDisplay()">
                         </div>
-                        <div class="field">
+                        <div id="singleDimsField" class="field">
                             <label for="dims">Dimensions (L×W×H)</label>
                             <input type="text" id="dims" placeholder="e.g. 1204848 or 48X40X48" oninput="formatDimsInput(this); updateDisplay()" onblur="formatDimsBlur(this); updateDisplay()">
                         </div>
+                        <div id="multiPieceToggleBar" class="multi-piece-toggle-bar" style="display:none;">
+                            <label class="multi-piece-check-label" for="sameWeightDimsCheck">
+                                <input type="checkbox" id="sameWeightDimsCheck" checked onchange="handleSameWeightDimsToggle()">
+                                <span>All pieces same weight &amp; dims</span>
+                            </label>
+                            <span id="multiPieceTotalBadge" class="multi-piece-total-badge" style="display:none;">Total: 0 LBS</span>
+                        </div>
                     </div>
+
+                    <div id="multiPieceRowsContainer" class="multi-piece-panel" style="display:none;"></div>
 
                     <div class="grid-2">
                         <div class="field">
@@ -2293,7 +2411,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.3 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.4 · CONTI TRANS CORE · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -2339,6 +2457,7 @@
     const LOCAL_CACHE_KEY = 'ctdd_dispatch_history_v1';
     const LOCAL_LOCATIONS_KEY = 'ctdd_saved_locations_v1';
     const LOCAL_DRIVERS_KEY = 'ctdd_drivers_v1';
+    const MAX_PIECE_ROWS = 10;
 
     const DEFAULT_DRIVERS = [
         "101 - CONTI TRANS",
@@ -2390,6 +2509,7 @@
     let editingEntryId = null;
     let editingEntryOriginalTimestamp = null;
     let pendingConfirmCallback = null;
+    let pieceRowsData = [];
 
     /* North Carolina grouped by city; South Carolina & Georgia grouped by state */
     const LOCATION_REGISTRY = [
@@ -2977,7 +3097,6 @@
             unitSelect.value = prevUnitVal;
         }
 
-        // Preserve all known units in history filter so historical loads remain filterable
         const allUnitLabels = [];
         const seen = new Set();
         sortDriversList(driversList).forEach(d => {
@@ -3618,7 +3737,7 @@
     }
 
     function openSaveLocationModal(target) {
-        pendingSaveLocationTarget = target; // 'pu' | 'del' | null
+        pendingSaveLocationTarget = target;
         const sourceBox = target === 'pu'
             ? document.getElementById('manualPU')
             : (target === 'del' ? document.getElementById('manualDel') : null);
@@ -3898,6 +4017,181 @@
         }
     }
 
+    /* ================= MULTI-PIECE WEIGHT & DIMENSIONS LOGIC ================= */
+    function getParsedPieceCount() {
+        const raw = document.getElementById('pcs')?.value.trim() || '';
+        const count = parseInt(raw, 10);
+        return Number.isFinite(count) && count > 0 ? count : 0;
+    }
+
+    function isMixedPiecesActive() {
+        const count = getParsedPieceCount();
+        const sameCheck = document.getElementById('sameWeightDimsCheck');
+        return count >= 2 && sameCheck && !sameCheck.checked;
+    }
+
+    function handlePiecesChange() {
+        syncMultiPieceUI();
+        updateDisplay();
+    }
+
+    function handleSameWeightDimsToggle() {
+        const sameCheck = document.getElementById('sameWeightDimsCheck');
+        const singleWeightEl = document.getElementById('weight');
+        const singleDimsEl = document.getElementById('dims');
+
+        if (!sameCheck.checked) {
+            // Seed Piece 1 with any existing single weight/dims so nothing gets lost
+            if (!pieceRowsData[0]) {
+                pieceRowsData[0] = { weight: '', dims: '' };
+            }
+            if (!pieceRowsData[0].weight && singleWeightEl.value.trim()) {
+                pieceRowsData[0].weight = singleWeightEl.value.trim();
+            }
+            if (!pieceRowsData[0].dims && singleDimsEl.value.trim()) {
+                pieceRowsData[0].dims = singleDimsEl.value.trim();
+            }
+        } else {
+            // Carry Piece 1 back into single fields if they were blank
+            if (pieceRowsData[0]) {
+                if (!singleWeightEl.value.trim() && pieceRowsData[0].weight) {
+                    singleWeightEl.value = pieceRowsData[0].weight;
+                }
+                if (!singleDimsEl.value.trim() && pieceRowsData[0].dims) {
+                    singleDimsEl.value = pieceRowsData[0].dims;
+                }
+            }
+        }
+
+        syncMultiPieceUI();
+        updateDisplay();
+    }
+
+    function handlePieceRowInput(index, field, inputEl) {
+        if (field === 'dims') {
+            formatDimsInput(inputEl);
+        }
+        if (!pieceRowsData[index]) {
+            pieceRowsData[index] = { weight: '', dims: '' };
+        }
+        pieceRowsData[index][field] = inputEl.value;
+        updateMultiPieceTotalBadge();
+        updateDisplay();
+    }
+
+    function handlePieceRowBlur(index, field, inputEl) {
+        if (field === 'dims') {
+            formatDimsBlur(inputEl);
+        }
+        if (!pieceRowsData[index]) {
+            pieceRowsData[index] = { weight: '', dims: '' };
+        }
+        pieceRowsData[index][field] = inputEl.value;
+        updateMultiPieceTotalBadge();
+        updateDisplay();
+    }
+
+    function updateMultiPieceTotalBadge() {
+        const badge = document.getElementById('multiPieceTotalBadge');
+        if (!badge) return;
+
+        if (!isMixedPiecesActive()) {
+            badge.style.display = 'none';
+            return;
+        }
+
+        const totalWeight = getMixedPiecesTotalWeight();
+        badge.textContent = `Total: ${totalWeight.toLocaleString('en-US')} LBS`;
+        badge.style.display = 'inline-block';
+    }
+
+    function getActivePieceRows() {
+        const count = getParsedPieceCount();
+        const visibleCount = Math.min(count, MAX_PIECE_ROWS);
+        const rows = [];
+        for (let i = 0; i < visibleCount; i++) {
+            const entry = pieceRowsData[i] || { weight: '', dims: '' };
+            rows.push({
+                index: i + 1,
+                weight: String(entry.weight || '').trim(),
+                dims: String(entry.dims || '').trim()
+            });
+        }
+        return rows;
+    }
+
+    function getMixedPiecesTotalWeight() {
+        return getActivePieceRows().reduce((sum, row) => sum + parseNumber(row.weight), 0);
+    }
+
+    function syncMultiPieceUI() {
+        const count = getParsedPieceCount();
+        const topGrid = document.getElementById('freightTopGrid');
+        const toggleBar = document.getElementById('multiPieceToggleBar');
+        const sameCheck = document.getElementById('sameWeightDimsCheck');
+        const singleWeightField = document.getElementById('singleWeightField');
+        const singleDimsField = document.getElementById('singleDimsField');
+        const rowsContainer = document.getElementById('multiPieceRowsContainer');
+
+        if (count < 2) {
+            toggleBar.style.display = 'none';
+            topGrid.classList.remove('mixed-mode');
+            singleWeightField.style.display = 'flex';
+            singleDimsField.style.display = 'flex';
+            rowsContainer.style.display = 'none';
+            updateMultiPieceTotalBadge();
+            return;
+        }
+
+        toggleBar.style.display = 'flex';
+
+        if (sameCheck.checked) {
+            topGrid.classList.remove('mixed-mode');
+            singleWeightField.style.display = 'flex';
+            singleDimsField.style.display = 'flex';
+            rowsContainer.style.display = 'none';
+            updateMultiPieceTotalBadge();
+            return;
+        }
+
+        // Mixed weight & dims mode
+        topGrid.classList.add('mixed-mode');
+        singleWeightField.style.display = 'none';
+        singleDimsField.style.display = 'none';
+        rowsContainer.style.display = 'flex';
+
+        const visibleCount = Math.min(count, MAX_PIECE_ROWS);
+        while (pieceRowsData.length < visibleCount) {
+            pieceRowsData.push({ weight: '', dims: '' });
+        }
+
+        const headerHtml = `
+            <div class="multi-piece-col-headers">
+                <span>Piece</span>
+                <span>Weight (LBS)</span>
+                <span>Dimensions (L×W×H)</span>
+            </div>
+        `;
+
+        const rowsHtml = Array.from({ length: visibleCount }, (_, idx) => {
+            const item = pieceRowsData[idx] || { weight: '', dims: '' };
+            return `
+                <div class="piece-row">
+                    <span class="piece-tag">PC ${idx + 1}</span>
+                    <input type="text" class="piece-weight-input" inputmode="decimal" placeholder="LBS" value="${escapeHtml(item.weight)}" oninput="handlePieceRowInput(${idx}, 'weight', this)">
+                    <input type="text" class="piece-dims-input" placeholder="e.g. 484048" value="${escapeHtml(item.dims)}" oninput="handlePieceRowInput(${idx}, 'dims', this)" onblur="handlePieceRowBlur(${idx}, 'dims', this)">
+                </div>
+            `;
+        }).join('');
+
+        const capNoteHtml = count > MAX_PIECE_ROWS
+            ? `<div class="multi-piece-cap-note">Showing first ${MAX_PIECE_ROWS} pieces (${count} total PCS).</div>`
+            : '';
+
+        rowsContainer.innerHTML = headerHtml + rowsHtml + capNoteHtml;
+        updateMultiPieceTotalBadge();
+    }
+
     function applyRegistry(type) {
         const val = document.getElementById(type + 'Registry').value;
         if (val) {
@@ -3937,6 +4231,35 @@
         return Number.isFinite(num) ? num : 0;
     }
 
+    function buildCargoOutputLines() {
+        const pcsVal = document.getElementById('pcs').value.trim();
+
+        if (!isMixedPiecesActive()) {
+            const wtVal = document.getElementById('weight').value.trim();
+            const dimsVal = document.getElementById('dims').value.trim();
+            return `PCS: ${pcsVal || "N/A"}
+WT/LBS: ${wtVal || "N/A"}
+DIMS: ${dimsVal || "N/A"}`;
+        }
+
+        const activeRows = getActivePieceRows();
+        const totalWt = getMixedPiecesTotalWeight();
+        const wtLine = totalWt > 0 ? `${totalWt} TOTAL` : "N/A";
+
+        const pieceLines = activeRows.map(row => {
+            const parts = [];
+            if (row.weight) parts.push(`${row.weight} LBS`);
+            if (row.dims) parts.push(row.dims);
+            const detailStr = parts.length ? parts.join(' · ') : 'TBD';
+            return `- PC ${row.index}: ${detailStr}`;
+        }).join('\n');
+
+        return `PCS: ${pcsVal || "N/A"}
+WT/LBS: ${wtLine}
+DIMS:
+${pieceLines}`;
+    }
+
     function updateDisplay() {
         const unit = document.getElementById('unitSelect').value || "TBD";
         const puTime = document.getElementById('puTime').value.trim() || "ASAP";
@@ -3960,6 +4283,8 @@
             rpmBadge.style.display = 'none';
         }
 
+        const cargoBlock = buildCargoOutputLines();
+
         const output = `CONTI TRANS LLC
 UNIT: ${unit}
 
@@ -3972,9 +4297,7 @@ ${formatAddr('manualDel')}
 LOAD INFO:
 ORDER#: ${document.getElementById('orderNum').value.trim() || "---"}
 PU#: ${document.getElementById('puNum').value.trim() || "---"}
-PCS: ${document.getElementById('pcs').value.trim() || "N/A"}
-WT/LBS: ${document.getElementById('weight').value.trim() || "N/A"}
-DIMS: ${document.getElementById('dims').value.trim() || "N/A"}
+${cargoBlock}
 
 MILES: ${rawMiles || "0"}
 RATE: $${rawRate || "0"}`;
@@ -4018,6 +4341,12 @@ RATE: $${rawRate || "0"}`;
         ids.forEach(id => {
             document.getElementById(id).value = '';
         });
+
+        pieceRowsData = [];
+        const sameCheck = document.getElementById('sameWeightDimsCheck');
+        if (sameCheck) sameCheck.checked = true;
+        syncMultiPieceUI();
+
         document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
         updateRemoveButtonsVisibility();
         updateDisplay();
@@ -4046,8 +4375,16 @@ RATE: $${rawRate || "0"}`;
         const puTime = document.getElementById('puTime').value.trim() || 'ASAP';
         const delTime = document.getElementById('delTime').value.trim() || 'ASAP';
         const pcs = document.getElementById('pcs').value.trim();
-        const weight = document.getElementById('weight').value.trim();
-        const dims = document.getElementById('dims').value.trim();
+
+        const mixedPieces = isMixedPiecesActive();
+        const activeRows = mixedPieces ? getActivePieceRows() : [];
+        const weight = mixedPieces
+            ? (getMixedPiecesTotalWeight() > 0 ? String(getMixedPiecesTotalWeight()) : '')
+            : document.getElementById('weight').value.trim();
+        const dims = mixedPieces
+            ? activeRows.map(r => `PC ${r.index}: ${[r.weight ? r.weight + ' LBS' : '', r.dims].filter(Boolean).join(' · ') || 'TBD'}`).join(' | ')
+            : document.getElementById('dims').value.trim();
+
         const miles = parseNumber(document.getElementById('miles').value);
         const rate = parseNumber(document.getElementById('rate').value);
 
@@ -4090,6 +4427,8 @@ RATE: $${rawRate || "0"}`;
             puTime,
             delTime,
             pcs,
+            sameDimsWeight: !mixedPieces,
+            pieceDetails: mixedPieces ? activeRows.map(r => ({ weight: r.weight, dims: r.dims })) : [],
             weight,
             dims,
             miles,
@@ -4135,8 +4474,14 @@ RATE: $${rawRate || "0"}`;
         const dimsInput = document.getElementById('dims');
         if (dimsInput) {
             formatDimsBlur(dimsInput);
-            updateDisplay();
         }
+        document.querySelectorAll('.piece-dims-input').forEach((el, idx) => {
+            formatDimsBlur(el);
+            if (pieceRowsData[idx]) {
+                pieceRowsData[idx].dims = el.value;
+            }
+        });
+        updateDisplay();
 
         const wasEditing = shouldLog && Boolean(editingEntryId);
         const btn = document.getElementById('copyBtn');
@@ -4347,7 +4692,7 @@ RATE: $${rawRate || "0"}`;
 
     function isDriverActiveByLabel(unitLabel) {
         const found = driversList.find(d => d.label === unitLabel);
-        if (!found) return true; // Keep unknown/historical unit labels visible unless filtered out
+        if (!found) return true;
         return found.active !== false;
     }
 
@@ -4378,7 +4723,6 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('kpiRate').textContent = formatCurrency(totalRate);
         document.getElementById('kpiRpm').textContent = formatCurrency(avgRpm);
 
-        // Driver Totals Breakdown (filtered by Year/Month/Week & active status unless toggled)
         const periodFilteredAllDrivers = dispatchRecords.filter(matchesPeriodFilters);
         const driverMap = {};
         periodFilteredAllDrivers.forEach(item => {
@@ -4431,7 +4775,6 @@ RATE: $${rawRate || "0"}`;
             }).join('');
         }
 
-        // Grouped Sections (Weeks / Months / Years)
         const groups = buildPeriodGroups(items, breakdownMode);
         const modeUnitSingular = breakdownMode === 'week' ? 'Week' : (breakdownMode === 'month' ? 'Month' : 'Year');
         const modeUnitPlural = breakdownMode === 'week' ? 'weeks' : (breakdownMode === 'month' ? 'months' : 'years');
@@ -4548,8 +4891,26 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('puTime').value = item.puTime === 'ASAP' ? '' : (item.puTime || '');
         document.getElementById('delTime').value = item.delTime === 'ASAP' ? '' : (item.delTime || '');
         document.getElementById('pcs').value = item.pcs || '';
-        document.getElementById('weight').value = item.weight || '';
-        document.getElementById('dims').value = item.dims || '';
+
+        const sameCheck = document.getElementById('sameWeightDimsCheck');
+        const hasMixedDetails = item.sameDimsWeight === false && Array.isArray(item.pieceDetails) && item.pieceDetails.length > 0;
+
+        if (hasMixedDetails) {
+            sameCheck.checked = false;
+            pieceRowsData = item.pieceDetails.map(p => ({
+                weight: String(p.weight || ''),
+                dims: String(p.dims || '')
+            }));
+            document.getElementById('weight').value = '';
+            document.getElementById('dims').value = '';
+        } else {
+            sameCheck.checked = true;
+            pieceRowsData = [];
+            document.getElementById('weight').value = item.weight || '';
+            document.getElementById('dims').value = item.dims || '';
+        }
+
+        syncMultiPieceUI();
         document.getElementById('miles').value = item.miles || '';
         document.getElementById('rate').value = item.rate || '';
         updateRemoveButtonsVisibility();
@@ -4718,7 +5079,7 @@ RATE: $${rawRate || "0"}`;
             (i.delAddr || '').replace(/\n/g, ', '),
             i.pcs,
             i.weight,
-            i.dims,
+            (i.dims || '').replace(/\n/g, '; '),
             parseNumber(i.miles),
             parseNumber(i.rate).toFixed(2)
         ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(','));
@@ -4832,6 +5193,10 @@ RATE: $${rawRate || "0"}`;
         setQuickTime,
         formatDimsInput,
         formatDimsBlur,
+        handlePiecesChange,
+        handleSameWeightDimsToggle,
+        handlePieceRowInput,
+        handlePieceRowBlur,
         clearFields,
         copyDispatch,
         renderHistory,
