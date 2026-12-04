@@ -5502,10 +5502,7 @@ RATE: $${rawRate || "0"}`;
                             <span class="period-title">${escapeHtml(group.label)}</span>
                             <span class="load-count-badge">${group.items.length} ${group.items.length === 1 ? 'load' : 'loads'}</span>
                         </div>
-                        <div class="period-metrics-cluster">
-                            <span class="period-stat">${group.miles.toLocaleString('en-US')} mi</span>
-                            <span class="period-stat rate">${formatCurrency(group.rate)}</span>
-                            <span class="period-stat rpm">${formatCurrency(groupRpm)}/mi</span>
+                                                <div class="period-metrics-cluster">
                             <button type="button" class="btn-sm primary-tint" onclick="event.stopPropagation(); exportPeriodCSV('${escapeJsArg(group.key)}')" title="Export only this ${modeUnitSingular.toLowerCase()} to CSV">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                                 Export ${modeUnitSingular} CSV
