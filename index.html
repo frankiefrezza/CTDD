@@ -5174,12 +5174,31 @@ RATE: $${rawRate || "0"}`;
                d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
     }
 
-    function summarizeStop(addr) {
+        function summarizeStop(addr) {
         if (!addr) return 'TBD';
         const lines = addr.split('\n').filter(Boolean);
         if (lines.length === 1) return lines[0];
         return `${lines[0]} (${lines[lines.length - 1]})`;
     }
+
+    function formatTruncatedRef(val, maxLen = 10, previewLen = 6) {
+        const clean = String(val || '').trim();
+        if (!clean) return '';
+        if (clean.length <= maxLen) {
+            return escapeHtml(clean);
+        }
+        const shortText = clean.slice(0, previewLen) + '…';
+        return `<span class="ref-expandable" data-short="${escapeHtml(shortText)}" data-full="${escapeHtml(clean)}" data-expanded="false" onclick="toggleRefExpand(event, this)" title="Click to expand full number" style="cursor:pointer; border-bottom:1px dashed var(--primary); color:var(--primary);">${escapeHtml(shortText)}</span>`;
+    }
+
+    function toggleRefExpand(e, el) {
+        e.stopPropagation();
+        const isExpanded = el.dataset.expanded === 'true';
+        el.textContent = isExpanded ? el.dataset.short : el.dataset.full;
+        el.dataset.expanded = isExpanded ? 'false' : 'true';
+        el.title = isExpanded ? 'Click to expand full number' : 'Click to collapse';
+    }
+    window.toggleRefExpand = toggleRefExpand;
 
     /* ================= PERIOD DROPDOWNS & FILTERING ================= */
     function refreshPeriodFilterOptions() {
@@ -5449,17 +5468,17 @@ RATE: $${rawRate || "0"}`;
             const expanded = isGroupExpanded(breakdownMode, group.key, idx);
             const groupRpm = group.miles > 0 ? (group.rate / group.miles) : 0;
 
-            const rowsHtml = group.items.map(item => {
+                        const rowsHtml = group.items.map(item => {
                 const refParts = [];
-                if (item.orderNum) refParts.push(`ORD: ${escapeHtml(item.orderNum)}`);
-                if (item.puNum) refParts.push(`PU: ${escapeHtml(item.puNum)}`);
+                if (item.orderNum) refParts.push(`ORD: ${formatTruncatedRef(item.orderNum)}`);
+                if (item.puNum) refParts.push(`PU: ${formatTruncatedRef(item.puNum)}`);
                 const refText = refParts.length ? refParts.join(' · ') : '---';
 
                 return `
                     <tr>
                         <td style="white-space:nowrap; color:var(--text-muted); font-size:12px;">${formatShortDate(item.timestamp)}</td>
                         <td style="font-weight:600; white-space:nowrap;">${escapeHtml(item.unit)}</td>
-                        <td style="font-family:'JetBrains Mono', monospace; font-size:12px;">${refText}</td>
+                        <td style="font-family:'JetBrains Mono', monospace; font-size:12px; white-space:nowrap;">${refText}</td>
                         <td class="route-cell">${escapeHtml(summarizeStop(item.puAddr))}<span class="route-arrow">→</span>${escapeHtml(summarizeStop(item.delAddr))}</td>
                         <td class="num">${parseNumber(item.miles).toLocaleString('en-US')}</td>
                         <td class="num rate-text">${formatCurrency(parseNumber(item.rate))}</td>
