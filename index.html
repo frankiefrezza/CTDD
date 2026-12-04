@@ -369,9 +369,9 @@
             background: rgba(15, 23, 42, 0.7);
         }
 
-        [data-theme="dark"] .stop-icon-chip.del {
-            background: rgba(148, 163, 184, 0.14);
-            color: #cbd5e1;
+            [data-theme="dark"] .stop-icon-chip.del {
+            background: var(--danger-soft);
+            color: #f87171;
         }
 
         [data-theme="dark"] select:focus,
@@ -931,12 +931,12 @@
             position: relative;
         }
 
-        .stop-card.pu-card {
-            border-top: 3px solid var(--primary);
+                .stop-card.pu-card {
+            border-top: 3px solid var(--success);
         }
 
         .stop-card.del-card {
-            border-top: 3px solid #334155;
+            border-top: 3px solid var(--danger);
         }
 
         .stop-badge-row {
@@ -963,13 +963,13 @@
         }
 
         .stop-icon-chip.pu {
-            background: var(--primary-soft);
-            color: var(--primary);
+            background: var(--success-soft);
+            color: var(--success);
         }
 
         .stop-icon-chip.del {
-            background: rgba(15, 23, 42, 0.07);
-            color: #1e293b;
+            background: var(--danger-soft);
+            color: var(--danger);
         }
 
         .stop-heading {
@@ -1312,12 +1312,12 @@
             color: var(--text-main);
         }
 
-        /* ================= VIEW 3: LOGISTRIP v3.1 (SCOPED) ================= */
+                /* ================= VIEW 3: LOGISTRIP v3.1 (SCOPED) ================= */
         .logistrip-wrapper {
             display: flex;
             justify-content: center;
             width: 100%;
-            padding: 4px 0 8px;
+            padding: 0;
         }
 
         .ls-card {
@@ -1343,7 +1343,7 @@
             background: var(--ls-bg-card);
             color: var(--ls-text-main);
             border-radius: 16px;
-            padding: 36px;
+            padding: 26px 32px 30px;
             box-shadow: var(--ls-shadow-lg);
             border: 1px solid var(--ls-border-light);
             transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
@@ -1776,32 +1776,72 @@
             color: var(--primary);
         }
 
-        .history-toolbar {
+                .history-toolbar {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: 14px 20px;
+            padding: 16px 20px;
             margin-bottom: 18px;
             box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .history-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+
+        .history-filter-grid select {
+            width: 100%;
+            padding: 8px 32px 8px 11px;
+            font-size: 13px;
+        }
+
+        .history-action-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
         }
 
-        .filter-group {
+        .history-toggle-cluster {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .filter-group select {
-            width: auto;
-            min-width: 155px;
-            padding: 8px 32px 8px 11px;
-            font-size: 13px;
+        .form-section.collapsible-section > .section-header {
+            cursor: pointer;
+            user-select: none;
+            transition: margin 0.15s ease, padding 0.15s ease;
+        }
+
+        .form-section.collapsible-section.collapsed > .section-header {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .form-section.collapsible-section.collapsed > .collapsible-body {
+            display: none;
+        }
+
+        .section-chevron {
+            color: var(--text-muted);
+            transition: transform 0.18s ease;
+            flex-shrink: 0;
+        }
+
+        .form-section.collapsible-section.collapsed .section-chevron {
+            transform: rotate(-90deg);
         }
 
         .toggle-check-pill {
@@ -2247,11 +2287,12 @@
         }
 
         /* Responsive */
-        @media (max-width: 1100px) {
+                @media (max-width: 1100px) {
             .alignment-engine {
                 grid-template-columns: 1fr;
             }
-            .kpi-grid {
+            .kpi-grid,
+            .history-filter-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -2295,7 +2336,7 @@
                 justify-self: stretch;
                 justify-content: flex-end;
             }
-            .grid-assignment, .grid-stops, .grid-3, .grid-3.mixed-mode, .grid-2, .kpi-grid {
+                        .grid-assignment, .grid-stops, .grid-3, .grid-3.mixed-mode, .grid-2, .kpi-grid, .history-filter-grid {
                 grid-template-columns: 1fr;
             }
             .multi-piece-col-headers, .piece-row {
@@ -2534,9 +2575,9 @@
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
-        <button type="button" id="tabBuilder" class="nav-tab active" onclick="switchTab('builder')">
+                <button type="button" id="tabBuilder" class="nav-tab active" onclick="switchTab('builder')">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-            Dispatch Builder
+            Driver Dispatch
         </button>
         <button type="button" id="tabHistory" class="nav-tab" onclick="switchTab('history')">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
@@ -2592,7 +2633,7 @@
             <!-- LEFT COLUMN: STRUCTURED WORKFLOW -->
             <div class="side-panel">
                 
-                <!-- CARD 1: ASSIGNMENT & REFERENCE -->
+                                <!-- CARD 1: ASSIGNMENT & REFERENCE -->
                 <div class="form-section">
                     <div class="section-header">
                         <div class="section-header-left">
@@ -2601,17 +2642,20 @@
                             </div>
                             <div class="section-title">Assignment &amp; Reference</div>
                         </div>
-                        <span class="section-hint">Step 1 · Unit &amp; Load IDs</span>
+                        <div class="section-header-right" style="gap: 6px;">
+                            <button type="button" class="swap-btn" style="color: var(--primary); border-color: rgba(37, 99, 235, 0.3); background: var(--primary-soft);" onclick="openManageDriversModal('add')" title="Add a new driver to Firebase">
+                                + Add Driver
+                            </button>
+                            <button type="button" class="swap-btn" style="padding: 5px 8px;" onclick="openManageDriversModal('all')" title="Manage active and inactive drivers" aria-label="Manage Drivers">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            </button>
+                        </div>
                     </div>
                     
                     <div class="grid-assignment">
                         <div class="field">
                             <div class="label-row">
                                 <label for="unitSelect">Unit &amp; Driver</label>
-                                <div class="quick-pills">
-                                    <button type="button" class="pill-btn save-pill" onclick="openManageDriversModal('add')" title="Add a new driver to Firebase">+ Add</button>
-                                    <button type="button" class="pill-btn" onclick="openManageDriversModal('all')" title="Manage active and inactive drivers">Manage</button>
-                                </div>
                             </div>
                             <select id="unitSelect" onchange="updateDisplay()"></select>
                         </div>
@@ -2742,7 +2786,7 @@
                     </div>
                 </div>
 
-                <!-- CARD 3: FREIGHT SPECS & RATE -->
+                                <!-- CARD 3: FREIGHT SPECS & RATE -->
                 <div class="form-section" style="margin-bottom: 0;">
                     <div class="section-header">
                         <div class="section-header-left">
@@ -2751,7 +2795,6 @@
                             </div>
                             <div class="section-title">Freight Specs &amp; Rate</div>
                         </div>
-                        <span class="section-hint">Step 3 · Cargo &amp; Pay</span>
                     </div>
 
                     <div id="freightTopGrid" class="grid-3" style="margin-bottom: 14px;">
@@ -2845,9 +2888,9 @@
             </div>
         </div>
 
-        <!-- FILTER & EXPORT TOOLBAR -->
+                <!-- FILTER & EXPORT TOOLBAR -->
         <div class="history-toolbar">
-            <div class="filter-group">
+            <div class="history-filter-grid">
                 <select id="historyDriverFilter" onchange="renderHistory()" title="Filter by Driver">
                     <option value="ALL">All Drivers &amp; Units</option>
                 </select>
@@ -2860,38 +2903,43 @@
                 <select id="historyWeekFilter" onchange="renderHistory()" title="Filter by Week">
                     <option value="ALL">All Weeks</option>
                 </select>
-                <label class="toggle-check-pill" title="Include inactive drivers in Driver Totals Breakdown">
-                    <input type="checkbox" id="showInactiveDriversToggle" onchange="renderHistory()">
-                    <span>Show Inactive Drivers</span>
-                </label>
-                <button type="button" id="resetFiltersBtn" class="btn-sm" style="display:none;" onclick="resetHistoryFilters()">
-                    Reset Filters
-                </button>
             </div>
-            <div class="toolbar-actions">
-                <button type="button" class="btn-sm" onclick="openManageDriversModal('all')" title="Add drivers or toggle Active / Inactive status">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
-                    Drivers
-                </button>
-                <button type="button" id="syncLocalBtn" class="btn-sm primary-tint" style="display:none;" onclick="syncLocalToCloud()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
-                    <span id="syncLocalLabel">Sync Local Loads to Cloud</span>
-                </button>
-                <button type="button" class="btn-sm" onclick="exportHistoryCSV()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Export Filtered CSV
-                </button>
-                <button type="button" id="clearHistoryBtn" class="btn-sm danger" onclick="clearAllHistory()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    Clear History
-                </button>
+            <div class="history-action-bar">
+                <div class="history-toggle-cluster">
+                    <label class="toggle-check-pill" title="Include inactive drivers in Driver Totals Breakdown">
+                        <input type="checkbox" id="showInactiveDriversToggle" onchange="renderHistory()">
+                        <span>Show Inactive Drivers</span>
+                    </label>
+                    <button type="button" id="resetFiltersBtn" class="btn-sm" style="display:none;" onclick="resetHistoryFilters()">
+                        Reset Filters
+                    </button>
+                </div>
+                <div class="toolbar-actions">
+                    <button type="button" class="btn-sm" onclick="openManageDriversModal('all')" title="Add drivers or toggle Active / Inactive status">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                        Drivers
+                    </button>
+                    <button type="button" id="syncLocalBtn" class="btn-sm primary-tint" style="display:none;" onclick="syncLocalToCloud()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
+                        <span id="syncLocalLabel">Sync Local Loads to Cloud</span>
+                    </button>
+                    <button type="button" class="btn-sm" onclick="exportHistoryCSV()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Export Filtered CSV
+                    </button>
+                    <button type="button" id="clearHistoryBtn" class="btn-sm danger" onclick="clearAllHistory()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        Clear History
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- DRIVER TOTALS LEADERBOARD TABLE -->
-        <div class="form-section">
-            <div class="section-header">
+        <div id="driverTotalsSection" class="form-section collapsible-section">
+            <div class="section-header" onclick="toggleHistorySection('driverTotalsSection')">
                 <div class="section-header-left">
+                    <svg class="section-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     <div class="section-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                     </div>
@@ -2900,34 +2948,37 @@
                 <span class="section-hint">Click any driver row to filter sections below</span>
             </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Unit &amp; Driver</th>
-                            <th class="num">Loads Done</th>
-                            <th class="num">Total Miles</th>
-                            <th class="num">Total Rate</th>
-                            <th class="num">Avg $/Mi</th>
-                            <th>Last Dispatch</th>
-                        </tr>
-                    </thead>
-                    <tbody id="driverTotalsBody"></tbody>
-                </table>
+            <div class="collapsible-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Unit &amp; Driver</th>
+                                <th class="num">Loads Done</th>
+                                <th class="num">Total Miles</th>
+                                <th class="num">Total Rate</th>
+                                <th class="num">Avg $/Mi</th>
+                                <th>Last Dispatch</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driverTotalsBody"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
         <!-- GROUPED LOGGED DISPATCH HISTORY (WEEKS / MONTHS / YEARS) -->
-        <div class="form-section" style="margin-bottom: 0;">
-            <div class="section-header">
+        <div id="loggedHistorySection" class="form-section collapsible-section" style="margin-bottom: 0;">
+            <div class="section-header" onclick="toggleHistorySection('loggedHistorySection')">
                 <div class="section-header-left">
+                    <svg class="section-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     <div class="section-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                     </div>
                     <div class="section-title">Logged Dispatch History</div>
                     <span id="filteredLogCount" class="section-hint">0 loads</span>
                 </div>
-                <div class="section-header-right">
+                <div class="section-header-right" onclick="event.stopPropagation()">
                     <div class="breakdown-switch" role="group" aria-label="Group History By">
                         <button type="button" id="modeWeekBtn" class="breakdown-btn active" onclick="setBreakdownMode('week')">Weeks</button>
                         <button type="button" id="modeMonthBtn" class="breakdown-btn" onclick="setBreakdownMode('month')">Months</button>
@@ -2939,19 +2990,17 @@
                 </div>
             </div>
 
-            <div id="groupedHistoryContainer" class="period-groups-stack"></div>
+            <div class="collapsible-body">
+                <div id="groupedHistoryContainer" class="period-groups-stack"></div>
+            </div>
         </div>
 
     </div>
 
-    <!-- ==================== VIEW 3: LOGISTRIP v3.1 ==================== -->
+        <!-- ==================== VIEW 3: LOGISTRIP v3.1 ==================== -->
     <div id="viewLogiStrip" class="view-panel">
         <div class="logistrip-wrapper">
             <div id="lsCard" class="ls-card">
-                                <div class="ls-header">
-                    <img src="loaddatalogo.png" alt="Conti Trans Load Data" class="ls-header-logo" style="max-width: 260px;" onerror="this.style.display='none'; document.getElementById('lsLogoFallback').style.display='block';">
-                    <div id="lsLogoFallback" class="ls-header-fallback">LOAD <span>DATA</span></div>
-                </div>
 
                 <div class="ls-input-group">
                     <div class="ls-label-row">
@@ -5217,6 +5266,15 @@ RATE: $${rawRate || "0"}`;
         });
     }
 
+        function toggleHistorySection(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        const isCollapsed = el.classList.toggle('collapsed');
+        try {
+            localStorage.setItem(`ctdd_collapse_${sectionId}`, isCollapsed ? '1' : '0');
+        } catch (_) {}
+    }
+
     function setBreakdownMode(mode) {
         breakdownMode = mode;
         document.getElementById('modeWeekBtn').classList.toggle('active', mode === 'week');
@@ -6076,6 +6134,7 @@ RATE: $${rawRate || "0"}`;
     window.onYearFilterChange = onYearFilterChange;
     window.onMonthFilterChange = onMonthFilterChange;
     window.resetHistoryFilters = resetHistoryFilters;
+    window.toggleHistorySection = toggleHistorySection;
     window.setBreakdownMode = setBreakdownMode;
     window.togglePeriodGroup = togglePeriodGroup;
     window.toggleAllPeriodGroups = toggleAllPeriodGroups;
@@ -6119,7 +6178,12 @@ RATE: $${rawRate || "0"}`;
 
     document.getElementById('confirmModalActionBtn').addEventListener('click', executeConfirmedAction);
 
-    window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', () => {
+        ['driverTotalsSection', 'loggedHistorySection'].forEach(id => {
+            if (localStorage.getItem(`ctdd_collapse_${id}`) === '1') {
+                document.getElementById(id)?.classList.add('collapsed');
+            }
+        });
         setupPinInputs();
         populateRegistries();
         updateDisplay();
