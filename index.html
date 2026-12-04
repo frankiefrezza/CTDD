@@ -2543,9 +2543,9 @@
             Driver History
             <span id="historyTabBadge" class="tab-count">0</span>
         </button>
-        <button type="button" id="tabLogiStrip" class="nav-tab" onclick="switchTab('logistrip')">
+                <button type="button" id="tabLogiStrip" class="nav-tab" onclick="switchTab('logistrip')">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-            LogiStrip
+            Load Data
         </button>
     </nav>
 
@@ -2948,9 +2948,9 @@
     <div id="viewLogiStrip" class="view-panel">
         <div class="logistrip-wrapper">
             <div id="lsCard" class="ls-card">
-                <div class="ls-header">
-                    <img src="logo.png" alt="Conti Trans LogiStrip" class="ls-header-logo" onerror="this.style.display='none'; document.getElementById('lsLogoFallback').style.display='block';">
-                    <div id="lsLogoFallback" class="ls-header-fallback">Conti Trans <span>LogiStrip</span></div>
+                                <div class="ls-header">
+                    <img src="loaddatalogo.png" alt="Conti Trans Load Data" class="ls-header-logo" style="max-width: 260px;" onerror="this.style.display='none'; document.getElementById('lsLogoFallback').style.display='block';">
+                    <div id="lsLogoFallback" class="ls-header-fallback">LOAD <span>DATA</span></div>
                 </div>
 
                 <div class="ls-input-group">
@@ -2992,7 +2992,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.5 · CONTI TRANS CORE · LOGISTRIP v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.5 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
