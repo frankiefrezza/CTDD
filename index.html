@@ -4139,8 +4139,9 @@
             snapshot.forEach((docSnap) => {
                 cloudList.push({ id: docSnap.id, ...docSnap.data() });
             });
-            dispatchRecords = cloudList;
+                        dispatchRecords = cloudList;
             writeLocalCache(cloudList);
+            refreshPeriodFilterOptions();
             updateHistoryBadge();
             renderDriverDropdowns();
             setCloudStatus('cloud-online', 'Synced');
@@ -4997,10 +4998,10 @@ RATE: $${rawRate || "0"}`;
         }, 1800);
     }
 
-    function updateHistoryBadge() {
+        function updateHistoryBadge() {
         const badge = document.getElementById('historyTabBadge');
         if (badge) {
-            badge.textContent = dispatchRecords.length;
+            badge.textContent = getFilteredHistory().length;
         }
     }
 
@@ -5371,10 +5372,11 @@ RATE: $${rawRate || "0"}`;
         const weekFilter = document.getElementById('historyWeekFilter').value;
         const showInactive = Boolean(document.getElementById('showInactiveDriversToggle')?.checked);
 
-        const hasActiveFilter = driverFilter !== 'ALL' || yearFilter !== 'ALL' || monthFilter !== 'ALL' || weekFilter !== 'ALL';
+                const hasActiveFilter = driverFilter !== 'ALL' || yearFilter !== 'ALL' || monthFilter !== 'ALL' || weekFilter !== 'ALL';
         document.getElementById('resetFiltersBtn').style.display = hasActiveFilter ? 'inline-flex' : 'none';
 
         const items = getFilteredHistory();
+        updateHistoryBadge();
 
         let totalMiles = 0;
         let totalRate = 0;
