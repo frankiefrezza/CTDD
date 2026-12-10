@@ -2821,13 +2821,20 @@
 
                     <div id="multiPieceRowsContainer" class="multi-piece-panel" style="display:none;"></div>
 
-                    <div class="grid-2">
+                                        <div class="grid-2">
                         <div class="field">
-                            <label for="miles">Total Miles</label>
-                            <input type="text" id="miles" placeholder="0" oninput="updateDisplay()">
+                            <div class="label-row">
+                                <label for="miles">Total Miles <span id="milesStatusBadge" style="font-weight:500; color:var(--primary); margin-left:4px;"></span></label>
+                                <div class="quick-pills">
+                                    <button type="button" class="pill-btn" onclick="autoCalculateMiles(true)" title="Recalculate driving miles from Pick Up and Delivery addresses">Recalc</button>
+                                </div>
+                            </div>
+                            <input type="text" id="miles" placeholder="0" oninput="onManualMilesInput()">
                         </div>
                         <div class="field">
-                            <label for="rate">Rate ($)</label>
+                            <div class="label-row">
+                                <label for="rate">Rate ($)</label>
+                            </div>
                             <input type="text" id="rate" placeholder="0" oninput="updateDisplay()">
                         </div>
                     </div>
@@ -4613,6 +4620,196 @@
             .join('\n');
     }
 
+        /* ================= AUTO-MILEAGE GEOCODING & ROUTING ENGINE ================= */
+    const GEO_CACHE_KEY = 'ctdd_geo_cache_v1';
+    const ROUTE_CACHE_KEY = 'ctdd_route_cache_v1';
+    let milesDebounceTimer = null;
+    let activeMilesRequestId = 0;
+
+    function readJsonCache(key) {
+        try {
+            const raw = localStorage.getItem(key);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function writeJsonCache(key, obj) {
+        try {
+            localStorage.setItem(key, JSON.stringify(obj));
+        } catch (_) {}
+    }
+
+    function setMilesStatus(text, isError = false) {
+        const badge = document.getElementById('milesStatusBadge');
+        if (!badge) return;
+        badge.textContent = text ? `· ${text}` : '';
+        badge.style.color = isError ? 'var(--danger)' : 'var(--primary)';
+    }
+
+    function onManualMilesInput() {
+        setMilesStatus('');
+        updateDisplay();
+    }
+
+    function extractAddressQueries(rawAddr) {
+        const lines = cleanAddressText(rawAddr)
+            .split('\n')
+            .map(l => l.trim())
+            .filter(Boolean);
+
+        if (lines.length === 0) return [];
+        if (lines.length === 1) return [lines[0]];
+
+        const cityStateLine = lines[lines.length - 1];
+        const streetLine = lines.slice(0, -1).find(l => /^\d+\s+/.test(l));
+        const queries = [];
+
+        if (streetLine) {
+            const cleanedStreet = streetLine
+                .replace(/\b(UNIT|STE|SUITE|BLDG|BUILDING|APT|DOOR|DOCK)\s*[A-Z0-9-]+\b/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            queries.push(`${cleanedStreet}, ${cityStateLine}`);
+        } else {
+            queries.push(lines.join(', '));
+        }
+
+        if (!queries.includes(cityStateLine)) {
+            queries.push(cityStateLine);
+        }
+        return queries;
+    }
+
+    async function geocodeSingleQuery(queryStr) {
+        const normKey = queryStr.toUpperCase().replace(/\s+/g, ' ').trim();
+        const geoCache = readJsonCache(GEO_CACHE_KEY);
+        if (geoCache[normKey]) {
+            return geoCache[normKey];
+        }
+
+        // Primary: OpenStreetMap Nominatim
+        try {
+            const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us,ca&limit=1&q=${encodeURIComponent(normKey)}`;
+            const res = await fetch(nomUrl, { headers: { 'Accept': 'application/json' } });
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    const coords = { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+                    geoCache[normKey] = coords;
+                    writeJsonCache(GEO_CACHE_KEY, geoCache);
+                    return coords;
+                }
+            }
+        } catch (_) {}
+
+        // Fallback: Komoot Photon Geocoder
+        try {
+            const photonUrl = `https://photon.komoot.io/api/?limit=1&q=${encodeURIComponent(normKey)}`;
+            const res = await fetch(photonUrl);
+            if (res.ok) {
+                const data = await res.json();
+                const feat = data?.features?.[0];
+                if (feat?.geometry?.coordinates?.length >= 2) {
+                    const coords = {
+                        lon: parseFloat(feat.geometry.coordinates[0]),
+                        lat: parseFloat(feat.geometry.coordinates[1])
+                    };
+                    geoCache[normKey] = coords;
+                    writeJsonCache(GEO_CACHE_KEY, geoCache);
+                    return coords;
+                }
+            }
+        } catch (_) {}
+
+        return null;
+    }
+
+    async function geocodeAddress(rawAddr) {
+        const candidates = extractAddressQueries(rawAddr);
+        for (const q of candidates) {
+            const coords = await geocodeSingleQuery(q);
+            if (coords) return coords;
+        }
+        return null;
+    }
+
+    async function fetchDrivingMiles(puCoords, delCoords) {
+        const routeKey = `${puCoords.lat.toFixed(4)},${puCoords.lon.toFixed(4)}->${delCoords.lat.toFixed(4)},${delCoords.lon.toFixed(4)}`;
+        const routeCache = readJsonCache(ROUTE_CACHE_KEY);
+        if (typeof routeCache[routeKey] === 'number') {
+            return routeCache[routeKey];
+        }
+
+        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${puCoords.lon},${puCoords.lat};${delCoords.lon},${delCoords.lat}?overview=false`;
+        const res = await fetch(osrmUrl);
+        if (!res.ok) {
+            throw new Error('Routing service unavailable');
+        }
+        const data = await res.json();
+        const meters = data?.routes?.[0]?.distance;
+        if (typeof meters !== 'number') {
+            throw new Error('No drivable route found');
+        }
+
+        const miles = Math.max(1, Math.round(meters * 0.000621371));
+        routeCache[routeKey] = miles;
+        writeJsonCache(ROUTE_CACHE_KEY, routeCache);
+        return miles;
+    }
+
+    function scheduleAutoMiles() {
+        clearTimeout(milesDebounceTimer);
+        milesDebounceTimer = setTimeout(() => {
+            autoCalculateMiles(false);
+        }, 900);
+    }
+
+    async function autoCalculateMiles(isManualTrigger = false) {
+        clearTimeout(milesDebounceTimer);
+        const puRaw = document.getElementById('manualPU')?.value || '';
+        const delRaw = document.getElementById('manualDel')?.value || '';
+
+        if (!cleanAddressText(puRaw) || !cleanAddressText(delRaw)) {
+            if (isManualTrigger) {
+                setMilesStatus('Enter PU & DEL first', true);
+            } else {
+                setMilesStatus('');
+            }
+            return;
+        }
+
+        const reqId = ++activeMilesRequestId;
+        setMilesStatus('Calculating...');
+
+        try {
+            const [puCoords, delCoords] = await Promise.all([
+                geocodeAddress(puRaw),
+                geocodeAddress(delRaw)
+            ]);
+
+            if (reqId !== activeMilesRequestId) return;
+
+            if (!puCoords || !delCoords) {
+                setMilesStatus(!puCoords ? 'PU address not found' : 'DEL address not found', true);
+                return;
+            }
+
+            const miles = await fetchDrivingMiles(puCoords, delCoords);
+            if (reqId !== activeMilesRequestId) return;
+
+            document.getElementById('miles').value = miles;
+            setMilesStatus('Auto');
+            updateDisplay();
+        } catch (err) {
+            if (reqId !== activeMilesRequestId) return;
+            console.warn('Auto-mileage lookup failed:', err);
+            setMilesStatus('Route unavailable', true);
+        }
+    }
+
     function handleAddressPaste(e, textarea) {
         e.preventDefault();
         const pasted = (e.clipboardData || window.clipboardData).getData('text');
@@ -4626,6 +4823,7 @@
             onSaveAddressChanged();
         } else if (textarea.id === 'manualPU' || textarea.id === 'manualDel') {
             updateDisplay();
+            autoCalculateMiles(false);
         }
     }
 
@@ -4636,6 +4834,7 @@
         textarea.setSelectionRange(start, end);
         if (textarea.id === 'manualPU' || textarea.id === 'manualDel') {
             updateDisplay();
+            scheduleAutoMiles();
         }
     }
 
@@ -4831,13 +5030,14 @@
         updateMultiPieceTotalBadge();
     }
 
-    function applyRegistry(type) {
+        function applyRegistry(type) {
         const val = document.getElementById(type + 'Registry').value;
         if (val) {
             document.getElementById(type === 'pu' ? 'manualPU' : 'manualDel').value = val;
         }
         updateRemoveButtonsVisibility();
         updateDisplay();
+        autoCalculateMiles(false);
     }
 
     function swapLocations() {
@@ -4856,6 +5056,7 @@
 
         updateRemoveButtonsVisibility();
         updateDisplay();
+        autoCalculateMiles(false);
     }
 
     function setQuickTime(fieldId, value) {
@@ -4986,7 +5187,8 @@ RATE: $${rawRate || "0"}`;
         if (sameCheck) sameCheck.checked = true;
         syncMultiPieceUI();
 
-        document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
+                document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
+        setMilesStatus('');
         updateRemoveButtonsVisibility();
         updateDisplay();
 
@@ -6145,6 +6347,8 @@ RATE: $${rawRate || "0"}`;
     window.swapLocations = swapLocations;
     window.setQuickTime = setQuickTime;
     window.updateDisplay = updateDisplay;
+    window.autoCalculateMiles = autoCalculateMiles;
+    window.onManualMilesInput = onManualMilesInput;
     window.cancelEditMode = cancelEditMode;
     window.clearFields = clearFields;
     window.copyDispatch = copyDispatch;
