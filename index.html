@@ -1216,13 +1216,49 @@
             background: #f8fafc;
         }
 
-        .dispatch-box {
+                .dispatch-box {
             flex: 1;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 16px 18px;
             min-height: 365px;
+            transition: all 0.25s ease;
+        }
+
+        .dispatch-box.copied-banner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f0fdf4;
+            border: 1px solid var(--success);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35);
+            animation: lsBannerFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] .dispatch-box.copied-banner {
+            background: rgba(16, 185, 129, 0.12);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4);
+        }
+
+        .dispatch-copied-banner {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .dispatch-box.copied-banner .dispatch-content {
+            display: none;
+        }
+
+        .dispatch-box.copied-banner .dispatch-copied-banner {
+            display: flex;
         }
 
         .dispatch-content {
@@ -1788,9 +1824,9 @@
             gap: 12px;
         }
 
-        .history-filter-grid {
+                .history-filter-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: 1.2fr 1fr 1fr 1fr 1.15fr;
             gap: 12px;
             width: 100%;
         }
@@ -1798,6 +1834,12 @@
         .history-filter-grid select {
             width: 100%;
             padding: 8px 32px 8px 11px;
+            font-size: 13px;
+        }
+
+        .history-filter-grid input {
+            width: 100%;
+            padding: 8px 11px;
             font-size: 13px;
         }
 
@@ -2851,9 +2893,10 @@
                     <div id="rpmBadge" class="rpm-badge">$0.00/mi</div>
                 </div>
                 
-                <div class="dispatch-pane">
-                    <div class="dispatch-box">
+                    <div class="dispatch-pane">
+                    <div id="dispatchBox" class="dispatch-box">
                         <div id="dispatchOutput" class="dispatch-content"></div>
+                        <div id="dispatchCopiedBanner" class="dispatch-copied-banner" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -2910,6 +2953,7 @@
                 <select id="historyWeekFilter" onchange="renderHistory()" title="Filter by Week">
                     <option value="ALL">All Weeks</option>
                 </select>
+                <input type="search" id="historyOrderSearch" placeholder="Search Order #..." oninput="renderHistory()" title="Search loads by Order #">
             </div>
             <div class="history-action-bar">
                 <div class="history-toggle-cluster">
@@ -2933,10 +2977,6 @@
                     <button type="button" class="btn-sm" onclick="exportHistoryCSV()">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         Export Filtered CSV
-                    </button>
-                    <button type="button" id="clearHistoryBtn" class="btn-sm danger" onclick="clearAllHistory()">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                        Clear History
                     </button>
                 </div>
             </div>
@@ -3142,6 +3182,7 @@
     let pendingSaveLocationTarget = null; // 'pu' | 'del' | null
     let cloudConnected = false;
     let breakdownMode = 'week'; // 'week' | 'month' | 'year'
+    let hasInitializedDefaultWeek = false;
     const manualGroupExpanded = {};
     let editingEntryId = null;
     let editingEntryOriginalTimestamp = null;
@@ -5123,7 +5164,10 @@ ${pieceLines}`;
             rpmBadge.style.display = 'none';
         }
 
-        const cargoBlock = buildCargoOutputLines();
+                const cargoBlock = buildCargoOutputLines();
+        const orderNumVal = document.getElementById('orderNum').value.trim();
+        const puNumVal = document.getElementById('puNum').value.trim();
+        const puLine = puNumVal ? `\nPU#: ${puNumVal}` : '';
 
         const output = `CONTI TRANS LLC
 UNIT: ${unit}
@@ -5135,14 +5179,16 @@ DELIVER: ${delTime}
 ${formatAddr('manualDel')}
 
 LOAD INFO:
-ORDER#: ${document.getElementById('orderNum').value.trim() || "---"}
-PU#: ${document.getElementById('puNum').value.trim() || "---"}
+ORDER#: ${orderNumVal || "---"}${puLine}
 ${cargoBlock}
 
 MILES: ${rawMiles || "0"}
 RATE: $${rawRate || "0"}`;
 
-        document.getElementById('dispatchOutput').innerText = output;
+                document.getElementById('dispatchOutput').innerText = output;
+        if (isDispatchBannerActive) {
+            hideDispatchCopiedBanner();
+        }
     }
 
     function updateEditBannerUI() {
@@ -5171,15 +5217,60 @@ RATE: $${rawRate || "0"}`;
         updateEditBannerUI();
     }
 
-    function clearFields() {
+        let dispatchBannerTimeout = null;
+    let dispatchCopyBtnTimeout = null;
+    let isDispatchBannerActive = false;
+
+    function hideDispatchCopiedBanner() {
+        clearTimeout(dispatchBannerTimeout);
+        isDispatchBannerActive = false;
+        const box = document.getElementById('dispatchBox');
+        if (box) box.classList.remove('copied-banner');
+    }
+
+    function showDispatchCopiedBanner(shouldLog, wasEditing) {
+        const box = document.getElementById('dispatchBox');
+        const banner = document.getElementById('dispatchCopiedBanner');
+        if (!box || !banner) return;
+
+        clearTimeout(dispatchBannerTimeout);
+
+        const titleText = !shouldLog
+            ? 'Copied to Clipboard'
+            : (wasEditing ? 'Copied, Updated &amp; Cleared' : 'Copied, Logged &amp; Cleared');
+        const subText = !shouldLog
+            ? 'Form fields kept intact'
+            : 'Saved to history · Ready for next load';
+
+        banner.innerHTML = `
+            <div class="ls-copied-banner-icon">
+                <svg class="ls-check-draw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <div class="ls-copied-banner-title">${titleText}</div>
+            <div class="ls-copied-banner-sub">${subText}</div>
+        `;
+
+        box.classList.remove('copied-banner');
+        void box.offsetWidth;
+        box.classList.add('copied-banner');
+        isDispatchBannerActive = true;
+
+        dispatchBannerTimeout = setTimeout(() => {
+            hideDispatchCopiedBanner();
+        }, 1550);
+    }
+
+    function resetDispatchBuilderFields() {
         editingEntryId = null;
         editingEntryOriginalTimestamp = null;
         updateEditBannerUI();
 
-        const btn = document.getElementById('clearBtn');
         const ids = ['manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
         ids.forEach(id => {
-            document.getElementById(id).value = '';
+            const el = document.getElementById(id);
+            if (el) el.value = '';
         });
 
         pieceRowsData = [];
@@ -5187,11 +5278,17 @@ RATE: $${rawRate || "0"}`;
         if (sameCheck) sameCheck.checked = true;
         syncMultiPieceUI();
 
-                document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
-        setMilesStatus('');
+        document.querySelectorAll('#viewBuilder select').forEach(s => s.selectedIndex = 0);
+        if (typeof setMilesStatus === 'function') setMilesStatus('');
         updateRemoveButtonsVisibility();
         updateDisplay();
+    }
 
+    function clearFields() {
+        hideDispatchCopiedBanner();
+        resetDispatchBuilderFields();
+
+        const btn = document.getElementById('clearBtn');
         btn.classList.add('active-clear');
         btn.innerText = "Cleared!";
         setTimeout(() => {
@@ -5311,7 +5408,7 @@ RATE: $${rawRate || "0"}`;
         }
     }
 
-    function copyDispatch(shouldLog = true) {
+        function copyDispatch(shouldLog = true) {
         const dimsInput = document.getElementById('dims');
         if (dimsInput) {
             formatDimsBlur(dimsInput);
@@ -5330,15 +5427,20 @@ RATE: $${rawRate || "0"}`;
 
         if (shouldLog) {
             logCurrentDispatch(text);
+            resetDispatchBuilderFields();
         }
 
         const showCopiedFeedback = () => {
+            clearTimeout(dispatchCopyBtnTimeout);
             btn.classList.add('copied');
             const statusLabel = !shouldLog
                 ? 'Copied!'
-                : (wasEditing ? 'Copied & Updated!' : 'Copied & Logged!');
+                : (wasEditing ? 'Copied, Updated & Cleared!' : 'Copied, Logged & Cleared!');
             btn.innerHTML = `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> ${statusLabel}`;
-            setTimeout(() => {
+
+            showDispatchCopiedBanner(shouldLog, wasEditing);
+
+            dispatchCopyBtnTimeout = setTimeout(() => {
                 btn.classList.remove('copied');
                 updateEditBannerUI();
             }, 1800);
@@ -5403,7 +5505,7 @@ RATE: $${rawRate || "0"}`;
     }
     window.toggleRefExpand = toggleRefExpand;
 
-    /* ================= PERIOD DROPDOWNS & FILTERING ================= */
+        /* ================= PERIOD DROPDOWNS & FILTERING ================= */
     function refreshPeriodFilterOptions() {
         const yearSel = document.getElementById('historyYearFilter');
         const monthSel = document.getElementById('historyMonthFilter');
@@ -5416,6 +5518,13 @@ RATE: $${rawRate || "0"}`;
         const yearMap = new Map();
         const monthMap = new Map();
         const weekMap = new Map();
+
+        const currentWeekInfo = getWeekInfo(Date.now());
+        const currentMatchesYear = prevYear === 'ALL' || currentWeekInfo.yearKeys.has(prevYear);
+        const currentMatchesMonth = prevMonth === 'ALL' || currentWeekInfo.monthKeys.has(prevMonth);
+        if (currentMatchesYear && currentMatchesMonth) {
+            weekMap.set(currentWeekInfo.key, currentWeekInfo);
+        }
 
         dispatchRecords.forEach(item => {
             const yInfo = getYearInfo(item.timestamp);
@@ -5447,7 +5556,13 @@ RATE: $${rawRate || "0"}`;
         const weeks = Array.from(weekMap.values()).sort((a, b) => b.sortTs - a.sortTs);
         weekSel.innerHTML = `<option value="ALL">All Weeks</option>` +
             weeks.map(w => `<option value="${w.key}">${escapeHtml(w.label)}</option>`).join('');
-        weekSel.value = weekMap.has(prevWeek) ? prevWeek : 'ALL';
+
+        if (!hasInitializedDefaultWeek && breakdownMode === 'week' && weekMap.has(currentWeekInfo.key)) {
+            weekSel.value = currentWeekInfo.key;
+            hasInitializedDefaultWeek = true;
+        } else {
+            weekSel.value = weekMap.has(prevWeek) ? prevWeek : 'ALL';
+        }
     }
 
     function onYearFilterChange() {
@@ -5465,7 +5580,19 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('historyDriverFilter').value = 'ALL';
         document.getElementById('historyYearFilter').value = 'ALL';
         document.getElementById('historyMonthFilter').value = 'ALL';
-        document.getElementById('historyWeekFilter').value = 'ALL';
+        const orderSearchEl = document.getElementById('historyOrderSearch');
+        if (orderSearchEl) orderSearchEl.value = '';
+
+        const weekSel = document.getElementById('historyWeekFilter');
+        if (breakdownMode === 'week') {
+            const currentWeekKey = getWeekInfo(Date.now()).key;
+            refreshPeriodFilterOptions();
+            weekSel.value = Array.from(weekSel.options).some(o => o.value === currentWeekKey)
+                ? currentWeekKey
+                : 'ALL';
+        } else {
+            weekSel.value = 'ALL';
+        }
         renderHistory();
     }
 
@@ -5482,13 +5609,18 @@ RATE: $${rawRate || "0"}`;
 
     function getFilteredHistory() {
         const driverFilter = document.getElementById('historyDriverFilter').value;
+        const orderQuery = (document.getElementById('historyOrderSearch')?.value || '').trim().toUpperCase();
+
         return dispatchRecords.filter(item => {
             if (driverFilter !== 'ALL' && item.unit !== driverFilter) return false;
+            if (orderQuery) {
+                return String(item.orderNum || '').toUpperCase().includes(orderQuery);
+            }
             return matchesPeriodFilters(item);
         });
     }
 
-        function toggleHistorySection(sectionId) {
+    function toggleHistorySection(sectionId) {
         const el = document.getElementById(sectionId);
         if (!el) return;
         const isCollapsed = el.classList.toggle('collapsed');
@@ -5502,6 +5634,19 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('modeWeekBtn').classList.toggle('active', mode === 'week');
         document.getElementById('modeMonthBtn').classList.toggle('active', mode === 'month');
         document.getElementById('modeYearBtn').classList.toggle('active', mode === 'year');
+
+        const weekSel = document.getElementById('historyWeekFilter');
+        if (weekSel) {
+            if (mode === 'week') {
+                const currentWeekKey = getWeekInfo(Date.now()).key;
+                refreshPeriodFilterOptions();
+                if (Array.from(weekSel.options).some(o => o.value === currentWeekKey)) {
+                    weekSel.value = currentWeekKey;
+                }
+            } else {
+                weekSel.value = 'ALL';
+            }
+        }
         renderHistory();
     }
 
@@ -5568,13 +5713,15 @@ RATE: $${rawRate || "0"}`;
     function renderHistory() {
         refreshPeriodFilterOptions();
 
-        const driverFilter = document.getElementById('historyDriverFilter').value;
+                const driverFilter = document.getElementById('historyDriverFilter').value;
         const yearFilter = document.getElementById('historyYearFilter').value;
         const monthFilter = document.getElementById('historyMonthFilter').value;
         const weekFilter = document.getElementById('historyWeekFilter').value;
+        const orderQuery = (document.getElementById('historyOrderSearch')?.value || '').trim().toUpperCase();
         const showInactive = Boolean(document.getElementById('showInactiveDriversToggle')?.checked);
 
-                const hasActiveFilter = driverFilter !== 'ALL' || yearFilter !== 'ALL' || monthFilter !== 'ALL' || weekFilter !== 'ALL';
+        const defaultWeekKey = breakdownMode === 'week' ? getWeekInfo(Date.now()).key : 'ALL';
+        const hasActiveFilter = driverFilter !== 'ALL' || yearFilter !== 'ALL' || monthFilter !== 'ALL' || weekFilter !== defaultWeekKey || orderQuery !== '';
         document.getElementById('resetFiltersBtn').style.display = hasActiveFilter ? 'inline-flex' : 'none';
 
         const items = getFilteredHistory();
@@ -5593,7 +5740,12 @@ RATE: $${rawRate || "0"}`;
         document.getElementById('kpiRate').textContent = formatCurrency(totalRate);
         document.getElementById('kpiRpm').textContent = formatCurrency(avgRpm);
 
-        const periodFilteredAllDrivers = dispatchRecords.filter(matchesPeriodFilters);
+        const periodFilteredAllDrivers = dispatchRecords.filter(item => {
+            if (orderQuery) {
+                return String(item.orderNum || '').toUpperCase().includes(orderQuery);
+            }
+            return matchesPeriodFilters(item);
+        });
         const driverMap = {};
         periodFilteredAllDrivers.forEach(item => {
             const isActive = isDriverActiveByLabel(item.unit);
@@ -5672,11 +5824,8 @@ RATE: $${rawRate || "0"}`;
             const expanded = isGroupExpanded(breakdownMode, group.key, idx);
             const groupRpm = group.miles > 0 ? (group.rate / group.miles) : 0;
 
-                        const rowsHtml = group.items.map(item => {
-                const refParts = [];
-                if (item.orderNum) refParts.push(`ORD: ${formatTruncatedRef(item.orderNum)}`);
-                if (item.puNum) refParts.push(`PU: ${formatTruncatedRef(item.puNum)}`);
-                const refText = refParts.length ? refParts.join(' · ') : '---';
+                                    const rowsHtml = group.items.map(item => {
+                const refText = item.orderNum ? `ORD: ${formatTruncatedRef(item.orderNum)}` : '---';
 
                 return `
                     <tr>
@@ -5706,7 +5855,7 @@ RATE: $${rawRate || "0"}`;
                             <span class="period-title">${escapeHtml(group.label)}</span>
                             <span class="load-count-badge">${group.items.length} ${group.items.length === 1 ? 'load' : 'loads'}</span>
                         </div>
-                                                <div class="period-metrics-cluster">
+                        <div class="period-metrics-cluster">
                             <button type="button" class="btn-sm primary-tint" onclick="event.stopPropagation(); exportPeriodCSV('${escapeJsArg(group.key)}')" title="Export only this ${modeUnitSingular.toLowerCase()} to CSV">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                                 Export ${modeUnitSingular} CSV
@@ -5720,7 +5869,7 @@ RATE: $${rawRate || "0"}`;
                                     <tr>
                                         <th>Logged Date</th>
                                         <th>Unit &amp; Driver</th>
-                                        <th>Order / PU #</th>
+                                        <th>Order #</th>
                                         <th>Route (PU → DEL)</th>
                                         <th class="num">Miles</th>
                                         <th class="num">Rate</th>
@@ -5886,43 +6035,6 @@ RATE: $${rawRate || "0"}`;
             detail: routeSummary,
             confirmLabel: 'Delete Entry',
             onConfirm: () => performDeleteHistoryEntry(id)
-        });
-    }
-
-    async function performClearAllHistory() {
-        editingEntryId = null;
-        editingEntryOriginalTimestamp = null;
-        updateEditBannerUI();
-
-        const toDelete = [...dispatchRecords];
-        dispatchRecords = [];
-        writeLocalCache([]);
-        updateHistoryBadge();
-        renderHistory();
-
-        setCloudStatus('cloud-syncing', 'Clearing...');
-        try {
-            for (let i = 0; i < toDelete.length; i += 450) {
-                const batch = writeBatch(db);
-                toDelete.slice(i, i + 450).forEach(item => {
-                    batch.delete(doc(db, "dispatches", item.id));
-                });
-                await batch.commit();
-            }
-            setCloudStatus('cloud-online', 'Synced');
-        } catch (err) {
-            console.error('Clear history failed:', err);
-            setCloudStatus('cloud-error', 'Clear Failed');
-        }
-    }
-
-    function clearAllHistory() {
-        if (!dispatchRecords.length) return;
-        openConfirmModal({
-            title: 'Clear All Dispatch History?',
-            message: `This will permanently delete all ${dispatchRecords.length} logged ${dispatchRecords.length === 1 ? 'entry' : 'entries'} across all drivers and periods. This action cannot be undone.`,
-            confirmLabel: 'Clear All History',
-            onConfirm: performClearAllHistory
         });
     }
 
@@ -6366,7 +6478,6 @@ RATE: $${rawRate || "0"}`;
     window.editEntryInBuilder = editEntryInBuilder;
     window.copySavedEntry = copySavedEntry;
     window.deleteHistoryEntry = deleteHistoryEntry;
-    window.clearAllHistory = clearAllHistory;
     window.exportPeriodCSV = exportPeriodCSV;
     window.exportHistoryCSV = exportHistoryCSV;
     window.lsPasteFromClipboard = lsPasteFromClipboard;
@@ -6408,6 +6519,7 @@ RATE: $${rawRate || "0"}`;
         });
         setupPinInputs();
         populateRegistries();
+        refreshPeriodFilterOptions();
         updateDisplay();
         initAuthObserver();
     });
