@@ -503,7 +503,7 @@
             color: var(--primary);
         }
 
-        /* ================= CLEAN 3-ZONE TOP NAVIGATION BAR ================= */
+                /* ================= CLEAN 3-ZONE TOP NAVIGATION BAR ================= */
         .top-bar {
             width: 100%;
             max-width: 1380px;
@@ -514,9 +514,9 @@
             margin-bottom: 20px;
             box-shadow: var(--shadow-card);
             display: none;
-            grid-template-columns: 1fr auto 1fr;
+            grid-template-columns: auto 1fr 407px;
             align-items: center;
-            gap: 16px;
+            gap: 20px;
             animation: fadeInDown 0.4s ease-out;
         }
 
@@ -542,7 +542,7 @@
             color: var(--text-main);
         }
 
-        /* Centered Navigation Tabs */
+                /* Navigation Tabs (Right edge aligned to form column) */
         .nav-tabs {
             display: inline-flex;
             align-items: center;
@@ -551,7 +551,7 @@
             padding: 4px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border);
-            justify-self: center;
+            justify-self: end;
         }
 
         .nav-tab {
@@ -596,17 +596,19 @@
             color: var(--primary);
         }
 
-        /* Right Utility & Unified Account Bar */
+                /* Right Utility & Unified Account Bar */
         .top-bar-right {
             display: flex;
             align-items: center;
-            justify-self: end;
+            justify-self: stretch;
+            width: 100%;
         }
 
         /* Unified Segmented Account Strip with Sleek Integrated Sync Indicator */
         .account-strip {
-            display: inline-flex;
+            display: flex;
             align-items: center;
+            width: 100%;
             height: 38px;
             background: var(--surface-sub);
             border: 1px solid var(--border);
@@ -633,6 +635,7 @@
         }
 
         .account-user {
+            flex: 1;
             cursor: default;
         }
 
@@ -2653,7 +2656,20 @@
         }
 
                 /* Responsive */
-                @media (max-width: 1100px) {
+                       @media (max-width: 1100px) {
+            .top-bar {
+                grid-template-columns: 1fr auto 1fr;
+            }
+            .nav-tabs {
+                justify-self: center;
+            }
+            .top-bar-right {
+                justify-self: end;
+                width: auto;
+            }
+            .account-strip {
+                width: auto;
+            }
             .alignment-engine,
             .active-loads-grid {
                 grid-template-columns: 1fr;
