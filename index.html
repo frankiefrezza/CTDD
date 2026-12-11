@@ -790,10 +790,10 @@
             font-weight: 500;
         }
 
-        /* Grid Helpers */
+            /* Grid Helpers */
         .grid-assignment {
             display: grid;
-            grid-template-columns: 1.55fr 1fr 1fr;
+            grid-template-columns: 1.45fr 1.25fr 0.85fr 0.85fr;
             gap: 14px;
         }
 
@@ -1773,7 +1773,330 @@
             100% { transform: scale(1); }
         }
 
+                /* ================= ACTIVE LOADS & STATUS BADGES ================= */
+        .active-loads-toolbar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .active-loads-filters {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .active-loads-filters select,
+        .active-loads-filters input {
+            width: auto;
+            min-width: 175px;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .active-loads-filters select {
+            padding-right: 32px;
+        }
+
+        .active-loads-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .active-load-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.12s ease, box-shadow 0.15s ease;
+        }
+
+        .active-load-card.is-rescheduled {
+            border-left-color: var(--amber);
+        }
+
+        .active-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .active-unit-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .active-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .broker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            letter-spacing: 0.2px;
+        }
+
+        .ref-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .load-status-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .load-status-pill.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .load-status-pill.rescheduled {
+            background: var(--amber-soft);
+            color: #b45309;
+        }
+
+        .load-status-pill.completed {
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        .load-status-pill.canceled {
+            background: var(--danger-soft);
+            color: #dc2626;
+        }
+
+        [data-theme="dark"] .load-status-pill.rescheduled {
+            color: #fbbf24;
+        }
+
+        [data-theme="dark"] .load-status-pill.completed {
+            color: #34d399;
+        }
+
+        [data-theme="dark"] .load-status-pill.canceled {
+            color: #f87171;
+        }
+
+        .active-route-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 11px 12px;
+        }
+
+        .active-stop-block {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .active-stop-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .active-stop-label.pu {
+            color: #059669;
+        }
+
+        .active-stop-label.del {
+            color: var(--danger);
+        }
+
+        [data-theme="dark"] .active-stop-label.pu {
+            color: #34d399;
+        }
+
+        [data-theme="dark"] .active-stop-label.del {
+            color: #f87171;
+        }
+
+        .active-stop-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .active-stop-addr {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            line-height: 1.4;
+            color: var(--text-main);
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .reschedule-note-box {
+            font-size: 12px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            background: var(--amber-soft);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #92400e;
+        }
+
+        [data-theme="dark"] .reschedule-note-box {
+            color: #fcd34d;
+        }
+
+        .active-specs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .active-financials {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .active-card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .status-action-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .btn-status-complete {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: var(--success);
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-status-complete:hover {
+            background: #059669;
+        }
+
+        .btn-status-resched {
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            background: var(--amber-soft);
+            color: #b45309;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-status-resched:hover {
+            background: var(--amber);
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn-status-resched {
+            color: #fbbf24;
+        }
+
+        [data-theme="dark"] .btn-status-resched:hover {
+            color: #0f172a;
+        }
+
+        .btn-status-cancel {
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            background: var(--danger-soft);
+            color: var(--danger);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-status-cancel:hover {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
         /* ================= HISTORY TAB STYLES ================= */
+
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -2329,11 +2652,13 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Responsive */
+                /* Responsive */
                 @media (max-width: 1100px) {
-            .alignment-engine {
+            .alignment-engine,
+            .active-loads-grid {
                 grid-template-columns: 1fr;
             }
+            .grid-assignment,
             .kpi-grid,
             .history-filter-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -2379,7 +2704,7 @@
                 justify-self: stretch;
                 justify-content: flex-end;
             }
-                        .grid-assignment, .grid-stops, .grid-3, .grid-3.mixed-mode, .grid-2, .kpi-grid, .history-filter-grid {
+                .grid-assignment, .grid-stops, .grid-3, .grid-3.mixed-mode, .grid-2, .kpi-grid, .history-filter-grid, .active-route-grid {
                 grid-template-columns: 1fr;
             }
             .multi-piece-col-headers, .piece-row {
@@ -2610,6 +2935,76 @@
     </div>
 </div>
 
+<!-- ==================== RESCHEDULE LOAD MODAL ==================== -->
+<div id="rescheduleModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeRescheduleModal()">
+    <div class="modal-card" style="max-width: 450px;">
+        <div class="modal-header">
+            <div class="modal-title">Reschedule Active Load</div>
+            <button type="button" class="modal-close" onclick="closeRescheduleModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="rescheduleLoadSummary" class="confirm-detail-box" style="margin-bottom: 14px;"></div>
+            <form onsubmit="handleRescheduleSubmit(event)" autocomplete="off">
+                <div class="field" style="margin-bottom: 12px;">
+                    <div class="label-row">
+                        <label for="reschedPuTime">New Pick Up Date / Time</label>
+                        <div class="quick-pills">
+                            <button type="button" class="pill-btn" onclick="setQuickTime('reschedPuTime', 'ASAP')">ASAP</button>
+                            <button type="button" class="pill-btn" onclick="setQuickTime('reschedPuTime', 'TODAY')">TODAY</button>
+                        </div>
+                    </div>
+                    <input type="text" id="reschedPuTime" placeholder="e.g. 12/12 08:00" required>
+                </div>
+                <div class="field" style="margin-bottom: 12px;">
+                    <div class="label-row">
+                        <label for="reschedDelTime">New Delivery Date / Time</label>
+                        <div class="quick-pills">
+                            <button type="button" class="pill-btn" onclick="setQuickTime('reschedDelTime', 'ASAP')">ASAP</button>
+                            <button type="button" class="pill-btn" onclick="setQuickTime('reschedDelTime', 'DIRECT')">DIRECT</button>
+                        </div>
+                    </div>
+                    <input type="text" id="reschedDelTime" placeholder="e.g. 12/12 14:30" required>
+                </div>
+                <div class="field" style="margin-bottom: 16px;">
+                    <label for="reschedNoteInput">Reschedule Note (Optional)</label>
+                    <input type="text" id="reschedNoteInput" placeholder="e.g. Flight delayed, new recovery window">
+                </div>
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeRescheduleModal()">Cancel</button>
+                    <button type="submit" class="auth-submit-btn" style="width:auto; padding:9px 16px; font-size:13px; background:var(--amber); color:#0f172a;">Save Reschedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CANCEL LOAD MODAL ==================== -->
+<div id="cancelLoadModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeCancelLoadModal()">
+    <div class="modal-card" style="max-width: 440px;">
+        <div class="modal-header">
+            <div class="modal-title">Cancel Load &amp; Move to History</div>
+            <button type="button" class="modal-close" onclick="closeCancelLoadModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="cancelLoadSummary" class="confirm-detail-box" style="margin-bottom: 14px;"></div>
+            <form onsubmit="handleCancelLoadSubmit(event)" autocomplete="off">
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="cancelTonuInput">TONU / Cancellation Payout ($) — Leave 0 if none</label>
+                    <input type="text" id="cancelTonuInput" inputmode="decimal" placeholder="0.00">
+                </div>
+                <div class="field" style="margin-bottom: 16px;">
+                    <label for="cancelReasonInput">Cancellation Reason (Optional)</label>
+                    <input type="text" id="cancelReasonInput" placeholder="e.g. Broker canceled freight before pickup">
+                </div>
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeCancelLoadModal()">Back</button>
+                    <button type="submit" class="btn-confirm-danger">Confirm Cancel Load</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <!-- ==================== TOP NAVIGATION BAR (3-ZONE BALANCED) ==================== -->
 <header id="appTopBar" class="top-bar">
     <div class="brand-zone">
@@ -2618,9 +3013,14 @@
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
-                <button type="button" id="tabBuilder" class="nav-tab active" onclick="switchTab('builder')">
+        <button type="button" id="tabBuilder" class="nav-tab active" onclick="switchTab('builder')">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
             Driver Dispatch
+        </button>
+        <button type="button" id="tabActiveLoads" class="nav-tab" onclick="switchTab('active')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Active Loads
+            <span id="activeLoadsTabBadge" class="tab-count">0</span>
         </button>
         <button type="button" id="tabHistory" class="nav-tab" onclick="switchTab('history')">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
@@ -2695,12 +3095,19 @@
                         </div>
                     </div>
                     
-                    <div class="grid-assignment">
+                                        <div class="grid-assignment">
                         <div class="field">
                             <div class="label-row">
                                 <label for="unitSelect">Unit &amp; Driver</label>
                             </div>
                             <select id="unitSelect" onchange="updateDisplay()"></select>
+                        </div>
+                        <div class="field">
+                            <div class="label-row">
+                                <label for="brokerName">Broker / Company <span style="font-weight:500; font-size:10px; color:var(--primary);">(Internal)</span></label>
+                            </div>
+                            <input type="text" id="brokerName" list="brokerDatalist" placeholder="e.g. CNW" oninput="this.value = this.value.toUpperCase()">
+                            <datalist id="brokerDatalist"></datalist>
                         </div>
                         <div class="field">
                             <div class="label-row">
@@ -2911,9 +3318,50 @@
                         Copy &amp; Log Load
                     </button>
                 </div>
-                <div class="shortcut-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to copy &amp; log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy without logging</a></div>
+                                <div class="shortcut-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to copy &amp; log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy without logging</a></div>
             </div>
         </div>
+    </div>
+
+    <!-- ==================== VIEW: ACTIVE LOADS ==================== -->
+    <div id="viewActiveLoads" class="view-panel">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Active / In-Transit</div>
+                <div id="activeKpiCount" class="kpi-value blue">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Rescheduled</div>
+                <div id="activeKpiRescheduled" class="kpi-value" style="color:var(--amber);">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Active Miles</div>
+                <div id="activeKpiMiles" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Active Gross Rate</div>
+                <div id="activeKpiRate" class="kpi-value green">$0.00</div>
+            </div>
+        </div>
+
+        <div class="active-loads-toolbar">
+            <div class="active-loads-filters">
+                <select id="activeStatusFilter" onchange="renderActiveLoads()" title="Filter Active Loads by Status">
+                    <option value="ALL">All Live Loads (Active &amp; Rescheduled)</option>
+                    <option value="active">Active Only</option>
+                    <option value="rescheduled">Rescheduled Only</option>
+                </select>
+                <select id="activeDriverFilter" onchange="renderActiveLoads()" title="Filter Active Loads by Driver">
+                    <option value="ALL">All Active Drivers</option>
+                </select>
+                <input type="search" id="activeLoadSearch" placeholder="Search Order #, PU #, or Broker..." oninput="renderActiveLoads()">
+            </div>
+            <button type="button" class="btn-sm primary-tint" onclick="switchTab('builder')">
+                + New Dispatch
+            </button>
+        </div>
+
+        <div id="activeLoadsGrid" class="active-loads-grid"></div>
     </div>
 
     <!-- ==================== VIEW 2: DRIVER HISTORY ==================== -->
@@ -2954,10 +3402,15 @@
                 <select id="historyWeekFilter" onchange="renderHistory()" title="Filter by Week">
                     <option value="ALL">All Weeks</option>
                 </select>
-                <input type="search" id="historyOrderSearch" placeholder="Search Order #..." oninput="renderHistory()" title="Search loads by Order #">
+                                <input type="search" id="historyOrderSearch" placeholder="Search Order # or Broker..." oninput="renderHistory()" title="Search loads by Order # or Broker">
             </div>
             <div class="history-action-bar">
                 <div class="history-toggle-cluster">
+                    <select id="historyStatusFilter" onchange="renderHistory()" style="padding:6px 30px 6px 10px; font-size:12px; width:auto;" title="Filter archived loads by status">
+                        <option value="ALL">Completed &amp; Canceled</option>
+                        <option value="completed">Completed Only</option>
+                        <option value="canceled">Canceled Only</option>
+                    </select>
                     <label class="toggle-check-pill" title="Include inactive drivers in Driver Totals Breakdown">
                         <input type="checkbox" id="showInactiveDriversToggle" onchange="renderHistory()">
                         <span>Show Inactive Drivers</span>
@@ -3189,6 +3642,8 @@
     let editingEntryOriginalTimestamp = null;
     let pendingConfirmCallback = null;
     let pieceRowsData = [];
+    let pendingRescheduleLoadId = null;
+    let pendingCancelLoadId = null;
 
     /* North Carolina grouped by city; South Carolina & Georgia grouped by state */
     const LOCATION_REGISTRY = [
@@ -3506,11 +3961,13 @@
         }
     }
 
-    async function lockApp() {
+        async function lockApp() {
         closeTeamModal();
         closeManageDriversModal();
         closeSaveLocationModal();
         closeManageLocationsModal();
+        closeRescheduleModal();
+        closeCancelLoadModal();
         closeConfirmModal();
         if (unsubscribeDispatches) {
             unsubscribeDispatches();
@@ -3794,9 +4251,21 @@
         driverFilter.innerHTML = `<option value="ALL">All Drivers &amp; Units</option>` +
             allUnitLabels.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('');
 
-        if (prevFilterVal && (prevFilterVal === 'ALL' || seen.has(prevFilterVal))) {
+                if (prevFilterVal && (prevFilterVal === 'ALL' || seen.has(prevFilterVal))) {
             driverFilter.value = prevFilterVal;
         }
+
+        const activeDriverFilter = document.getElementById('activeDriverFilter');
+        if (activeDriverFilter) {
+            const prevActiveDrv = activeDriverFilter.value;
+            activeDriverFilter.innerHTML = `<option value="ALL">All Active Drivers</option>` +
+                allUnitLabels.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('');
+            if (prevActiveDrv && (prevActiveDrv === 'ALL' || seen.has(prevActiveDrv))) {
+                activeDriverFilter.value = prevActiveDrv;
+            }
+        }
+
+        renderBrokerDatalist();
     }
 
     async function seedDriversToFirebase(seededList) {
@@ -4188,15 +4657,19 @@
             snapshot.forEach((docSnap) => {
                 cloudList.push({ id: docSnap.id, ...docSnap.data() });
             });
-                        dispatchRecords = cloudList;
+                         dispatchRecords = cloudList;
             writeLocalCache(cloudList);
             refreshPeriodFilterOptions();
+            updateActiveLoadsBadge();
             updateHistoryBadge();
             renderDriverDropdowns();
             setCloudStatus('cloud-online', 'Synced');
             showFirestoreBanner('');
             checkUnsyncedLocalLoads();
 
+            if (document.getElementById('viewActiveLoads').classList.contains('active')) {
+                renderActiveLoads();
+            }
             if (document.getElementById('viewHistory').classList.contains('active')) {
                 renderHistory();
             }
@@ -4621,20 +5094,25 @@
         renderLocationDropdowns();
     }
 
-    function switchTab(tab) {
+        function switchTab(tab) {
         const isBuilder = tab === 'builder';
+        const isActiveLoads = tab === 'active';
         const isHistory = tab === 'history';
         const isLogiStrip = tab === 'logistrip';
 
         document.getElementById('tabBuilder').classList.toggle('active', isBuilder);
+        document.getElementById('tabActiveLoads').classList.toggle('active', isActiveLoads);
         document.getElementById('tabHistory').classList.toggle('active', isHistory);
         document.getElementById('tabLogiStrip').classList.toggle('active', isLogiStrip);
 
         document.getElementById('viewBuilder').classList.toggle('active', isBuilder);
+        document.getElementById('viewActiveLoads').classList.toggle('active', isActiveLoads);
         document.getElementById('viewHistory').classList.toggle('active', isHistory);
         document.getElementById('viewLogiStrip').classList.toggle('active', isLogiStrip);
 
-        if (isHistory) {
+        if (isActiveLoads) {
+            renderActiveLoads();
+        } else if (isHistory) {
             checkUnsyncedLocalLoads();
             renderHistory();
         } else if (isLogiStrip) {
@@ -5236,12 +5714,12 @@ RATE: $${rawRate || "0"}`;
 
         clearTimeout(dispatchBannerTimeout);
 
-        const titleText = !shouldLog
+                const titleText = !shouldLog
             ? 'Copied to Clipboard'
-            : (wasEditing ? 'Copied, Updated &amp; Cleared' : 'Copied, Logged &amp; Cleared');
+            : (wasEditing ? 'Copied, Updated &amp; Cleared' : 'Copied, Added to Active Loads &amp; Cleared');
         const subText = !shouldLog
             ? 'Form fields kept intact'
-            : 'Saved to history · Ready for next load';
+            : 'Live in Active Loads · Ready for next dispatch';
 
         banner.innerHTML = `
             <div class="ls-copied-banner-icon">
@@ -5263,12 +5741,12 @@ RATE: $${rawRate || "0"}`;
         }, 1550);
     }
 
-    function resetDispatchBuilderFields() {
+        function resetDispatchBuilderFields() {
         editingEntryId = null;
         editingEntryOriginalTimestamp = null;
         updateEditBannerUI();
 
-        const ids = ['manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
+        const ids = ['brokerName', 'manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = '';
@@ -5298,15 +5776,58 @@ RATE: $${rawRate || "0"}`;
         }, 1800);
     }
 
-        function updateHistoryBadge() {
+    function isLoadActiveState(item) {
+        const st = String(item?.status || 'completed').toLowerCase();
+        return st === 'active' || st === 'rescheduled';
+    }
+
+    function isLoadArchivedState(item) {
+        return !isLoadActiveState(item);
+    }
+
+    function getEffectiveMiles(item) {
+        if (String(item?.status || '').toLowerCase() === 'canceled') return 0;
+        return parseNumber(item?.miles);
+    }
+
+    function getEffectiveRate(item) {
+        if (String(item?.status || '').toLowerCase() === 'canceled') {
+            return parseNumber(item?.tonuRate || 0);
+        }
+        return parseNumber(item?.rate);
+    }
+
+    function updateActiveLoadsBadge() {
+        const badge = document.getElementById('activeLoadsTabBadge');
+        if (badge) {
+            badge.textContent = dispatchRecords.filter(isLoadActiveState).length;
+        }
+    }
+
+    function updateHistoryBadge() {
         const badge = document.getElementById('historyTabBadge');
         if (badge) {
             badge.textContent = getFilteredHistory().length;
         }
     }
 
+    function renderBrokerDatalist() {
+        const dl = document.getElementById('brokerDatalist');
+        if (!dl) return;
+        const brokers = new Set(['CNW']);
+        dispatchRecords.forEach(item => {
+            const b = String(item?.broker || '').trim().toUpperCase();
+            if (b) brokers.add(b);
+        });
+        dl.innerHTML = Array.from(brokers)
+            .sort((a, b) => a.localeCompare(b))
+            .map(b => `<option value="${escapeHtml(b)}"></option>`)
+            .join('');
+    }
+
     async function logCurrentDispatch(dispatchText) {
         const unit = document.getElementById('unitSelect').value || 'UNASSIGNED';
+        const broker = (document.getElementById('brokerName')?.value || '').trim().toUpperCase();
         const orderNum = document.getElementById('orderNum').value.trim();
         const puNum = document.getElementById('puNum').value.trim();
         const puAddr = cleanAddressText(document.getElementById('manualPU').value);
@@ -5353,12 +5874,18 @@ RATE: $${rawRate || "0"}`;
         }
 
         const existingRecord = isEditingExisting ? dispatchRecords.find(x => x.id === docId) : null;
+        const resolvedStatus = isEditingExisting
+            ? (existingRecord?.status || 'completed')
+            : (isQuickDuplicate ? (recent?.status || 'active') : 'active');
 
         const entry = {
+            ...(existingRecord || {}),
             id: docId,
             timestamp: entryTimestamp,
             ...(isEditingExisting ? { updatedAt: now } : {}),
+            status: resolvedStatus,
             unit,
+            broker,
             orderNum,
             puNum,
             puAddr,
@@ -5394,8 +5921,12 @@ RATE: $${rawRate || "0"}`;
         }
 
         writeLocalCache(dispatchRecords);
+        updateActiveLoadsBadge();
         updateHistoryBadge();
         renderDriverDropdowns();
+        if (document.getElementById('viewActiveLoads').classList.contains('active')) {
+            renderActiveLoads();
+        }
 
         setCloudStatus('cloud-syncing', 'Saving...');
         try {
@@ -5608,14 +6139,305 @@ RATE: $${rawRate || "0"}`;
         return true;
     }
 
+        /* ================= ACTIVE LOADS RENDER & LIFECYCLE ================= */
+    function renderActiveLoads() {
+        const gridEl = document.getElementById('activeLoadsGrid');
+        if (!gridEl) return;
+
+        const allLive = dispatchRecords.filter(isLoadActiveState);
+        updateActiveLoadsBadge();
+
+        let rescheduledCount = 0;
+        let activeMiles = 0;
+        let activeRate = 0;
+
+        allLive.forEach(item => {
+            if (String(item.status).toLowerCase() === 'rescheduled') rescheduledCount++;
+            activeMiles += parseNumber(item.miles);
+            activeRate += parseNumber(item.rate);
+        });
+
+        document.getElementById('activeKpiCount').textContent = allLive.length.toLocaleString('en-US');
+        document.getElementById('activeKpiRescheduled').textContent = rescheduledCount.toLocaleString('en-US');
+        document.getElementById('activeKpiMiles').textContent = activeMiles.toLocaleString('en-US');
+        document.getElementById('activeKpiRate').textContent = formatCurrency(activeRate);
+
+        const statusFilter = document.getElementById('activeStatusFilter')?.value || 'ALL';
+        const driverFilter = document.getElementById('activeDriverFilter')?.value || 'ALL';
+        const searchQuery = (document.getElementById('activeLoadSearch')?.value || '').trim().toUpperCase();
+
+        const filtered = allLive.filter(item => {
+            const st = String(item.status || 'active').toLowerCase();
+            if (statusFilter !== 'ALL' && st !== statusFilter) return false;
+            if (driverFilter !== 'ALL' && item.unit !== driverFilter) return false;
+            if (searchQuery) {
+                const hay = `${item.orderNum || ''} ${item.puNum || ''} ${item.broker || ''} ${item.unit || ''}`.toUpperCase();
+                if (!hay.includes(searchQuery)) return false;
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            gridEl.innerHTML = `
+                <div class="form-section" style="grid-column: 1 / -1; margin-bottom: 0;">
+                    <div class="empty-state">
+                        <strong>No active loads right now</strong>
+                        Dispatch a load on the Driver Dispatch tab and click "Copy &amp; Log Load" to track it live here until completed, rescheduled, or canceled.
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        gridEl.innerHTML = filtered.map(item => {
+            const st = String(item.status || 'active').toLowerCase();
+            const isResched = st === 'rescheduled';
+            const milesNum = parseNumber(item.miles);
+            const rateNum = parseNumber(item.rate);
+            const rpmText = (milesNum > 0 && rateNum > 0) ? `$${(rateNum / milesNum).toFixed(2)}/mi` : '';
+
+            const brokerHtml = item.broker
+                ? `<span class="broker-pill">${escapeHtml(item.broker)}</span>`
+                : '';
+            const orderHtml = item.orderNum
+                ? `<span class="ref-chip">ORD# ${escapeHtml(item.orderNum)}</span>`
+                : '';
+            const puHtml = item.puNum
+                ? `<span class="ref-chip">PU# ${escapeHtml(item.puNum)}</span>`
+                : '';
+
+            const specsParts = [];
+            if (item.pcs) specsParts.push(`${escapeHtml(item.pcs)} PCS`);
+            if (item.weight) specsParts.push(`${escapeHtml(item.weight)} LBS`);
+            if (item.dims && item.sameDimsWeight !== false) specsParts.push(escapeHtml(item.dims));
+
+            const reschedNoteHtml = (isResched && item.rescheduleNote)
+                ? `<div class="reschedule-note-box"><strong>Rescheduled:</strong> ${escapeHtml(item.rescheduleNote)}</div>`
+                : '';
+
+            return `
+                <div class="active-load-card ${isResched ? 'is-rescheduled' : ''}">
+                    <div class="active-card-top">
+                        <div>
+                            <div class="active-unit-title">
+                                <span>${escapeHtml(item.unit)}</span>
+                                <span class="load-status-pill ${isResched ? 'rescheduled' : 'active'}">${isResched ? 'Rescheduled' : 'Active'}</span>
+                            </div>
+                            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">
+                                Dispatched ${formatShortDate(item.timestamp)}
+                            </div>
+                        </div>
+                        <div class="active-meta-row">
+                            ${brokerHtml}
+                            ${orderHtml}
+                            ${puHtml}
+                        </div>
+                    </div>
+
+                    <div class="active-route-grid">
+                        <div class="active-stop-block">
+                            <div class="active-stop-label pu">
+                                <span>Pick Up</span>
+                                <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
+                            </div>
+                            <div class="active-stop-addr">${escapeHtml(item.puAddr || 'TBD')}</div>
+                        </div>
+                        <div class="active-stop-block">
+                            <div class="active-stop-label del">
+                                <span>Delivery</span>
+                                <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
+                            </div>
+                            <div class="active-stop-addr">${escapeHtml(item.delAddr || 'TBD')}</div>
+                        </div>
+                    </div>
+
+                    ${reschedNoteHtml}
+
+                    <div class="active-specs-bar">
+                        <span>${specsParts.length ? specsParts.join(' · ') : 'Standard Freight'}</span>
+                        <div class="active-financials">
+                            <span style="color:var(--text-main);">${milesNum.toLocaleString('en-US')} mi</span>
+                            <span class="rate-text">${formatCurrency(rateNum)}</span>
+                            ${rpmText ? `<span style="color:var(--primary);">${rpmText}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="active-card-actions">
+                        <div class="status-action-group">
+                            <button type="button" class="btn-status-complete" onclick="markLoadComplete('${escapeJsArg(item.id)}')">✓ Complete</button>
+                            <button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">Reschedule</button>
+                            <button type="button" class="btn-status-cancel" onclick="openCancelLoadModal('${escapeJsArg(item.id)}')">Cancel</button>
+                        </div>
+                        <div class="row-actions">
+                            <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy driver dispatch text">Copy</button>
+                            <button type="button" class="mini-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function persistLoadStatusUpdate(updatedRecord, statusLabel) {
+        const idx = dispatchRecords.findIndex(x => x.id === updatedRecord.id);
+        if (idx !== -1) {
+            dispatchRecords[idx] = updatedRecord;
+        }
+        writeLocalCache(dispatchRecords);
+        updateActiveLoadsBadge();
+        updateHistoryBadge();
+        renderActiveLoads();
+        if (document.getElementById('viewHistory').classList.contains('active')) {
+            renderHistory();
+        }
+
+        setCloudStatus('cloud-syncing', statusLabel);
+        try {
+            await setDoc(doc(db, "dispatches", updatedRecord.id), updatedRecord);
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.error('Status update failed:', err);
+            setCloudStatus('cloud-error', 'Sync Failed');
+        }
+    }
+
+    async function markLoadComplete(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        const updated = {
+            ...item,
+            status: 'completed',
+            completedAt: Date.now(),
+            completedBy: currentUsername || 'admin'
+        };
+        await persistLoadStatusUpdate(updated, 'Completing Load...');
+    }
+
+    function openRescheduleModal(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        pendingRescheduleLoadId = id;
+        document.getElementById('rescheduleLoadSummary').textContent =
+            `${item.unit}${item.broker ? ' · ' + item.broker : ''}\n${summarizeStop(item.puAddr)} → ${summarizeStop(item.delAddr)}`;
+        document.getElementById('reschedPuTime').value = item.puTime || 'ASAP';
+        document.getElementById('reschedDelTime').value = item.delTime || 'ASAP';
+        document.getElementById('reschedNoteInput').value = item.rescheduleNote || '';
+
+        document.getElementById('rescheduleModalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('reschedPuTime').focus(), 20);
+    }
+
+    function closeRescheduleModal() {
+        document.getElementById('rescheduleModalBackdrop').classList.remove('open');
+        pendingRescheduleLoadId = null;
+    }
+
+    async function handleRescheduleSubmit(e) {
+        e.preventDefault();
+        if (!pendingRescheduleLoadId) return;
+
+        const item = dispatchRecords.find(x => x.id === pendingRescheduleLoadId);
+        if (!item) {
+            closeRescheduleModal();
+            return;
+        }
+
+        const newPuTime = document.getElementById('reschedPuTime').value.trim() || 'ASAP';
+        const newDelTime = document.getElementById('reschedDelTime').value.trim() || 'ASAP';
+        const note = document.getElementById('reschedNoteInput').value.trim();
+
+        const updatedDispatchText = String(item.dispatchText || '')
+            .replace(/^PICK UP:.*$/m, `PICK UP: ${newPuTime}`)
+            .replace(/^DELIVER:.*$/m, `DELIVER: ${newDelTime}`);
+
+        const updated = {
+            ...item,
+            status: 'rescheduled',
+            puTime: newPuTime,
+            delTime: newDelTime,
+            rescheduleNote: note,
+            dispatchText: updatedDispatchText,
+            rescheduledAt: Date.now(),
+            rescheduledBy: currentUsername || 'admin'
+        };
+
+        closeRescheduleModal();
+        await persistLoadStatusUpdate(updated, 'Rescheduling...');
+    }
+
+    function openCancelLoadModal(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        pendingCancelLoadId = id;
+        document.getElementById('cancelLoadSummary').textContent =
+            `${item.unit}${item.broker ? ' · ' + item.broker : ''}\n${summarizeStop(item.puAddr)} → ${summarizeStop(item.delAddr)}\nBooked Rate: ${formatCurrency(parseNumber(item.rate))}`;
+        document.getElementById('cancelTonuInput').value = '';
+        document.getElementById('cancelReasonInput').value = '';
+
+        document.getElementById('cancelLoadModalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('cancelTonuInput').focus(), 20);
+    }
+
+    function closeCancelLoadModal() {
+        document.getElementById('cancelLoadModalBackdrop').classList.remove('open');
+        pendingCancelLoadId = null;
+    }
+
+    async function handleCancelLoadSubmit(e) {
+        e.preventDefault();
+        if (!pendingCancelLoadId) return;
+
+        const item = dispatchRecords.find(x => x.id === pendingCancelLoadId);
+        if (!item) {
+            closeCancelLoadModal();
+            return;
+        }
+
+        const tonuRate = parseNumber(document.getElementById('cancelTonuInput').value);
+        const reason = document.getElementById('cancelReasonInput').value.trim();
+
+        const updated = {
+            ...item,
+            status: 'canceled',
+            tonuRate,
+            cancelReason: reason,
+            canceledAt: Date.now(),
+            canceledBy: currentUsername || 'admin'
+        };
+
+        closeCancelLoadModal();
+        await persistLoadStatusUpdate(updated, 'Canceling Load...');
+    }
+
+    async function reopenArchivedLoad(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        const updated = {
+            ...item,
+            status: 'active',
+            reopenedAt: Date.now()
+        };
+        await persistLoadStatusUpdate(updated, 'Reopening Load...');
+    }
+
     function getFilteredHistory() {
         const driverFilter = document.getElementById('historyDriverFilter').value;
+        const statusFilter = document.getElementById('historyStatusFilter')?.value || 'ALL';
         const orderQuery = (document.getElementById('historyOrderSearch')?.value || '').trim().toUpperCase();
 
         return dispatchRecords.filter(item => {
+            if (!isLoadArchivedState(item)) return false;
+            const st = String(item.status || 'completed').toLowerCase();
+            if (statusFilter !== 'ALL' && st !== statusFilter) return false;
             if (driverFilter !== 'ALL' && item.unit !== driverFilter) return false;
             if (orderQuery) {
-                return String(item.orderNum || '').toUpperCase().includes(orderQuery);
+                const matchOrder = String(item.orderNum || '').toUpperCase().includes(orderQuery);
+                const matchBroker = String(item.broker || '').toUpperCase().includes(orderQuery);
+                return matchOrder || matchBroker;
             }
             return matchesPeriodFilters(item);
         });
@@ -5665,10 +6487,10 @@ RATE: $${rawRate || "0"}`;
                     rate: 0
                 });
             }
-            const grp = map.get(info.key);
+                        const grp = map.get(info.key);
             grp.items.push(item);
-            grp.miles += parseNumber(item.miles);
-            grp.rate += parseNumber(item.rate);
+            grp.miles += getEffectiveMiles(item);
+            grp.rate += getEffectiveRate(item);
         });
 
         const groups = Array.from(map.values()).sort((a, b) => b.sortTs - a.sortTs);
@@ -5728,22 +6550,32 @@ RATE: $${rawRate || "0"}`;
         const items = getFilteredHistory();
         updateHistoryBadge();
 
-        let totalMiles = 0;
+                let totalMiles = 0;
         let totalRate = 0;
+        let completedCount = 0;
         items.forEach(item => {
-            totalMiles += parseNumber(item.miles);
-            totalRate += parseNumber(item.rate);
+            if (String(item.status || 'completed').toLowerCase() !== 'canceled') {
+                completedCount++;
+            }
+            totalMiles += getEffectiveMiles(item);
+            totalRate += getEffectiveRate(item);
         });
         const avgRpm = totalMiles > 0 ? (totalRate / totalMiles) : 0;
 
-        document.getElementById('kpiLoads').textContent = items.length.toLocaleString('en-US');
+        document.getElementById('kpiLoads').textContent = completedCount.toLocaleString('en-US');
         document.getElementById('kpiMiles').textContent = totalMiles.toLocaleString('en-US');
         document.getElementById('kpiRate').textContent = formatCurrency(totalRate);
         document.getElementById('kpiRpm').textContent = formatCurrency(avgRpm);
 
+        const statusFilter = document.getElementById('historyStatusFilter')?.value || 'ALL';
         const periodFilteredAllDrivers = dispatchRecords.filter(item => {
+            if (!isLoadArchivedState(item)) return false;
+            const st = String(item.status || 'completed').toLowerCase();
+            if (statusFilter !== 'ALL' && st !== statusFilter) return false;
             if (orderQuery) {
-                return String(item.orderNum || '').toUpperCase().includes(orderQuery);
+                const matchOrder = String(item.orderNum || '').toUpperCase().includes(orderQuery);
+                const matchBroker = String(item.broker || '').toUpperCase().includes(orderQuery);
+                return matchOrder || matchBroker;
             }
             return matchesPeriodFilters(item);
         });
@@ -5751,6 +6583,7 @@ RATE: $${rawRate || "0"}`;
         periodFilteredAllDrivers.forEach(item => {
             const isActive = isDriverActiveByLabel(item.unit);
             if (!showInactive && !isActive && driverFilter !== item.unit) return;
+            const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
 
             if (!driverMap[item.unit]) {
                 driverMap[item.unit] = {
@@ -5763,9 +6596,11 @@ RATE: $${rawRate || "0"}`;
                 };
             }
             const grp = driverMap[item.unit];
-            grp.loads += 1;
-            grp.miles += parseNumber(item.miles);
-            grp.rate += parseNumber(item.rate);
+            if (!isCanceled) {
+                grp.loads += 1;
+            }
+            grp.miles += getEffectiveMiles(item);
+            grp.rate += getEffectiveRate(item);
             if (item.timestamp > grp.lastTimestamp) {
                 grp.lastTimestamp = item.timestamp;
             }
@@ -5825,19 +6660,31 @@ RATE: $${rawRate || "0"}`;
             const expanded = isGroupExpanded(breakdownMode, group.key, idx);
             const groupRpm = group.miles > 0 ? (group.rate / group.miles) : 0;
 
-                                    const rowsHtml = group.items.map(item => {
+                                                const rowsHtml = group.items.map(item => {
                 const refText = item.orderNum ? `ORD: ${formatTruncatedRef(item.orderNum)}` : '---';
+                const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
+                const brokerCell = item.broker
+                    ? `<span class="broker-pill">${escapeHtml(item.broker)}</span>`
+                    : `<span style="color:var(--text-muted); font-size:12px;">---</span>`;
+                const statusBadge = isCanceled
+                    ? `<span class="load-status-pill canceled" title="${escapeHtml(item.cancelReason || 'Canceled load')}">Canceled</span>`
+                    : `<span class="load-status-pill completed">Completed</span>`;
+                const effMiles = getEffectiveMiles(item);
+                const effRate = getEffectiveRate(item);
 
                 return `
-                    <tr>
+                    <tr style="${isCanceled ? 'opacity: 0.78;' : ''}">
                         <td style="white-space:nowrap; color:var(--text-muted); font-size:12px;">${formatShortDate(item.timestamp)}</td>
                         <td style="font-weight:600; white-space:nowrap;">${escapeHtml(item.unit)}</td>
+                        <td style="white-space:nowrap;">${brokerCell}</td>
                         <td style="font-family:'JetBrains Mono', monospace; font-size:12px; white-space:nowrap;">${refText}</td>
+                        <td style="white-space:nowrap;">${statusBadge}</td>
                         <td class="route-cell">${escapeHtml(summarizeStop(item.puAddr))}<span class="route-arrow">→</span>${escapeHtml(summarizeStop(item.delAddr))}</td>
-                        <td class="num">${parseNumber(item.miles).toLocaleString('en-US')}</td>
-                        <td class="num rate-text">${formatCurrency(parseNumber(item.rate))}</td>
+                        <td class="num">${effMiles.toLocaleString('en-US')}</td>
+                        <td class="num ${isCanceled && effRate === 0 ? '' : 'rate-text'}">${formatCurrency(effRate)}${isCanceled && effRate > 0 ? ' <span style="font-size:10px; color:var(--text-muted);">(TONU)</span>' : ''}</td>
                         <td>
                             <div class="row-actions">
+                                <button type="button" class="mini-btn" onclick="reopenArchivedLoad('${escapeJsArg(item.id)}')" title="Move back to Active Loads">Reopen</button>
                                 <button type="button" class="mini-btn" onclick="loadEntryIntoBuilder('${escapeJsArg(item.id)}')" title="Load into Builder as a new entry">Load</button>
                                 <button type="button" class="mini-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit this entry in place without adding a new one">Edit</button>
                                 <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy dispatch text">Copy</button>
@@ -5870,7 +6717,9 @@ RATE: $${rawRate || "0"}`;
                                     <tr>
                                         <th>Logged Date</th>
                                         <th>Unit &amp; Driver</th>
+                                        <th>Broker</th>
                                         <th>Order #</th>
+                                        <th>Status</th>
                                         <th>Route (PU → DEL)</th>
                                         <th class="num">Miles</th>
                                         <th class="num">Rate</th>
@@ -5900,7 +6749,9 @@ RATE: $${rawRate || "0"}`;
             opt.textContent = `${item.unit} (Inactive/Archived)`;
             unitSelect.appendChild(opt);
         }
-        unitSelect.value = item.unit;
+                unitSelect.value = item.unit;
+        const brokerEl = document.getElementById('brokerName');
+        if (brokerEl) brokerEl.value = item.broker || '';
         document.getElementById('orderNum').value = item.orderNum || '';
         document.getElementById('puNum').value = item.puNum || '';
         document.getElementById('manualPU').value = item.puAddr || '';
@@ -6009,9 +6860,11 @@ RATE: $${rawRate || "0"}`;
             updateEditBannerUI();
         }
 
-        dispatchRecords = dispatchRecords.filter(item => item.id !== id);
+                dispatchRecords = dispatchRecords.filter(item => item.id !== id);
         writeLocalCache(dispatchRecords);
+        updateActiveLoadsBadge();
         updateHistoryBadge();
+        renderActiveLoads();
         renderHistory();
 
         setCloudStatus('cloud-syncing', 'Deleting...');
@@ -6042,17 +6895,19 @@ RATE: $${rawRate || "0"}`;
     function downloadLoadsCSV(items, filename) {
         if (!items || items.length === 0) return;
 
-        let totalMiles = 0;
+                let totalMiles = 0;
         let totalRate = 0;
         items.forEach(i => {
-            totalMiles += parseNumber(i.miles);
-            totalRate += parseNumber(i.rate);
+            totalMiles += getEffectiveMiles(i);
+            totalRate += getEffectiveRate(i);
         });
 
-        const headers = ['Date', 'Unit & Driver', 'Order #', 'PU #', 'Pick Up', 'Delivery', 'PCS', 'Weight', 'Dims', 'Miles', 'Rate'];
+        const headers = ['Date', 'Unit & Driver', 'Broker', 'Status', 'Order #', 'PU #', 'Pick Up', 'Delivery', 'PCS', 'Weight', 'Dims', 'Miles', 'Rate'];
         const rows = items.map(i => [
             new Date(i.timestamp).toLocaleString(),
             i.unit,
+            i.broker || '',
+            String(i.status || 'completed').toUpperCase(),
             i.orderNum,
             i.puNum,
             (i.puAddr || '').replace(/\n/g, ', '),
@@ -6060,13 +6915,13 @@ RATE: $${rawRate || "0"}`;
             i.pcs,
             i.weight,
             (i.dims || '').replace(/\n/g, '; '),
-            parseNumber(i.miles),
-            parseNumber(i.rate).toFixed(2)
+            getEffectiveMiles(i),
+            getEffectiveRate(i).toFixed(2)
         ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(','));
 
         const summaryRow = [
             `TOTALS (${items.length} LOADS)`,
-            '', '', '', '', '', '', '', '',
+            '', '', '', '', '', '', '', '', '', '',
             totalMiles,
             totalRate.toFixed(2)
         ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
@@ -6475,6 +7330,15 @@ RATE: $${rawRate || "0"}`;
     window.toggleAllPeriodGroups = toggleAllPeriodGroups;
     window.renderHistory = renderHistory;
     window.toggleDriverFilter = toggleDriverFilter;
+    window.renderActiveLoads = renderActiveLoads;
+    window.markLoadComplete = markLoadComplete;
+    window.openRescheduleModal = openRescheduleModal;
+    window.closeRescheduleModal = closeRescheduleModal;
+    window.handleRescheduleSubmit = handleRescheduleSubmit;
+    window.openCancelLoadModal = openCancelLoadModal;
+    window.closeCancelLoadModal = closeCancelLoadModal;
+    window.handleCancelLoadSubmit = handleCancelLoadSubmit;
+    window.reopenArchivedLoad = reopenArchivedLoad;
     window.loadEntryIntoBuilder = loadEntryIntoBuilder;
     window.editEntryInBuilder = editEntryInBuilder;
     window.copySavedEntry = copySavedEntry;
@@ -6498,6 +7362,10 @@ RATE: $${rawRate || "0"}`;
         } else if (e.key === 'Escape') {
             if (document.getElementById('confirmModalBackdrop').classList.contains('open')) {
                 closeConfirmModal();
+            } else if (document.getElementById('rescheduleModalBackdrop').classList.contains('open')) {
+                closeRescheduleModal();
+            } else if (document.getElementById('cancelLoadModalBackdrop').classList.contains('open')) {
+                closeCancelLoadModal();
             } else if (document.getElementById('saveLocationModalBackdrop').classList.contains('open')) {
                 closeSaveLocationModal();
             } else if (document.getElementById('manageLocationsModalBackdrop').classList.contains('open')) {
