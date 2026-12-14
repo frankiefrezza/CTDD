@@ -5830,7 +5830,18 @@ RATE: $${rawRate || "0"}`;
     function renderBrokerDatalist() {
         const dl = document.getElementById('brokerDatalist');
         if (!dl) return;
-        const brokers = new Set(['CNW']);
+                const DEFAULT_BROKERS = [
+            "CNW",
+            "FNS",
+            "AIT",
+            "GTZ",
+            "IEL",
+            "GRAND AIRE",
+            "PANTHER",
+            "ASAP",
+            "SAME DAY"
+        ];
+        const brokers = new Set(DEFAULT_BROKERS);
         dispatchRecords.forEach(item => {
             const b = String(item?.broker || '').trim().toUpperCase();
             if (b) brokers.add(b);
