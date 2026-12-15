@@ -504,7 +504,7 @@
         }
 
                 /* ================= CLEAN 3-ZONE TOP NAVIGATION BAR ================= */
-        .top-bar {
+                .top-bar {
             width: 100%;
             max-width: 1380px;
             background: var(--surface);
@@ -514,7 +514,7 @@
             margin-bottom: 20px;
             box-shadow: var(--shadow-card);
             display: none;
-            grid-template-columns: auto 1fr 407px;
+            grid-template-columns: auto 1fr auto;
             align-items: center;
             gap: 20px;
             animation: fadeInDown 0.4s ease-out;
@@ -3070,8 +3070,69 @@
                 <button type="submit" id="addEmpBtn" class="auth-submit-btn" style="padding:9px 14px; font-size:13px;">+ Add Authorized User</button>
             </form>
 
-            <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Active Users</div>
+                        <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Active Users</div>
             <div id="teamMembersList" class="team-list"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CHANGE MY PIN MODAL ==================== -->
+<div id="changePinModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeChangePinModal()">
+    <div class="modal-card" style="max-width: 410px;">
+        <div class="modal-header">
+            <div class="modal-title">Change My 4-Digit PIN</div>
+            <button type="button" class="modal-close" onclick="closeChangePinModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form onsubmit="handleChangePinSubmit(event)" autocomplete="off">
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="currentPinInput">Current 4-Digit PIN</label>
+                    <input type="password" id="currentPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" style="font-family:'JetBrains Mono', monospace; font-weight:600; letter-spacing:4px;" required>
+                </div>
+                <div class="grid-2" style="margin-bottom: 12px;">
+                    <div class="field">
+                        <label for="newSelfPinInput">New 4-Digit PIN</label>
+                        <input type="password" id="newSelfPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" style="font-family:'JetBrains Mono', monospace; font-weight:600; letter-spacing:4px;" required>
+                    </div>
+                    <div class="field">
+                        <label for="confirmSelfPinInput">Confirm New PIN</label>
+                        <input type="password" id="confirmSelfPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" style="font-family:'JetBrains Mono', monospace; font-weight:600; letter-spacing:4px;" required>
+                    </div>
+                </div>
+                <div id="changePinFeedback" class="auth-error" style="margin-bottom: 12px;"></div>
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeChangePinModal()">Cancel</button>
+                    <button type="submit" id="changePinSubmitBtn" class="auth-submit-btn" style="width:auto; padding:9px 16px; font-size:13px;">Update PIN</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ADMIN RESET EMPLOYEE PIN MODAL ==================== -->
+<div id="resetPinModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeResetPinModal()">
+    <div class="modal-card" style="max-width: 410px;">
+        <div class="modal-header">
+            <div class="modal-title">Reset Employee PIN</div>
+            <button type="button" class="modal-close" onclick="closeResetPinModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="resetPinTargetLabel" class="confirm-detail-box" style="margin-bottom: 14px;"></div>
+            <form onsubmit="handleResetPinSubmit(event)" autocomplete="off">
+                <div id="resetLegacyPinField" class="field" style="display:none; margin-bottom: 12px;">
+                    <label for="resetLegacyPinInput">Employee's Current PIN (Required once for older account)</label>
+                    <input type="text" id="resetLegacyPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234" style="font-family:'JetBrains Mono', monospace; font-weight:600;">
+                </div>
+                <div class="field" style="margin-bottom: 12px;">
+                    <label for="resetNewPinInput">New 4-Digit PIN</label>
+                    <input type="text" id="resetNewPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 5920" style="font-family:'JetBrains Mono', monospace; font-weight:600;" required>
+                </div>
+                <div id="resetPinFeedback" class="auth-error" style="margin-bottom: 12px;"></div>
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeResetPinModal()">Cancel</button>
+                    <button type="submit" id="resetPinSubmitBtn" class="auth-submit-btn" style="width:auto; padding:9px 16px; font-size:13px;">Save New PIN</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -3292,13 +3353,17 @@
 
     <div class="top-bar-right">
         <div class="account-strip">
-            <span id="activeUserPill" class="account-user" title="Signed-in user">
+                        <span id="activeUserPill" class="account-user" title="Signed-in user">
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 <span id="activeUsernameLabel">User</span>
             </span>
-            <button type="button" class="account-strip-btn" onclick="openTeamModal()" title="Manage employee usernames and 4-digit PINs">
+            <button type="button" id="teamPinsBtn" class="account-strip-btn" style="display:none;" onclick="openTeamModal()" title="Manage employee usernames and 4-digit PINs">
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                 Team PINs
+            </button>
+            <button type="button" class="account-strip-btn" onclick="openChangePinModal()" title="Change your 4-digit login PIN">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                Change PIN
             </button>
                         <button type="button" id="globalThemeToggle" class="account-strip-btn" onclick="toggleGlobalTheme()" title="Switch to Dark Mode" aria-label="Toggle Light/Dark Mode">
                 <svg id="globalMoonIcon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -3803,11 +3868,14 @@
 
 <script type="module">
     import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import {
+        import {
         getAuth,
         onAuthStateChanged,
         signInWithEmailAndPassword,
         createUserWithEmailAndPassword,
+        EmailAuthProvider,
+        reauthenticateWithCredential,
+        updatePassword,
         signOut
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
@@ -3880,6 +3948,9 @@
 
     let currentUser = null;
     let currentUsername = '';
+    let currentUserRole = 'Dispatcher';
+    let teamMembersCache = [];
+    let pendingResetMember = null;
     let authMode = 'signin'; // 'signin' | 'setup'
     let unsubscribeDispatches = null;
     let unsubscribeLocations = null;
@@ -4169,11 +4240,12 @@
                     throw new Error('Admin setup is already complete. Please sign in.');
                 }
 
-                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                                const cred = await createUserWithEmailAndPassword(auth, email, password);
                 await setDoc(doc(db, "teamMembers", cred.user.uid), {
                     uid: cred.user.uid,
                     username: cleanUser,
                     role: 'Admin',
+                    pin: pin,
                     createdAt: Date.now()
                 });
                 await setDoc(SETUP_DOC_REF, {
@@ -4193,6 +4265,7 @@
                             uid: cred.user.uid,
                             username: cleanUser,
                             role: 'Admin',
+                            pin: pin,
                             createdAt: Date.now()
                         });
                         await setDoc(SETUP_DOC_REF, {
@@ -4205,6 +4278,10 @@
                         await signOut(auth);
                         throw new Error('This account is not on the authorized team list.');
                     }
+                } else {
+                    try {
+                        await setDoc(memberRef, { pin: pin, lastLoginAt: Date.now() }, { merge: true });
+                    } catch (_) {}
                 }
             }
             clearPinInputs(false);
@@ -4218,8 +4295,10 @@
         }
     }
 
-        async function lockApp() {
+                async function lockApp() {
         closeTeamModal();
+        closeChangePinModal();
+        closeResetPinModal();
         closeManageDriversModal();
         closeSaveLocationModal();
         closeManageLocationsModal();
@@ -4240,6 +4319,7 @@
         }
         driversSeedAttempted = false;
         dispatchRecords = [];
+        currentUserRole = 'Dispatcher';
         await signOut(auth);
     }
 
@@ -4249,19 +4329,29 @@
             const topBar = document.getElementById('appTopBar');
             const appContainer = document.getElementById('appContainer');
             const footer = document.getElementById('appFooter');
+            const teamPinsBtn = document.getElementById('teamPinsBtn');
 
             if (user) {
                 currentUser = user;
                 const fallbackName = (user.email || 'user').split('@')[0];
                 currentUsername = fallbackName;
+                currentUserRole = 'Dispatcher';
 
                 try {
                     const memberSnap = await getDoc(doc(db, "teamMembers", user.uid));
-                    if (memberSnap.exists() && memberSnap.data().username) {
-                        currentUsername = memberSnap.data().username;
+                    if (memberSnap.exists()) {
+                        const memberData = memberSnap.data();
+                        if (memberData.username) {
+                            currentUsername = memberData.username;
+                        }
+                        currentUserRole = memberData.role || 'Dispatcher';
                     }
                 } catch (err) {
                     console.warn('Could not read team member profile:', err);
+                }
+
+                if (teamPinsBtn) {
+                    teamPinsBtn.style.display = currentUserRole === 'Admin' ? 'inline-flex' : 'none';
                 }
 
                 document.getElementById('activeUsernameLabel').textContent = formatDisplayName(currentUsername);
@@ -4276,6 +4366,10 @@
             } else {
                 currentUser = null;
                 currentUsername = '';
+                currentUserRole = 'Dispatcher';
+                if (teamPinsBtn) {
+                    teamPinsBtn.style.display = 'none';
+                }
                 if (unsubscribeDispatches) {
                     unsubscribeDispatches();
                     unsubscribeDispatches = null;
@@ -4298,8 +4392,9 @@
         });
     }
 
-    /* ================= TEAM PINs MANAGEMENT MODAL ================= */
+        /* ================= TEAM PINs MANAGEMENT MODAL ================= */
     async function openTeamModal() {
+        if (currentUserRole !== 'Admin') return;
         document.getElementById('teamModalBackdrop').classList.add('open');
         const fb = document.getElementById('teamModalFeedback');
         fb.style.display = 'none';
@@ -4318,14 +4413,20 @@
             const members = [];
             snap.forEach(d => members.push({ id: d.id, ...d.data() }));
             members.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            teamMembersCache = members;
 
             if (members.length === 0) {
                 listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">No team members found.</div>`;
                 return;
             }
 
+            const isAdminViewer = currentUserRole === 'Admin';
             listEl.innerHTML = members.map(m => {
                 const isSelf = currentUser && m.id === currentUser.uid;
+                const isAdminMember = String(m.role || '').toLowerCase() === 'admin';
+                const canResetPin = isAdminViewer && !isSelf;
+                const canRevoke = isAdminViewer && !isSelf && !isAdminMember;
+
                 return `
                     <div class="team-item">
                         <div class="team-user-info">
@@ -4333,7 +4434,10 @@
                             <span class="role-tag">${escapeHtml(m.role || 'Dispatcher')}</span>
                             ${isSelf ? '<span style="font-size:11px; color:var(--text-muted); font-weight:500;">(You)</span>' : ''}
                         </div>
-                        ${isSelf ? '' : `<button type="button" class="mini-btn del" onclick="revokeTeamMember('${escapeJsArg(m.id)}', '${escapeJsArg(m.username)}')">Revoke</button>`}
+                        <div class="row-actions">
+                            ${canResetPin ? `<button type="button" class="mini-btn" onclick="openResetPinModal('${escapeJsArg(m.id)}')">Reset PIN</button>` : ''}
+                            ${canRevoke ? `<button type="button" class="mini-btn del" onclick="revokeTeamMember('${escapeJsArg(m.id)}', '${escapeJsArg(m.username)}')">Revoke</button>` : ''}
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -4342,8 +4446,189 @@
         }
     }
 
+    /* ================= SELF CHANGE PIN & ADMIN RESET PIN ================= */
+    function openChangePinModal() {
+        const fb = document.getElementById('changePinFeedback');
+        fb.style.display = 'none';
+        fb.style.background = 'var(--danger-soft)';
+        fb.style.borderColor = 'rgba(239, 68, 68, 0.28)';
+        fb.style.color = '#b91c1c';
+        document.getElementById('currentPinInput').value = '';
+        document.getElementById('newSelfPinInput').value = '';
+        document.getElementById('confirmSelfPinInput').value = '';
+        document.getElementById('changePinModalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('currentPinInput').focus(), 20);
+    }
+
+    function closeChangePinModal() {
+        document.getElementById('changePinModalBackdrop').classList.remove('open');
+    }
+
+    async function handleChangePinSubmit(e) {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const fb = document.getElementById('changePinFeedback');
+        fb.style.display = 'none';
+        fb.style.background = 'var(--danger-soft)';
+        fb.style.borderColor = 'rgba(239, 68, 68, 0.28)';
+        fb.style.color = '#b91c1c';
+
+        const currentPin = document.getElementById('currentPinInput').value.trim();
+        const newPin = document.getElementById('newSelfPinInput').value.trim();
+        const confirmPin = document.getElementById('confirmSelfPinInput').value.trim();
+
+        if (!/^\d{4}$/.test(currentPin) || !/^\d{4}$/.test(newPin)) {
+            fb.textContent = 'Both current and new PINs must be exactly 4 digits.';
+            fb.style.display = 'block';
+            return;
+        }
+        if (newPin !== confirmPin) {
+            fb.textContent = 'New PIN and confirmation PIN do not match.';
+            fb.style.display = 'block';
+            return;
+        }
+        if (newPin === currentPin) {
+            fb.textContent = 'New PIN must be different from your current PIN.';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('changePinSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Updating...';
+
+        try {
+            const cred = EmailAuthProvider.credential(currentUser.email, pinToPassword(currentPin));
+            await reauthenticateWithCredential(currentUser, cred);
+            await updatePassword(currentUser, pinToPassword(newPin));
+            await setDoc(doc(db, "teamMembers", currentUser.uid), {
+                pin: newPin,
+                updatedAt: Date.now()
+            }, { merge: true });
+
+            fb.style.background = 'var(--success-soft)';
+            fb.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+            fb.style.color = '#065f46';
+            fb.textContent = 'PIN updated successfully!';
+            fb.style.display = 'block';
+
+            setTimeout(() => closeChangePinModal(), 1100);
+        } catch (err) {
+            fb.innerHTML = err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-credential'
+                ? 'Current 4-digit PIN is incorrect.'
+                : formatFirebaseAuthError(err);
+            fb.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Update PIN';
+        }
+    }
+
+    function openResetPinModal(uid) {
+        if (currentUserRole !== 'Admin') return;
+        const member = teamMembersCache.find(m => m.id === uid);
+        if (!member) return;
+
+        pendingResetMember = member;
+        const fb = document.getElementById('resetPinFeedback');
+        fb.style.display = 'none';
+        fb.style.background = 'var(--danger-soft)';
+        fb.style.borderColor = 'rgba(239, 68, 68, 0.28)';
+        fb.style.color = '#b91c1c';
+
+        document.getElementById('resetPinTargetLabel').textContent = `User: ${member.username} (${member.role || 'Dispatcher'})`;
+        document.getElementById('resetNewPinInput').value = '';
+        document.getElementById('resetLegacyPinInput').value = '';
+
+        const hasStoredPin = /^\d{4}$/.test(String(member.pin || ''));
+        document.getElementById('resetLegacyPinField').style.display = hasStoredPin ? 'none' : 'flex';
+
+        document.getElementById('resetPinModalBackdrop').classList.add('open');
+        setTimeout(() => {
+            document.getElementById(hasStoredPin ? 'resetNewPinInput' : 'resetLegacyPinInput').focus();
+        }, 20);
+    }
+
+    function closeResetPinModal() {
+        document.getElementById('resetPinModalBackdrop').classList.remove('open');
+        pendingResetMember = null;
+    }
+
+    async function handleResetPinSubmit(e) {
+        e.preventDefault();
+        if (currentUserRole !== 'Admin' || !pendingResetMember) return;
+
+        const fb = document.getElementById('resetPinFeedback');
+        fb.style.display = 'none';
+        fb.style.background = 'var(--danger-soft)';
+        fb.style.borderColor = 'rgba(239, 68, 68, 0.28)';
+        fb.style.color = '#b91c1c';
+
+        const storedPin = String(pendingResetMember.pin || '').trim();
+        const oldPin = /^\d{4}$/.test(storedPin)
+            ? storedPin
+            : document.getElementById('resetLegacyPinInput').value.trim();
+        const newPin = document.getElementById('resetNewPinInput').value.trim();
+
+        if (!/^\d{4}$/.test(oldPin)) {
+            fb.textContent = 'Enter the employee’s current 4-digit PIN to authorize this reset.';
+            fb.style.display = 'block';
+            return;
+        }
+        if (!/^\d{4}$/.test(newPin)) {
+            fb.textContent = 'New PIN must be exactly 4 digits (0–9).';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('resetPinSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Resetting PIN...';
+
+        let secondaryApp = null;
+        try {
+            secondaryApp = initializeApp(firebaseConfig, 'PinReset_' + Date.now());
+            const secondaryAuth = getAuth(secondaryApp);
+            const cred = await signInWithEmailAndPassword(
+                secondaryAuth,
+                usernameToEmail(pendingResetMember.username),
+                pinToPassword(oldPin)
+            );
+            await updatePassword(cred.user, pinToPassword(newPin));
+            await signOut(secondaryAuth);
+
+            await setDoc(doc(db, "teamMembers", pendingResetMember.id), {
+                pin: newPin,
+                pinResetBy: currentUsername,
+                updatedAt: Date.now()
+            }, { merge: true });
+
+            fb.style.background = 'var(--success-soft)';
+            fb.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+            fb.style.color = '#065f46';
+            fb.textContent = `PIN for "${pendingResetMember.username}" reset to ${newPin}.`;
+            fb.style.display = 'block';
+
+            await loadTeamMembersList();
+            setTimeout(() => closeResetPinModal(), 1100);
+        } catch (err) {
+            fb.innerHTML = err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-credential'
+                ? 'Current PIN did not match. If unknown, revoke this user and re-add them with a new PIN.'
+                : formatFirebaseAuthError(err);
+            fb.style.display = 'block';
+        } finally {
+            if (secondaryApp) {
+                try { await deleteApp(secondaryApp); } catch (_) {}
+            }
+            btn.disabled = false;
+            btn.textContent = 'Save New PIN';
+        }
+    }
+
     async function handleAddEmployee(e) {
         e.preventDefault();
+        if (currentUserRole !== 'Admin') return;
         const fb = document.getElementById('teamModalFeedback');
         fb.style.display = 'none';
         fb.style.background = 'var(--danger-soft)';
@@ -4380,9 +4665,11 @@
                 uid: newUid,
                 username: cleanUser,
                 role: 'Dispatcher',
+                pin: pin,
                 addedBy: currentUsername,
                 createdAt: Date.now()
             });
+
 
             document.getElementById('newEmpUsername').value = '';
             document.getElementById('newEmpPin').value = '';
@@ -7628,6 +7915,12 @@ RATE: $${rawRate || "0"}`;
     window.lockApp = lockApp;
     window.openTeamModal = openTeamModal;
     window.closeTeamModal = closeTeamModal;
+    window.openChangePinModal = openChangePinModal;
+    window.closeChangePinModal = closeChangePinModal;
+    window.handleChangePinSubmit = handleChangePinSubmit;
+    window.openResetPinModal = openResetPinModal;
+    window.closeResetPinModal = closeResetPinModal;
+    window.handleResetPinSubmit = handleResetPinSubmit;
     window.handleAddEmployee = handleAddEmployee;
     window.revokeTeamMember = revokeTeamMember;
     window.openManageDriversModal = openManageDriversModal;
@@ -7717,6 +8010,10 @@ RATE: $${rawRate || "0"}`;
                 closeManageLocationsModal();
             } else if (document.getElementById('manageDriversModalBackdrop').classList.contains('open')) {
                 closeManageDriversModal();
+                        } else if (document.getElementById('resetPinModalBackdrop').classList.contains('open')) {
+                closeResetPinModal();
+            } else if (document.getElementById('changePinModalBackdrop').classList.contains('open')) {
+                closeChangePinModal();
             } else if (document.getElementById('teamModalBackdrop').classList.contains('open')) {
                 closeTeamModal();
             }
