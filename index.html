@@ -1776,7 +1776,7 @@
             100% { transform: scale(1); }
         }
 
-                /* ================= ACTIVE LOADS & STATUS BADGES ================= */
+                 /* ================= ACTIVE LOADS & STATUS BADGES ================= */
         .active-loads-toolbar {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -1814,38 +1814,48 @@
         .active-loads-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            gap: 18px;
         }
 
         .active-load-card {
+            position: relative;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
+            border-top: 3px solid var(--primary);
             border-radius: var(--radius-lg);
-            padding: 16px 18px;
+            padding: 16px 18px 15px;
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            transition: transform 0.12s ease, box-shadow 0.15s ease;
+            gap: 13px;
+            transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .active-load-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+        }
+
+        [data-theme="dark"] .active-load-card:hover {
+            box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
         }
 
         .active-load-card.is-rescheduled {
-            border-left-color: var(--amber);
+            border-top-color: var(--amber);
         }
 
         .active-card-top {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
+            gap: 12px;
         }
 
         .active-unit-title {
-            font-size: 15px;
+            font-size: 15.5px;
             font-weight: 700;
+            letter-spacing: -0.2px;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -1853,10 +1863,31 @@
             flex-wrap: wrap;
         }
 
+        .active-dispatch-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .active-age-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
         .active-meta-row {
             display: flex;
             align-items: center;
-            gap: 7px;
+            justify-content: flex-end;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
@@ -1866,34 +1897,74 @@
             gap: 5px;
             font-size: 11px;
             font-weight: 700;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 6px;
             background: var(--primary-soft);
             color: var(--primary);
-            border: 1px solid rgba(37, 99, 235, 0.22);
-            letter-spacing: 0.2px;
+            border: 1px solid rgba(37, 99, 235, 0.24);
+            letter-spacing: 0.25px;
         }
 
         .ref-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             font-weight: 600;
-            padding: 2px 8px;
+            padding: 3px 8px;
             border-radius: 6px;
             background: var(--surface-sub);
             border: 1px solid var(--border);
             color: var(--text-main);
+            transition: all 0.14s ease;
+        }
+
+        .ref-chip.copyable {
+            cursor: pointer;
+        }
+
+        .ref-chip.copyable:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .ref-chip.copied-flash {
+            border-color: var(--success);
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        [data-theme="dark"] .ref-chip.copied-flash {
+            color: #34d399;
         }
 
         .load-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.45px;
             padding: 3px 9px;
             border-radius: 999px;
             white-space: nowrap;
+        }
+
+        .status-pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: statusDotPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes statusDotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.82); }
         }
 
         .load-status-pill.active {
@@ -1930,38 +2001,98 @@
 
         .active-route-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 12px;
+            align-items: stretch;
             background: var(--surface-sub);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
-            padding: 11px 12px;
+            padding: 12px 14px;
+        }
+
+        .active-route-divider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 2px;
+        }
+
+        .active-route-divider::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            left: 50%;
+            width: 1px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+
+        .route-arrow-badge {
+            position: relative;
+            z-index: 1;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
         }
 
         .active-stop-block {
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 6px;
             min-width: 0;
+        }
+
+        .active-stop-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .active-stop-label {
             font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
-            display: flex;
+            letter-spacing: 0.45px;
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
             gap: 6px;
+        }
+
+        .stop-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
 
         .active-stop-label.pu {
             color: #059669;
         }
 
+        .active-stop-label.pu .stop-dot {
+            background: var(--success);
+            box-shadow: 0 0 0 2px var(--success-soft);
+        }
+
         .active-stop-label.del {
             color: var(--danger);
+        }
+
+        .active-stop-label.del .stop-dot {
+            background: var(--danger);
+            box-shadow: 0 0 0 2px var(--danger-soft);
         }
 
         [data-theme="dark"] .active-stop-label.pu {
@@ -1972,6 +2103,12 @@
             color: #f87171;
         }
 
+        .stop-right-cluster {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
         .active-stop-time {
             font-family: 'JetBrains Mono', monospace;
             font-size: 10.5px;
@@ -1979,25 +2116,71 @@
             color: var(--text-main);
             background: var(--surface);
             border: 1px solid var(--border);
-            padding: 1px 6px;
-            border-radius: 4px;
+            padding: 2px 7px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .stop-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .stop-copy-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .stop-copy-btn.copied-flash {
+            border-color: var(--success);
+            color: var(--success);
+            background: var(--success-soft);
         }
 
         .active-stop-addr {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11.5px;
-            line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .stop-facility-line {
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
             color: var(--text-main);
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .stop-street-lines {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--text-muted);
             white-space: pre-line;
             word-break: break-word;
         }
 
         .reschedule-note-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 12px;
-            padding: 7px 10px;
+            padding: 8px 11px;
             border-radius: var(--radius-sm);
             background: var(--amber-soft);
-            border: 1px solid rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(245, 158, 11, 0.35);
             color: #92400e;
         }
 
@@ -2011,16 +2194,57 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
+        }
+
+        .active-freight-chips {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .freight-chip {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
+            font-size: 11.5px;
+            font-weight: 600;
             color: var(--text-muted);
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 6px;
         }
 
         .active-financials {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
             font-weight: 700;
+        }
+
+        .fin-chip {
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            color: var(--text-main);
+        }
+
+        .fin-chip.rate {
+            background: var(--success-soft);
+            border-color: rgba(16, 185, 129, 0.28);
+            color: #059669;
+        }
+
+        .fin-chip.rpm {
+            background: var(--primary-soft);
+            border-color: rgba(37, 99, 235, 0.24);
+            color: var(--primary);
+        }
+
+        [data-theme="dark"] .fin-chip.rate {
+            color: #34d399;
         }
 
         .active-card-actions {
@@ -2029,7 +2253,7 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            padding-top: 10px;
+            padding-top: 11px;
             border-top: 1px solid var(--border);
         }
 
@@ -2040,16 +2264,25 @@
             flex-wrap: wrap;
         }
 
-        .btn-status-complete {
+        .btn-status-complete,
+        .btn-status-resched,
+        .btn-status-cancel {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             padding: 6px 12px;
             font-size: 12px;
-            font-weight: 700;
             border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-status-complete {
+            font-weight: 700;
             border: none;
             background: var(--success);
             color: #ffffff;
-            cursor: pointer;
-            transition: all 0.15s ease;
+            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.28);
         }
 
         .btn-status-complete:hover {
@@ -2057,15 +2290,10 @@
         }
 
         .btn-status-resched {
-            padding: 6px 11px;
-            font-size: 12px;
             font-weight: 600;
-            border-radius: var(--radius-sm);
             border: 1px solid rgba(245, 158, 11, 0.45);
             background: var(--amber-soft);
             color: #b45309;
-            cursor: pointer;
-            transition: all 0.15s ease;
         }
 
         .btn-status-resched:hover {
@@ -2082,20 +2310,33 @@
         }
 
         .btn-status-cancel {
-            padding: 6px 11px;
-            font-size: 12px;
             font-weight: 600;
-            border-radius: var(--radius-sm);
             border: 1px solid rgba(239, 68, 68, 0.35);
             background: var(--danger-soft);
             color: var(--danger);
-            cursor: pointer;
-            transition: all 0.15s ease;
         }
 
         .btn-status-cancel:hover {
             background: var(--danger);
             color: #ffffff;
+        }
+
+        @media (max-width: 740px) {
+            .active-route-divider {
+                padding: 4px 0;
+            }
+            .active-route-divider::before {
+                top: 50%;
+                bottom: auto;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: 1px;
+                transform: translateY(-50%);
+            }
+            .route-arrow-badge svg {
+                transform: rotate(90deg);
+            }
         }
 
         /* ================= HISTORY TAB STYLES ================= */
@@ -6166,7 +6407,47 @@ RATE: $${rawRate || "0"}`;
         return true;
     }
 
-        /* ================= ACTIVE LOADS RENDER & LIFECYCLE ================= */
+            /* ================= ACTIVE LOADS RENDER & LIFECYCLE ================= */
+    function formatElapsedBadge(ts) {
+        const diffMs = Math.max(0, Date.now() - Number(ts || Date.now()));
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 1) return 'Just now';
+        if (mins < 60) return `${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        const remMins = mins % 60;
+        if (hrs < 24) return remMins > 0 ? `${hrs}h ${remMins}m ago` : `${hrs}h ago`;
+        const days = Math.floor(hrs / 24);
+        const remHrs = hrs % 24;
+        return remHrs > 0 ? `${days}d ${remHrs}h ago` : `${days}d ago`;
+    }
+
+    function formatStructuredStopHtml(addr) {
+        const clean = String(addr || '').trim();
+        if (!clean) {
+            return `<span class="stop-facility-line">TBD</span>`;
+        }
+        const lines = clean.split('\n').filter(Boolean);
+        const facility = escapeHtml(lines[0]);
+        const rest = lines.slice(1).map(l => escapeHtml(l)).join('\n');
+        return rest
+            ? `<span class="stop-facility-line">${facility}</span><span class="stop-street-lines">${rest}</span>`
+            : `<span class="stop-facility-line">${facility}</span>`;
+    }
+
+    function copyChipText(text, el) {
+        if (!text) return;
+        writeClipboard(text, () => {
+            const origHtml = el.innerHTML;
+            el.classList.add('copied-flash');
+            el.innerHTML = el.classList.contains('stop-copy-btn') ? '✓' : '✓ Copied';
+            setTimeout(() => {
+                el.classList.remove('copied-flash');
+                el.innerHTML = origHtml;
+            }, 1150);
+        });
+    }
+    window.copyChipText = copyChipText;
+
     function renderActiveLoads() {
         const gridEl = document.getElementById('activeLoadsGrid');
         if (!gridEl) return;
@@ -6216,6 +6497,8 @@ RATE: $${rawRate || "0"}`;
             return;
         }
 
+        const copyMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+
         gridEl.innerHTML = filtered.map(item => {
             const st = String(item.status || 'active').toLowerCase();
             const isResched = st === 'rescheduled';
@@ -6227,19 +6510,26 @@ RATE: $${rawRate || "0"}`;
                 ? `<span class="broker-pill">${escapeHtml(item.broker)}</span>`
                 : '';
             const orderHtml = item.orderNum
-                ? `<span class="ref-chip">ORD# ${escapeHtml(item.orderNum)}</span>`
+                ? `<span class="ref-chip copyable" onclick="copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #">ORD# ${escapeHtml(item.orderNum)} ${copyMiniIcon}</span>`
                 : '';
             const puHtml = item.puNum
-                ? `<span class="ref-chip">PU# ${escapeHtml(item.puNum)}</span>`
+                ? `<span class="ref-chip copyable" onclick="copyChipText('${escapeJsArg(item.puNum)}', this)" title="Click to copy PU #">PU# ${escapeHtml(item.puNum)} ${copyMiniIcon}</span>`
                 : '';
 
-            const specsParts = [];
-            if (item.pcs) specsParts.push(`${escapeHtml(item.pcs)} PCS`);
-            if (item.weight) specsParts.push(`${escapeHtml(item.weight)} LBS`);
-            if (item.dims && item.sameDimsWeight !== false) specsParts.push(escapeHtml(item.dims));
+            const freightChips = [];
+            if (item.pcs) freightChips.push(`<span class="freight-chip">${escapeHtml(item.pcs)} PCS</span>`);
+            if (item.weight) freightChips.push(`<span class="freight-chip">${escapeHtml(item.weight)} LBS</span>`);
+            if (item.sameDimsWeight === false && item.dims) {
+                freightChips.push(`<span class="freight-chip" title="${escapeHtml(item.dims)}">Mixed Dims</span>`);
+            } else if (item.dims) {
+                freightChips.push(`<span class="freight-chip">${escapeHtml(item.dims)}</span>`);
+            }
 
             const reschedNoteHtml = (isResched && item.rescheduleNote)
-                ? `<div class="reschedule-note-box"><strong>Rescheduled:</strong> ${escapeHtml(item.rescheduleNote)}</div>`
+                ? `<div class="reschedule-note-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <span><strong>Rescheduled:</strong> ${escapeHtml(item.rescheduleNote)}</span>
+                   </div>`
                 : '';
 
             return `
@@ -6248,10 +6538,14 @@ RATE: $${rawRate || "0"}`;
                         <div>
                             <div class="active-unit-title">
                                 <span>${escapeHtml(item.unit)}</span>
-                                <span class="load-status-pill ${isResched ? 'rescheduled' : 'active'}">${isResched ? 'Rescheduled' : 'Active'}</span>
+                                <span class="load-status-pill ${isResched ? 'rescheduled' : 'active'}">
+                                    <span class="status-pulse-dot"></span>
+                                    ${isResched ? 'Rescheduled' : 'Active'}
+                                </span>
                             </div>
-                            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">
-                                Dispatched ${formatShortDate(item.timestamp)}
+                            <div class="active-dispatch-sub">
+                                <span>Dispatched ${formatShortDate(item.timestamp)}</span>
+                                <span class="active-age-tag">${formatElapsedBadge(item.timestamp)}</span>
                             </div>
                         </div>
                         <div class="active-meta-row">
@@ -6263,40 +6557,64 @@ RATE: $${rawRate || "0"}`;
 
                     <div class="active-route-grid">
                         <div class="active-stop-block">
-                            <div class="active-stop-label pu">
-                                <span>Pick Up</span>
-                                <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
+                            <div class="active-stop-header">
+                                <span class="active-stop-label pu"><span class="stop-dot"></span>Pick Up</span>
+                                <div class="stop-right-cluster">
+                                    <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
+                                    ${item.puAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Copy Pick Up address">${copyMiniIcon}</button>` : ''}
+                                </div>
                             </div>
-                            <div class="active-stop-addr">${escapeHtml(item.puAddr || 'TBD')}</div>
+                            <div class="active-stop-addr">${formatStructuredStopHtml(item.puAddr)}</div>
                         </div>
+
+                        <div class="active-route-divider" aria-hidden="true">
+                            <span class="route-arrow-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </span>
+                        </div>
+
                         <div class="active-stop-block">
-                            <div class="active-stop-label del">
-                                <span>Delivery</span>
-                                <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
+                            <div class="active-stop-header">
+                                <span class="active-stop-label del"><span class="stop-dot"></span>Delivery</span>
+                                <div class="stop-right-cluster">
+                                    <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
+                                    ${item.delAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Copy Delivery address">${copyMiniIcon}</button>` : ''}
+                                </div>
                             </div>
-                            <div class="active-stop-addr">${escapeHtml(item.delAddr || 'TBD')}</div>
+                            <div class="active-stop-addr">${formatStructuredStopHtml(item.delAddr)}</div>
                         </div>
                     </div>
 
                     ${reschedNoteHtml}
 
                     <div class="active-specs-bar">
-                        <span>${specsParts.length ? specsParts.join(' · ') : 'Standard Freight'}</span>
+                        <div class="active-freight-chips">
+                            ${freightChips.length ? freightChips.join('') : '<span class="freight-chip">Standard Freight</span>'}
+                        </div>
                         <div class="active-financials">
-                            <span style="color:var(--text-main);">${milesNum.toLocaleString('en-US')} mi</span>
-                            <span class="rate-text">${formatCurrency(rateNum)}</span>
-                            ${rpmText ? `<span style="color:var(--primary);">${rpmText}</span>` : ''}
+                            <span class="fin-chip">${milesNum.toLocaleString('en-US')} mi</span>
+                            <span class="fin-chip rate">${formatCurrency(rateNum)}</span>
+                            ${rpmText ? `<span class="fin-chip rpm">${rpmText}</span>` : ''}
                         </div>
                     </div>
 
                     <div class="active-card-actions">
                         <div class="status-action-group">
-                            <button type="button" class="btn-status-complete" onclick="markLoadComplete('${escapeJsArg(item.id)}')">✓ Complete</button>
-                            <button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">Reschedule</button>
-                            <button type="button" class="btn-status-cancel" onclick="openCancelLoadModal('${escapeJsArg(item.id)}')">Cancel</button>
+                            <button type="button" class="btn-status-complete" onclick="markLoadComplete('${escapeJsArg(item.id)}')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Complete
+                            </button>
+                            <button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                Reschedule
+                            </button>
+                            <button type="button" class="btn-status-cancel" onclick="openCancelLoadModal('${escapeJsArg(item.id)}')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                Cancel
+                            </button>
                         </div>
                         <div class="row-actions">
-                            <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy driver dispatch text">Copy</button>
+                            <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy full driver dispatch text">Copy</button>
                             <button type="button" class="mini-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details">Edit</button>
                         </div>
                     </div>
