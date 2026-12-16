@@ -936,11 +936,23 @@
         }
 
                 .stop-card.pu-card {
-            border-top: 3px solid var(--success);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--success) 11%, var(--surface-sub)) 0%, var(--surface-sub) 66px);
+            border-color: color-mix(in srgb, var(--success) 38%, var(--border));
+            border-top: 6px solid var(--success);
         }
 
         .stop-card.del-card {
-            border-top: 3px solid var(--danger);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 11%, var(--surface-sub)) 0%, var(--surface-sub) 66px);
+            border-color: color-mix(in srgb, var(--danger) 38%, var(--border));
+            border-top: 6px solid var(--danger);
+        }
+
+        [data-theme="dark"] .stop-card.pu-card {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--success) 16%, var(--surface-sub)) 0%, var(--surface-sub) 66px);
+        }
+
+        [data-theme="dark"] .stop-card.del-card {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 16%, var(--surface-sub)) 0%, var(--surface-sub) 66px);
         }
 
         .stop-badge-row {
@@ -1817,11 +1829,11 @@
             gap: 18px;
         }
 
-        .active-load-card {
+                .active-load-card {
             position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-top: 3px solid var(--primary);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 10%, var(--surface)) 0%, var(--surface) 76px);
+            border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
+            border-top: 6px solid var(--primary);
             border-radius: var(--radius-lg);
             padding: 16px 18px 15px;
             box-shadow: var(--shadow-card);
@@ -1833,16 +1845,37 @@
 
         .active-load-card:hover {
             transform: translateY(-2px);
-            border-color: var(--border-strong);
-            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+            border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+            border-top-color: var(--primary);
+            box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] .active-load-card {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 16%, var(--surface)) 0%, var(--surface) 76px);
         }
 
         [data-theme="dark"] .active-load-card:hover {
-            box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 12px 28px -6px rgba(59, 130, 246, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
         }
 
         .active-load-card.is-rescheduled {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 13%, var(--surface)) 0%, var(--surface) 76px);
+            border-color: color-mix(in srgb, var(--amber) 48%, var(--border));
             border-top-color: var(--amber);
+        }
+
+        .active-load-card.is-rescheduled:hover {
+            border-color: color-mix(in srgb, var(--amber) 75%, var(--border));
+            border-top-color: var(--amber);
+            box-shadow: 0 12px 26px -6px rgba(245, 158, 11, 0.2), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] .active-load-card.is-rescheduled {
+            background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 18%, var(--surface)) 0%, var(--surface) 76px);
+        }
+
+        [data-theme="dark"] .active-load-card.is-rescheduled:hover {
+            box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.26), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
         }
 
         .active-card-top {
@@ -1967,14 +2000,16 @@
             50% { opacity: 0.35; transform: scale(0.82); }
         }
 
-        .load-status-pill.active {
+                .load-status-pill.active {
             background: var(--primary-soft);
             color: var(--primary);
+            border: 1px solid rgba(37, 99, 235, 0.3);
         }
 
         .load-status-pill.rescheduled {
             background: var(--amber-soft);
             color: #b45309;
+            border: 1px solid rgba(245, 158, 11, 0.42);
         }
 
         .load-status-pill.completed {
@@ -6904,13 +6939,14 @@ RATE: $${rawRate || "0"}`;
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 Complete
                             </button>
-                                                        ${isResched ? `<button type="button" class="btn-status-active" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                                         ${isResched ? `<button type="button" class="btn-status-active" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                 Make Active
                             </button>` : `<button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                 Reschedule
                             </button>`}
+
                             <button type="button" class="btn-status-cancel" onclick="openCancelLoadModal('${escapeJsArg(item.id)}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                 Cancel
