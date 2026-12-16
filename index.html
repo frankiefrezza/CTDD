@@ -2264,7 +2264,8 @@
             flex-wrap: wrap;
         }
 
-        .btn-status-complete,
+                .btn-status-complete,
+        .btn-status-active,
         .btn-status-resched,
         .btn-status-cancel {
             display: inline-flex;
@@ -2287,6 +2288,18 @@
 
         .btn-status-complete:hover {
             background: #059669;
+        }
+
+        .btn-status-active {
+            font-weight: 600;
+            border: 1px solid rgba(37, 99, 235, 0.35);
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .btn-status-active:hover {
+            background: var(--primary);
+            color: #ffffff;
         }
 
         .btn-status-resched {
@@ -6885,16 +6898,19 @@ RATE: $${rawRate || "0"}`;
                         </div>
                     </div>
 
-                    <div class="active-card-actions">
+                                        <div class="active-card-actions">
                         <div class="status-action-group">
                             <button type="button" class="btn-status-complete" onclick="markLoadComplete('${escapeJsArg(item.id)}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 Complete
                             </button>
-                            <button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">
+                                                        ${isResched ? `<button type="button" class="btn-status-active" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                Make Active
+                            </button>` : `<button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                 Reschedule
-                            </button>
+                            </button>`}
                             <button type="button" class="btn-status-cancel" onclick="openCancelLoadModal('${escapeJsArg(item.id)}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                 Cancel
@@ -6933,7 +6949,7 @@ RATE: $${rawRate || "0"}`;
         }
     }
 
-    async function markLoadComplete(id) {
+        async function markLoadComplete(id) {
         const item = dispatchRecords.find(x => x.id === id);
         if (!item) return;
 
@@ -6944,6 +6960,20 @@ RATE: $${rawRate || "0"}`;
             completedBy: currentUsername || 'admin'
         };
         await persistLoadStatusUpdate(updated, 'Completing Load...');
+    }
+
+    async function markLoadActive(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        const updated = {
+            ...item,
+            status: 'active',
+            rescheduleNote: '',
+            reactivatedAt: Date.now(),
+            reactivatedBy: currentUsername || 'admin'
+        };
+        await persistLoadStatusUpdate(updated, 'Activating Load...');
     }
 
     function openRescheduleModal(id) {
@@ -7970,6 +8000,7 @@ RATE: $${rawRate || "0"}`;
     window.toggleDriverFilter = toggleDriverFilter;
     window.renderActiveLoads = renderActiveLoads;
     window.markLoadComplete = markLoadComplete;
+    window.markLoadActive = markLoadActive;
     window.openRescheduleModal = openRescheduleModal;
     window.closeRescheduleModal = closeRescheduleModal;
     window.handleRescheduleSubmit = handleRescheduleSubmit;
