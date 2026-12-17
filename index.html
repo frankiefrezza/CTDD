@@ -3019,8 +3019,56 @@
             box-shadow: var(--shadow-card);
         }
 
-        .edit-mode-banner.active {
+                .edit-mode-banner.active {
             display: flex;
+        }
+
+        .edit-banner-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .edit-date-controls {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid rgba(245, 158, 11, 0.42);
+            border-radius: var(--radius-sm);
+            padding: 4px 8px;
+        }
+
+        .edit-date-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .edit-date-input {
+            width: auto;
+            padding: 3px 6px;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        .payweek-preview-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] input[type="date"] {
+            color-scheme: dark;
         }
 
         .confirm-message {
@@ -3513,6 +3561,16 @@
                     </div>
                     <input type="text" id="reschedDelTime" placeholder="e.g. 12/12 14:30" required>
                 </div>
+                                <div class="field" style="margin-bottom: 12px;">
+                    <div class="label-row">
+                        <label for="reschedEntryDateInput">Entry Date (Assigns Pay Week)</label>
+                        <div class="quick-pills">
+                            <span id="reschedPayWeekPreview" class="payweek-preview-pill"></span>
+                            <button type="button" class="pill-btn" onclick="setReschedEntryDateToday()">TODAY</button>
+                        </div>
+                    </div>
+                    <input type="date" id="reschedEntryDateInput" onchange="onReschedEntryDateChange()" required>
+                </div>
                 <div class="field" style="margin-bottom: 16px;">
                     <label for="reschedNoteInput">Reschedule Note (Optional)</label>
                     <input type="text" id="reschedNoteInput" placeholder="e.g. Flight delayed, new recovery window">
@@ -3646,9 +3704,17 @@
 
     <!-- ==================== VIEW 1: DISPATCH BUILDER ==================== -->
     <div id="viewBuilder" class="view-panel active">
-        <div id="editModeBanner" class="edit-mode-banner">
+               <div id="editModeBanner" class="edit-mode-banner">
             <span id="editModeText">Editing existing history entry — saving updates this entry in place.</span>
-            <button type="button" class="btn-sm" onclick="cancelEditMode()">Cancel Edit</button>
+            <div class="edit-banner-actions">
+                <div class="edit-date-controls">
+                    <span class="edit-date-label">Entry Date:</span>
+                    <input type="date" id="editEntryDateInput" class="edit-date-input" onchange="onEditEntryDateChange()" aria-label="Edit load entry date">
+                    <span id="editPayWeekPreview" class="payweek-preview-pill"></span>
+                    <button type="button" class="btn-sm primary-tint" style="padding:4px 9px; font-size:11.5px;" onclick="saveEditedDateOnly()" title="Move load to this entry date / pay week without copying or changing other fields">Save Date</button>
+                </div>
+                <button type="button" class="btn-sm" onclick="cancelEditMode()">Cancel Edit</button>
+            </div>
         </div>
         <div class="alignment-engine">
             
@@ -5383,10 +5449,69 @@
         return { key, label, yearKeys, monthKeys, sortTs: start.getTime() };
     }
 
-    function getPeriodInfo(ts, mode) {
+        function getPeriodInfo(ts, mode) {
         if (mode === 'year') return getYearInfo(ts);
         if (mode === 'month') return getMonthInfo(ts);
         return getWeekInfo(ts);
+    }
+
+    function timestampToDateInputValue(ts) {
+        const d = new Date(Number(ts || Date.now()));
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function applyDateInputToTimestamp(dateStr, fallbackTs) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || '').trim());
+        if (!match) return Number(fallbackTs || Date.now());
+        const year = parseInt(match[1], 10);
+        const monthIdx = parseInt(match[2], 10) - 1;
+        const day = parseInt(match[3], 10);
+
+        const hasBase = fallbackTs !== null && fallbackTs !== undefined && Number.isFinite(Number(fallbackTs));
+        const base = hasBase ? new Date(Number(fallbackTs)) : null;
+        const hours = base ? base.getHours() : 12;
+        const mins = base ? base.getMinutes() : 0;
+        const secs = base ? base.getSeconds() : 0;
+        return new Date(year, monthIdx, day, hours, mins, secs).getTime();
+    }
+
+    function updatePayWeekPreviewLabel(inputId, previewId, fallbackTs) {
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        if (!input || !preview) return;
+        if (!input.value) {
+            preview.textContent = '';
+            return;
+        }
+        const previewTs = applyDateInputToTimestamp(input.value, fallbackTs);
+        preview.textContent = `Pay Week: ${getWeekInfo(previewTs).label}`;
+    }
+
+    function setQuickDateInput(inputId, previewId, fallbackTs) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.value = timestampToDateInputValue(Date.now());
+        updatePayWeekPreviewLabel(inputId, previewId, fallbackTs);
+    }
+
+    function onEditEntryDateChange() {
+        const input = document.getElementById('editEntryDateInput');
+        if (!input || !input.value) return;
+        editingEntryOriginalTimestamp = applyDateInputToTimestamp(input.value, editingEntryOriginalTimestamp);
+        updatePayWeekPreviewLabel('editEntryDateInput', 'editPayWeekPreview', editingEntryOriginalTimestamp);
+    }
+
+    function onReschedEntryDateChange() {
+        const item = dispatchRecords.find(x => x.id === pendingRescheduleLoadId);
+        updatePayWeekPreviewLabel('reschedEntryDateInput', 'reschedPayWeekPreview', item?.timestamp);
+    }
+
+    function setReschedEntryDateToday() {
+        const item = dispatchRecords.find(x => x.id === pendingRescheduleLoadId);
+        setQuickDateInput('reschedEntryDateInput', 'reschedPayWeekPreview', item?.timestamp);
     }
 
     function setCloudStatus(state, label) {
@@ -6503,10 +6628,12 @@ RATE: $${rawRate || "0"}`;
         updateEditBannerUI();
     }
 
-    function updateEditBannerUI() {
+        function updateEditBannerUI() {
         const banner = document.getElementById('editModeBanner');
         const textEl = document.getElementById('editModeText');
         const copyBtn = document.getElementById('copyBtn');
+        const dateInput = document.getElementById('editEntryDateInput');
+        const previewEl = document.getElementById('editPayWeekPreview');
         if (!banner || !copyBtn) return;
 
         const isPendingSel = isUnassignedUnit(document.getElementById('unitSelect')?.value);
@@ -6520,15 +6647,70 @@ RATE: $${rawRate || "0"}`;
                     ? `Editing entry (${refLabel}) — saving sets this load to Pending (UNASSIGNED).`
                     : `Editing existing entry (${refLabel}) — saving updates this entry in place without adding a new one.`;
             }
+            if (dateInput && document.activeElement !== dateInput) {
+                const effectiveTs = editingEntryOriginalTimestamp || target?.timestamp || Date.now();
+                dateInput.value = timestampToDateInputValue(effectiveTs);
+                updatePayWeekPreviewLabel('editEntryDateInput', 'editPayWeekPreview', effectiveTs);
+            }
             banner.classList.add('active');
             copyBtn.innerHTML = isPendingSel
                 ? `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Save Pending Edit`
                 : `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Copy &amp; Save Edit`;
         } else {
             banner.classList.remove('active');
+            if (dateInput) dateInput.value = '';
+            if (previewEl) previewEl.textContent = '';
             copyBtn.innerHTML = isPendingSel
                 ? `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Save Pending (Copy)`
                 : `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy &amp; Log Load`;
+        }
+    }
+
+    async function saveEditedDateOnly() {
+        if (!editingEntryId) return;
+        const item = dispatchRecords.find(x => x.id === editingEntryId);
+        if (!item) return;
+
+        const dateVal = document.getElementById('editEntryDateInput')?.value || '';
+        if (!dateVal) return;
+
+        const newTimestamp = applyDateInputToTimestamp(dateVal, editingEntryOriginalTimestamp || item.timestamp);
+        const updated = {
+            ...item,
+            timestamp: newTimestamp,
+            updatedAt: Date.now(),
+            editedBy: currentUsername || 'admin'
+        };
+
+        const targetTab = isLoadArchivedState(updated) ? 'history' : 'active';
+        resetDispatchBuilderFields();
+        await persistLoadStatusUpdate(updated, 'Updating Date...');
+
+        if (targetTab === 'history') {
+            const yearSel = document.getElementById('historyYearFilter');
+            const monthSel = document.getElementById('historyMonthFilter');
+            const weekSel = document.getElementById('historyWeekFilter');
+            const targetYearKey = getYearInfo(newTimestamp).key;
+            const targetMonthKey = getMonthInfo(newTimestamp).key;
+            const targetWeekKey = getWeekInfo(newTimestamp).key;
+
+            if (yearSel && yearSel.value !== 'ALL' && yearSel.value !== targetYearKey) {
+                yearSel.value = 'ALL';
+            }
+            if (monthSel && monthSel.value !== 'ALL' && monthSel.value !== targetMonthKey) {
+                monthSel.value = 'ALL';
+            }
+            refreshPeriodFilterOptions();
+            if (weekSel && weekSel.value !== 'ALL' && weekSel.value !== targetWeekKey) {
+                if (Array.from(weekSel.options).some(o => o.value === targetWeekKey)) {
+                    weekSel.value = targetWeekKey;
+                } else {
+                    weekSel.value = 'ALL';
+                }
+            }
+            switchTab('history');
+        } else {
+            switchTab('active');
         }
     }
 
@@ -6744,9 +6926,12 @@ RATE: $${rawRate || "0"}`;
         let isQuickDuplicate = false;
         let quickDupRecord = null;
 
-        if (isEditingExisting) {
+                if (isEditingExisting) {
             docId = editingEntryId;
-            entryTimestamp = editingEntryOriginalTimestamp || now;
+            const editDateVal = document.getElementById('editEntryDateInput')?.value || '';
+            entryTimestamp = editDateVal
+                ? applyDateInputToTimestamp(editDateVal, editingEntryOriginalTimestamp || now)
+                : (editingEntryOriginalTimestamp || now);
         } else {
             const recent = dispatchRecords[0];
             isQuickDuplicate = recent &&
@@ -7516,7 +7701,7 @@ RATE: $${rawRate || "0"}`;
         });
     }
 
-    function openRescheduleModal(id) {
+        function openRescheduleModal(id) {
         const item = dispatchRecords.find(x => x.id === id);
         if (!item) return;
 
@@ -7525,6 +7710,8 @@ RATE: $${rawRate || "0"}`;
             `${item.unit}${item.broker ? ' · ' + item.broker : ''}\n${summarizeStop(item.puAddr)} → ${summarizeStop(item.delAddr)}`;
         document.getElementById('reschedPuTime').value = item.puTime || 'ASAP';
         document.getElementById('reschedDelTime').value = item.delTime || 'ASAP';
+        document.getElementById('reschedEntryDateInput').value = timestampToDateInputValue(item.timestamp);
+        updatePayWeekPreviewLabel('reschedEntryDateInput', 'reschedPayWeekPreview', item.timestamp);
         document.getElementById('reschedNoteInput').value = item.rescheduleNote || '';
 
         document.getElementById('rescheduleModalBackdrop').classList.add('open');
@@ -7546,9 +7733,13 @@ RATE: $${rawRate || "0"}`;
             return;
         }
 
-        const newPuTime = document.getElementById('reschedPuTime').value.trim() || 'ASAP';
+                const newPuTime = document.getElementById('reschedPuTime').value.trim() || 'ASAP';
         const newDelTime = document.getElementById('reschedDelTime').value.trim() || 'ASAP';
         const note = document.getElementById('reschedNoteInput').value.trim();
+        const newEntryDateStr = document.getElementById('reschedEntryDateInput')?.value || '';
+        const newTimestamp = newEntryDateStr
+            ? applyDateInputToTimestamp(newEntryDateStr, item.timestamp)
+            : item.timestamp;
 
         const updatedDispatchText = String(item.dispatchText || '')
             .replace(/^PICK UP:.*$/m, `PICK UP: ${newPuTime}`)
@@ -7557,6 +7748,7 @@ RATE: $${rawRate || "0"}`;
                 const keepPending = isUnassignedUnit(item.unit);
         const updated = {
             ...item,
+            timestamp: newTimestamp,
             status: keepPending ? 'pending' : 'rescheduled',
             puTime: newPuTime,
             delTime: newDelTime,
@@ -8532,6 +8724,10 @@ RATE: $${rawRate || "0"}`;
     window.autoCalculateMiles = autoCalculateMiles;
     window.onManualMilesInput = onManualMilesInput;
     window.cancelEditMode = cancelEditMode;
+    window.onEditEntryDateChange = onEditEntryDateChange;
+    window.saveEditedDateOnly = saveEditedDateOnly;
+    window.onReschedEntryDateChange = onReschedEntryDateChange;
+    window.setReschedEntryDateToday = setReschedEntryDateToday;
     window.clearFields = clearFields;
     window.saveAsPendingLoad = saveAsPendingLoad;
     window.copyDispatch = copyDispatch;
