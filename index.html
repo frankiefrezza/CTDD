@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Conti Trans - Driver Dispatch</title>
     <link rel="icon" type="image/png" href="ctdd-appicon.png">
     <link rel="apple-touch-icon" href="ctdd-appicon.png">
@@ -3317,12 +3317,183 @@
                 font-size: 10px;
                 padding: 5px 10px;
             }
-            .nav-tab {
+                        .nav-tab {
                 padding: 0 8px;
                 font-size: 12px;
             }
         }
+
+        /* ================= MOBILE-ONLY OPTIMIZATIONS (DESKTOP UNTOUCHED) ================= */
+        @media (max-width: 740px) {
+            body {
+                overflow-x: hidden;
+                padding: 12px 10px calc(28px + env(safe-area-inset-bottom, 0px));
+            }
+
+            /* Stop iOS Safari auto-zoom on input focus */
+            select,
+            input,
+            textarea,
+            .active-loads-filters select,
+            .active-loads-filters input,
+            .history-filter-grid select,
+            .history-filter-grid input,
+            .assign-driver-bar select,
+            .driver-search-input,
+            .ls-textarea {
+                font-size: 16px;
+            }
+
+            /* Cleaner mobile tab strip */
+            .nav-tabs {
+                gap: 4px;
+                padding-bottom: 2px;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-tab {
+                flex: 0 0 auto;
+                height: 34px;
+                padding: 0 11px;
+                font-size: 12.5px;
+            }
+
+            /* 2-column KPIs instead of a tall stacked wall */
+            .kpi-grid,
+            .kpi-grid.kpi-grid-5 {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            .kpi-grid.kpi-grid-5 .kpi-card:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .kpi-card {
+                padding: 13px 14px;
+            }
+
+            .kpi-value {
+                font-size: 20px;
+            }
+
+            /* Full-width filter toolbars */
+            .active-loads-toolbar {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .active-loads-filters {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 8px;
+            }
+
+            .active-loads-filters select,
+            .active-loads-filters input,
+            .active-loads-toolbar > .btn-sm {
+                width: 100%;
+                min-width: 0;
+                justify-content: center;
+            }
+
+            .history-action-bar,
+            .toolbar-actions {
+                width: 100%;
+            }
+
+            /* Tighter builder preview height on phones */
+            .dispatch-box {
+                min-height: 210px;
+            }
+
+            /* Scrollable modals that fit above mobile keyboards */
+            .modal-backdrop {
+                padding: 12px;
+            }
+
+            .modal-card {
+                max-height: calc(100dvh - 24px);
+                display: flex;
+                flex-direction: column;
+            }
+
+            .modal-body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Slightly roomier tap targets on load cards */
+            .active-load-card {
+                padding: 14px 14px 12px;
+            }
+
+            .btn-status-complete,
+            .btn-status-active,
+            .btn-status-resched,
+            .card-ghost-btn,
+            .card-menu-trigger {
+                min-height: 36px;
+            }
+
+            .card-menu-trigger {
+                min-width: 36px;
+            }
+
+            .account-trigger {
+                padding: 0 8px 0 4px;
+            }
+
+            #activeUsernameLabel {
+                display: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            /* Stack Pending quick-assign nicely on narrow phones */
+            .assign-driver-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .assign-driver-bar select,
+            .btn-status-assign {
+                width: 100%;
+                min-width: 0;
+                min-height: 38px;
+                justify-content: center;
+            }
+
+            .active-card-actions {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .card-right-actions {
+                margin-left: auto;
+            }
+
+            .history-toggle-cluster,
+            .history-toggle-cluster select,
+            .history-toggle-cluster .toggle-check-pill {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .toolbar-actions .btn-sm {
+                flex: 1;
+                justify-content: center;
+            }
+        }
     </style>
+
 </head>
 <body>
 
