@@ -521,7 +521,7 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(226, 232, 240, 0.9);
             border-radius: 16px;
-            padding: 9px 18px;
+            padding: 6px 18px;
             margin-bottom: 20px;
             box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.06);
             display: none;
@@ -537,9 +537,9 @@
             justify-self: start;
         }
 
-        .header-logo {
-            height: 44px;
-            max-width: 240px;
+                .header-logo {
+            height: 58px;
+            max-width: 300px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -2113,16 +2113,71 @@
             flex-shrink: 0;
         }
 
-        .active-rate-value {
+                .active-rate-value {
             font-family: 'JetBrains Mono', monospace;
             font-size: 16px;
             font-weight: 700;
             color: #059669;
             line-height: 1.2;
+            cursor: pointer;
+            padding: 2px 6px;
+            margin: -2px -6px 0 0;
+            border-radius: 6px;
+            display: inline-block;
+            border-bottom: 1px dashed transparent;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+
+        .active-rate-value:hover {
+            background: var(--success-soft);
+            border-bottom-color: currentColor;
         }
 
         .active-rate-value.is-zero {
             color: var(--text-muted);
+            border-bottom-color: var(--border-strong);
+        }
+
+        .active-rate-value.is-zero:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
+
+        .inline-rate-edit-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: var(--surface);
+            border: 1.5px solid var(--border-focus);
+            box-shadow: 0 0 0 3px var(--ring-focus);
+            border-radius: 7px;
+            padding: 1px 6px;
+        }
+
+        .inline-rate-prefix {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .inline-rate-input {
+            width: 82px;
+            border: none;
+            background: transparent;
+            padding: 2px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: right;
+            box-shadow: none;
+        }
+
+        .inline-rate-input:focus {
+            border: none;
+            box-shadow: none;
+            background: transparent;
         }
 
         [data-theme="dark"] .active-rate-value:not(.is-zero) {
@@ -3275,8 +3330,8 @@
             .brand-zone {
                 justify-self: start;
             }
-            .header-logo {
-                height: 36px;
+                        .header-logo {
+                height: 44px;
             }
             .top-bar-right {
                 justify-self: end;
@@ -7556,7 +7611,92 @@ RATE: $${rawRate || "0"}`;
             }, 1150);
         });
     }
-    window.copyChipText = copyChipText;
+        window.copyChipText = copyChipText;
+
+    function startInlineRateEdit(id, el) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        const currentRate = parseNumber(item.rate);
+        const initialVal = currentRate > 0 ? String(currentRate) : '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'inline-rate-edit-wrap';
+
+        const prefix = document.createElement('span');
+        prefix.className = 'inline-rate-prefix';
+        prefix.textContent = '$';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.inputMode = 'decimal';
+        input.className = 'inline-rate-input';
+        input.value = initialVal;
+        input.placeholder = '0.00';
+        input.setAttribute('aria-label', 'Edit load rate');
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                finishInlineRateEdit(id, input, true);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                finishInlineRateEdit(id, input, false);
+            }
+        });
+
+        input.addEventListener('blur', () => {
+            finishInlineRateEdit(id, input, true);
+        });
+
+        wrap.appendChild(prefix);
+        wrap.appendChild(input);
+        el.replaceWith(wrap);
+        input.focus();
+        input.select();
+    }
+
+    async function finishInlineRateEdit(id, inputEl, save) {
+        if (!inputEl || inputEl.dataset.done === '1') return;
+        inputEl.dataset.done = '1';
+
+        if (!save) {
+            renderActiveLoads();
+            return;
+        }
+
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) {
+            renderActiveLoads();
+            return;
+        }
+
+        const newRate = Math.max(0, parseNumber(inputEl.value));
+        const currentRate = parseNumber(item.rate);
+        if (newRate === currentRate) {
+            renderActiveLoads();
+            return;
+        }
+
+        const rateStr = Number.isInteger(newRate) ? String(newRate) : newRate.toFixed(2);
+        const rawDispatch = String(item.dispatchText || '');
+        const updatedDispatchText = /^RATE:.*$/m.test(rawDispatch)
+            ? rawDispatch.replace(/^RATE:.*$/m, `RATE: $${rateStr}`)
+            : rawDispatch;
+
+        const updated = {
+            ...item,
+            rate: newRate,
+            dispatchText: updatedDispatchText,
+            updatedAt: Date.now(),
+            editedBy: currentUsername || 'admin'
+        };
+
+        await persistLoadStatusUpdate(updated, 'Updating Rate...');
+    }
+
+    window.startInlineRateEdit = startInlineRateEdit;
+    window.finishInlineRateEdit = finishInlineRateEdit;
 
     function renderActiveLoads() {
         const gridEl = document.getElementById('activeLoadsGrid');
@@ -7708,7 +7848,7 @@ RATE: $${rawRate || "0"}`;
                             </div>
                         </div>
                         <div class="active-rate-box">
-                            <div class="active-rate-value ${rateNum > 0 ? '' : 'is-zero'}">${formatCurrency(rateNum)}</div>
+                            <div class="active-rate-value ${rateNum > 0 ? '' : 'is-zero'}" onclick="startInlineRateEdit('${escapeJsArg(item.id)}', this)" title="Click to edit rate">${formatCurrency(rateNum)}</div>
                             ${rpmText ? `<div class="active-rpm-sub">${rpmText}</div>` : ''}
                         </div>
                     </div>
