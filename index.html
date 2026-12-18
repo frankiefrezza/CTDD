@@ -1955,105 +1955,381 @@
             gap: 18px;
         }
 
-                .active-load-card {
+                        .active-load-card {
             position: relative;
-            background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 10%, var(--surface)) 0%, var(--surface) 76px);
-            border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border));
-            border-top: 6px solid var(--primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
             border-radius: var(--radius-lg);
-            padding: 16px 18px 15px;
+            padding: 16px 18px 14px;
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            gap: 13px;
+            gap: 14px;
             transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
         .active-load-card:hover {
-            transform: translateY(-2px);
-            border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
-            border-top-color: var(--primary);
-            box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
-        }
-
-        [data-theme="dark"] .active-load-card {
-            background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 16%, var(--surface)) 0%, var(--surface) 76px);
-        }
-
-        [data-theme="dark"] .active-load-card:hover {
-            box-shadow: 0 12px 28px -6px rgba(59, 130, 246, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+            transform: translateY(-1px);
+            border-color: var(--border-strong);
+            border-left-color: var(--primary);
+            box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
         }
 
         .active-load-card.is-rescheduled {
-            background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 13%, var(--surface)) 0%, var(--surface) 76px);
-            border-color: color-mix(in srgb, var(--amber) 48%, var(--border));
-            border-top-color: var(--amber);
+            border-left-color: var(--amber);
         }
 
         .active-load-card.is-rescheduled:hover {
-            border-color: color-mix(in srgb, var(--amber) 75%, var(--border));
-            border-top-color: var(--amber);
-            box-shadow: 0 12px 26px -6px rgba(245, 158, 11, 0.2), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
-        }
-
-        [data-theme="dark"] .active-load-card.is-rescheduled {
-            background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 18%, var(--surface)) 0%, var(--surface) 76px);
-        }
-
-                [data-theme="dark"] .active-load-card.is-rescheduled:hover {
-            box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.26), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+            border-left-color: var(--amber);
         }
 
         .active-load-card.is-pending {
-            background: linear-gradient(180deg, color-mix(in srgb, var(--purple) 11%, var(--surface)) 0%, var(--surface) 76px);
-            border: 1.5px dashed color-mix(in srgb, var(--purple) 52%, var(--border));
-            border-top: 6px solid var(--purple);
+            border-left-color: var(--purple);
         }
 
         .active-load-card.is-pending:hover {
-            border-color: color-mix(in srgb, var(--purple) 80%, var(--border));
-            border-top-color: var(--purple);
-            box-shadow: 0 12px 26px -6px rgba(124, 58, 237, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+            border-left-color: var(--purple);
         }
 
-        [data-theme="dark"] .active-load-card.is-pending {
-            background: linear-gradient(180deg, color-mix(in srgb, var(--purple) 18%, var(--surface)) 0%, var(--surface) 76px);
+        [data-theme="dark"] .active-load-card:hover {
+            box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.55);
         }
 
-        [data-theme="dark"] .active-load-card.is-pending:hover {
-            box-shadow: 0 12px 28px -6px rgba(167, 139, 250, 0.24), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+        /* Header */
+        .active-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
         }
 
-        .active-age-tag.pending-age {
-            background: var(--purple-soft);
-            border-color: color-mix(in srgb, var(--purple) 35%, transparent);
+        .active-header-left {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .active-unit-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .active-meta-line {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .meta-dot {
+            color: var(--border-strong);
+            user-select: none;
+        }
+
+        .broker-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.25px;
+            padding: 1px 7px;
+            border-radius: 5px;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .meta-copy-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            padding: 1px 4px;
+            margin: 0 -4px;
+            border-radius: 4px;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+
+        .meta-copy-link:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .meta-copy-link.copied-flash {
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        [data-theme="dark"] .meta-copy-link.copied-flash {
+            color: #34d399;
+        }
+
+        .meta-age-text {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .meta-age-text.pending-age {
             color: var(--purple);
+            font-weight: 600;
         }
 
-        .prev-driver-tag {
+        .active-rate-box {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .active-rate-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #059669;
+            line-height: 1.2;
+        }
+
+        .active-rate-value.is-zero {
+            color: var(--text-muted);
+        }
+
+        [data-theme="dark"] .active-rate-value:not(.is-zero) {
+            color: #34d399;
+        }
+
+        .active-rpm-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Status Pills */
+        .load-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .status-pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .load-status-pill.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .load-status-pill.rescheduled {
+            background: var(--amber-soft);
+            color: #b45309;
+        }
+
+        .load-status-pill.pending {
+            background: var(--purple-soft);
+            color: #6d28d9;
+        }
+
+        .load-status-pill.completed {
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        .load-status-pill.canceled {
+            background: var(--danger-soft);
+            color: #dc2626;
+        }
+
+        [data-theme="dark"] .load-status-pill.rescheduled { color: #fbbf24; }
+        [data-theme="dark"] .load-status-pill.pending { color: #c4b5fd; }
+        [data-theme="dark"] .load-status-pill.completed { color: #34d399; }
+        [data-theme="dark"] .load-status-pill.canceled { color: #f87171; }
+
+        /* Clean Route Timeline */
+        .active-route-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 2px 0;
+            position: relative;
+        }
+
+        .route-stop-row {
+            display: grid;
+            grid-template-columns: 14px 1fr auto;
+            gap: 10px;
+            align-items: start;
+        }
+
+        .route-marker-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding-top: 5px;
+            height: 100%;
+        }
+
+        .stop-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stop-dot.pu {
+            background: var(--success);
+            box-shadow: 0 0 0 3px var(--success-soft);
+        }
+
+        .stop-dot.del {
+            background: var(--danger);
+            box-shadow: 0 0 0 3px var(--danger-soft);
+        }
+
+        .route-connector-line {
+            position: absolute;
+            top: 15px;
+            bottom: -18px;
+            left: 50%;
+            width: 1.5px;
+            background: var(--border-strong);
+            transform: translateX(-50%);
+        }
+
+        .route-stop-main {
+            min-width: 0;
+        }
+
+        .stop-facility-line {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .stop-street-lines {
+            display: block;
+            font-size: 12px;
+            line-height: 1.38;
+            color: var(--text-muted);
+            margin-top: 1px;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .route-stop-aside {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            padding-top: 1px;
+        }
+
+        .active-stop-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
             font-weight: 600;
             color: var(--text-muted);
             background: var(--surface-sub);
-            border: 1px solid var(--border);
-            padding: 1px 6px;
-            border-radius: 4px;
+            padding: 2px 7px;
+            border-radius: 5px;
+            white-space: nowrap;
         }
 
+        .stop-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .stop-copy-btn:hover {
+            background: var(--surface-hover);
+            color: var(--primary);
+        }
+
+        .stop-copy-btn.copied-flash {
+            color: var(--success);
+            background: var(--success-soft);
+        }
+
+        /* Note Strip */
+        .reschedule-note-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            padding: 8px 11px;
+            border-radius: var(--radius-sm);
+            background: var(--amber-soft);
+            border-left: 3px solid var(--amber);
+            color: #92400e;
+        }
+
+        [data-theme="dark"] .reschedule-note-box {
+            color: #fcd34d;
+        }
+
+        /* Single Quiet Specs Line */
+        .active-specs-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Quick Assign (Pending Only) */
         .assign-driver-bar {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 11px;
-            background: var(--purple-soft);
-            border: 1px solid color-mix(in srgb, var(--purple) 30%, var(--border));
+            padding: 8px 10px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
             border-radius: var(--radius-sm);
             flex-wrap: wrap;
         }
 
         .assign-driver-bar select {
             flex: 1;
-            min-width: 190px;
+            min-width: 180px;
             padding: 7px 32px 7px 10px;
             font-size: 12.5px;
         }
@@ -2077,425 +2353,11 @@
             display: flex;
         }
 
-        .active-card-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .active-unit-title {
-            font-size: 15.5px;
-            font-weight: 700;
-            letter-spacing: -0.2px;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .active-dispatch-sub {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 3px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .active-age-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
-            padding: 1px 6px;
-            border-radius: 4px;
-        }
-
-        .active-meta-row {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .broker-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 6px;
-            background: var(--primary-soft);
-            color: var(--primary);
-            border: 1px solid rgba(37, 99, 235, 0.24);
-            letter-spacing: 0.25px;
-        }
-
-        .ref-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            transition: all 0.14s ease;
-        }
-
-        .ref-chip.copyable {
-            cursor: pointer;
-        }
-
-        .ref-chip.copyable:hover {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-
-        .ref-chip.copied-flash {
-            border-color: var(--success);
-            background: var(--success-soft);
-            color: #059669;
-        }
-
-        [data-theme="dark"] .ref-chip.copied-flash {
-            color: #34d399;
-        }
-
-        .load-status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.45px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .status-pulse-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-            animation: statusDotPulse 2s infinite ease-in-out;
-        }
-
-        @keyframes statusDotPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.82); }
-        }
-
-                .load-status-pill.active {
-            background: var(--primary-soft);
-            color: var(--primary);
-            border: 1px solid rgba(37, 99, 235, 0.3);
-        }
-
-        .load-status-pill.rescheduled {
-            background: var(--amber-soft);
-            color: #b45309;
-            border: 1px solid rgba(245, 158, 11, 0.42);
-        }
-
-        .load-status-pill.completed {
-            background: var(--success-soft);
-            color: #059669;
-        }
-
-        .load-status-pill.canceled {
-            background: var(--danger-soft);
-            color: #dc2626;
-        }
-
-        [data-theme="dark"] .load-status-pill.rescheduled {
-            color: #fbbf24;
-        }
-
-        [data-theme="dark"] .load-status-pill.completed {
-            color: #34d399;
-        }
-
-                [data-theme="dark"] .load-status-pill.canceled {
-            color: #f87171;
-        }
-
-        .load-status-pill.pending {
-            background: var(--purple-soft);
-            color: #6d28d9;
-            border: 1px solid rgba(124, 58, 237, 0.38);
-        }
-
-        [data-theme="dark"] .load-status-pill.pending {
-            color: #c4b5fd;
-        }
-
-        .active-route-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 12px;
-            align-items: stretch;
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-        }
-
-        .active-route-divider {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 0 2px;
-        }
-
-        .active-route-divider::before {
-            content: '';
-            position: absolute;
-            top: 2px;
-            bottom: 2px;
-            left: 50%;
-            width: 1px;
-            background: var(--border);
-            transform: translateX(-50%);
-        }
-
-        .route-arrow-badge {
-            position: relative;
-            z-index: 1;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-        }
-
-        .active-stop-block {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            min-width: 0;
-        }
-
-        .active-stop-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .active-stop-label {
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.45px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .stop-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .active-stop-label.pu {
-            color: #059669;
-        }
-
-        .active-stop-label.pu .stop-dot {
-            background: var(--success);
-            box-shadow: 0 0 0 2px var(--success-soft);
-        }
-
-        .active-stop-label.del {
-            color: var(--danger);
-        }
-
-        .active-stop-label.del .stop-dot {
-            background: var(--danger);
-            box-shadow: 0 0 0 2px var(--danger-soft);
-        }
-
-        [data-theme="dark"] .active-stop-label.pu {
-            color: #34d399;
-        }
-
-        [data-theme="dark"] .active-stop-label.del {
-            color: #f87171;
-        }
-
-        .stop-right-cluster {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .active-stop-time {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            font-weight: 700;
-            color: var(--text-main);
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 2px 7px;
-            border-radius: 5px;
-            white-space: nowrap;
-        }
-
-        .stop-copy-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-            border-radius: 5px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.14s ease;
-        }
-
-        .stop-copy-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: var(--primary-soft);
-        }
-
-        .stop-copy-btn.copied-flash {
-            border-color: var(--success);
-            color: var(--success);
-            background: var(--success-soft);
-        }
-
-        .active-stop-addr {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
-
-        .stop-facility-line {
-            font-family: 'Inter', sans-serif;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.35;
-            word-break: break-word;
-        }
-
-        .stop-street-lines {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            line-height: 1.4;
-            color: var(--text-muted);
-            white-space: pre-line;
-            word-break: break-word;
-        }
-
-        .reschedule-note-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            padding: 8px 11px;
-            border-radius: var(--radius-sm);
-            background: var(--amber-soft);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            color: #92400e;
-        }
-
-        [data-theme="dark"] .reschedule-note-box {
-            color: #fcd34d;
-        }
-
-        .active-specs-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .active-freight-chips {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .freight-chip {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .active-financials {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .fin-chip {
-            padding: 3px 8px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--surface-sub);
-            color: var(--text-main);
-        }
-
-        .fin-chip.rate {
-            background: var(--success-soft);
-            border-color: rgba(16, 185, 129, 0.28);
-            color: #059669;
-        }
-
-        .fin-chip.rpm {
-            background: var(--primary-soft);
-            border-color: rgba(37, 99, 235, 0.24);
-            color: var(--primary);
-        }
-
-        [data-theme="dark"] .fin-chip.rate {
-            color: #34d399;
-        }
-
+        /* Single-Row Action Footer */
         .active-card-actions {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
             gap: 8px;
             padding-top: 11px;
             border-top: 1px solid var(--border);
@@ -2504,165 +2366,186 @@
         .status-action-group {
             display: flex;
             align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
+            gap: 6px;
         }
 
-                .btn-status-complete,
+        .card-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-status-complete,
         .btn-status-active,
-        .btn-status-resched,
-        .btn-status-cancel {
+        .btn-status-resched {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 6px 12px;
+            height: 30px;
+            padding: 0 11px;
             font-size: 12px;
+            font-weight: 600;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            transition: all 0.15s ease;
+            white-space: nowrap;
+            transition: all 0.14s ease;
         }
 
         .btn-status-complete {
-            font-weight: 700;
             border: none;
             background: var(--success);
             color: #ffffff;
-            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.28);
         }
 
         .btn-status-complete:hover {
             background: #059669;
         }
 
+        .btn-status-complete.disabled-guard {
+            opacity: 0.45;
+        }
+
+        .btn-status-complete.disabled-guard:hover {
+            background: var(--success);
+            opacity: 0.65;
+        }
+
         .btn-status-active {
-            font-weight: 600;
-            border: 1px solid rgba(37, 99, 235, 0.35);
-            background: var(--primary-soft);
+            border: 1px solid var(--border);
+            background: var(--surface);
             color: var(--primary);
         }
 
         .btn-status-active:hover {
-            background: var(--primary);
-            color: #ffffff;
+            background: var(--primary-soft);
+            border-color: var(--primary);
         }
 
         .btn-status-resched {
-            font-weight: 600;
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            background: var(--amber-soft);
-            color: #b45309;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
         }
 
         .btn-status-resched:hover {
-            background: var(--amber);
-            color: #ffffff;
-        }
-
-        [data-theme="dark"] .btn-status-resched {
-            color: #fbbf24;
+            background: var(--amber-soft);
+            border-color: rgba(245, 158, 11, 0.5);
+            color: #b45309;
         }
 
         [data-theme="dark"] .btn-status-resched:hover {
-            color: #0f172a;
-        }
-
-        .btn-status-cancel {
-            font-weight: 600;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            background: var(--danger-soft);
-            color: var(--danger);
-        }
-
-                .btn-status-cancel:hover {
-            background: var(--danger);
-            color: #ffffff;
-        }
-
-        .btn-status-assign,
-        .btn-status-unassign,
-        .btn-status-reassign {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 6px 11px;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: all 0.15s ease;
-            white-space: nowrap;
+            color: #fbbf24;
         }
 
         .btn-status-assign {
-            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 32px;
+            padding: 0 14px;
+            font-size: 12px;
+            font-weight: 600;
             border: none;
+            border-radius: var(--radius-sm);
             background: #7c3aed;
             color: #ffffff;
-            padding: 7px 14px;
-            box-shadow: 0 1px 3px rgba(124, 58, 237, 0.28);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.14s ease;
         }
 
         .btn-status-assign:hover {
             background: #6d28d9;
         }
 
-        .btn-status-reassign {
-            border: 1px solid var(--border);
-            background: var(--surface);
+        .card-ghost-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+            padding: 0 9px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            white-space: nowrap;
+        }
+
+        .card-ghost-btn:hover {
+            background: var(--surface-hover);
             color: var(--text-main);
         }
 
-        .btn-status-reassign:hover {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-            color: var(--primary);
+        /* Overflow ⋯ Menu */
+        .card-menu-wrap {
+            position: relative;
         }
 
-        .btn-status-unassign {
-            border: 1px solid rgba(124, 58, 237, 0.38);
-            background: var(--purple-soft);
-            color: #6d28d9;
+        .card-menu-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.14s ease;
         }
 
-        .btn-status-unassign:hover {
-            background: #7c3aed;
-            color: #ffffff;
+        .card-menu-trigger:hover,
+        .card-menu-wrap.open .card-menu-trigger {
+            background: var(--surface-hover);
+            color: var(--text-main);
         }
 
-        [data-theme="dark"] .btn-status-unassign {
-            color: #c4b5fd;
+        .card-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 6px);
+            min-width: 165px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.2), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+            z-index: 60;
         }
 
-        [data-theme="dark"] .btn-status-unassign:hover {
-            background: #7c3aed;
-            color: #ffffff;
+        [data-theme="dark"] .card-dropdown {
+            box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.65);
         }
 
-        .btn-status-complete.disabled-guard {
-            opacity: 0.55;
-            box-shadow: none;
+        .card-menu-wrap.open .card-dropdown {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
-        .btn-status-complete.disabled-guard:hover {
-            background: var(--success);
-            opacity: 0.72;
-        }
-
-        @media (max-width: 740px) {
-            .active-route-divider {
-                padding: 4px 0;
+        @media (max-width: 520px) {
+            .active-card-top {
+                flex-wrap: wrap;
+                gap: 8px;
             }
-            .active-route-divider::before {
-                top: 50%;
-                bottom: auto;
-                left: 0;
-                right: 0;
-                width: 100%;
-                height: 1px;
-                transform: translateY(-50%);
+            .active-rate-box {
+                text-align: left;
+                display: flex;
+                align-items: baseline;
+                gap: 8px;
             }
-            .route-arrow-badge svg {
-                transform: rotate(90deg);
+            .route-stop-row {
+                grid-template-columns: 14px 1fr;
+            }
+            .route-stop-aside {
+                grid-column: 2;
+                padding-top: 2px;
             }
         }
 
@@ -7518,7 +7401,8 @@ RATE: $${rawRate || "0"}`;
             return;
         }
 
-        const copyMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+                const copyMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+        const moreDotsIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>`;
         const activeDriverOptionsHtml = sortDriversList(driversList)
             .filter(d => d.active !== false)
             .map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`)
@@ -7536,48 +7420,49 @@ RATE: $${rawRate || "0"}`;
             const ageText = isPending
                 ? (elapsedRaw === 'Just now' ? 'Just added' : `Sitting ${elapsedRaw.replace(' ago', '')}`)
                 : elapsedRaw;
-            const prevUnitHtml = (isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit))
-                ? `<span class="prev-driver-tag">Prev: ${escapeHtml(item.previousUnit)}</span>`
-                : '';
+
+            const metaParts = [];
+            if (item.broker) metaParts.push(`<span class="broker-pill">${escapeHtml(item.broker)}</span>`);
+            if (item.orderNum) {
+                metaParts.push(`<span class="meta-copy-link" onclick="copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #">ORD# ${escapeHtml(item.orderNum)} ${copyMiniIcon}</span>`);
+            }
+            if (item.puNum) {
+                metaParts.push(`<span class="meta-copy-link" onclick="copyChipText('${escapeJsArg(item.puNum)}', this)" title="Click to copy PU #">PU# ${escapeHtml(item.puNum)} ${copyMiniIcon}</span>`);
+            }
+            metaParts.push(`<span class="meta-age-text ${isPending ? 'pending-age' : ''}">${ageText}</span>`);
+            if (isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit)) {
+                metaParts.push(`<span>Prev: ${escapeHtml(item.previousUnit)}</span>`);
+            }
 
             const milesNum = parseNumber(item.miles);
             const rateNum = parseNumber(item.rate);
             const rpmText = (milesNum > 0 && rateNum > 0) ? `$${(rateNum / milesNum).toFixed(2)}/mi` : '';
 
-            const brokerHtml = item.broker
-                ? `<span class="broker-pill">${escapeHtml(item.broker)}</span>`
-                : '';
-            const orderHtml = item.orderNum
-                ? `<span class="ref-chip copyable" onclick="copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #">ORD# ${escapeHtml(item.orderNum)} ${copyMiniIcon}</span>`
-                : '';
-            const puHtml = item.puNum
-                ? `<span class="ref-chip copyable" onclick="copyChipText('${escapeJsArg(item.puNum)}', this)" title="Click to copy PU #">PU# ${escapeHtml(item.puNum)} ${copyMiniIcon}</span>`
-                : '';
-
-            const freightChips = [];
-            if (item.pcs) freightChips.push(`<span class="freight-chip">${escapeHtml(item.pcs)} PCS</span>`);
-            if (item.weight) freightChips.push(`<span class="freight-chip">${escapeHtml(item.weight)} LBS</span>`);
+            const specParts = [];
+            if (item.pcs) specParts.push(`${escapeHtml(item.pcs)} PCS`);
+            if (item.weight) specParts.push(`${escapeHtml(item.weight)} LBS`);
             if (item.sameDimsWeight === false && item.dims) {
-                freightChips.push(`<span class="freight-chip" title="${escapeHtml(item.dims)}">Mixed Dims</span>`);
+                specParts.push(`<span title="${escapeHtml(item.dims)}">Mixed Dims</span>`);
             } else if (item.dims) {
-                freightChips.push(`<span class="freight-chip">${escapeHtml(item.dims)}</span>`);
+                specParts.push(`${escapeHtml(item.dims)}`);
             }
+            if (milesNum > 0) specParts.push(`${milesNum.toLocaleString('en-US')} mi`);
 
             const reschedNoteHtml = ((isResched || isPending) && item.rescheduleNote)
                 ? `<div class="reschedule-note-box">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                        <span><strong>Note:</strong> ${escapeHtml(item.rescheduleNote)}</span>
+                        <span>${escapeHtml(item.rescheduleNote)}</span>
                    </div>`
                 : '';
 
             const quickAssignBarHtml = isPending
                 ? `<div class="assign-driver-bar">
                         <select id="quickAssign_${escapeHtml(item.id)}" aria-label="Select driver to assign">
-                            <option value="">-- Choose driver to assign --</option>
+                            <option value="">Choose driver to assign...</option>
                             ${activeDriverOptionsHtml}
                         </select>
                         <button type="button" class="btn-status-assign" onclick="quickAssignDriverFromCard('${escapeJsArg(item.id)}')">
-                            Assign &amp; Dispatch
+                            Assign
                         </button>
                    </div>`
                 : '';
@@ -7585,7 +7470,7 @@ RATE: $${rawRate || "0"}`;
             return `
                 <div class="active-load-card ${cardClass}">
                     <div class="active-card-top">
-                        <div>
+                        <div class="active-header-left">
                             <div class="active-unit-title">
                                 <span>${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</span>
                                 <span class="load-status-pill ${pillClass}">
@@ -7593,60 +7478,45 @@ RATE: $${rawRate || "0"}`;
                                     ${pillLabel}
                                 </span>
                             </div>
-                            <div class="active-dispatch-sub" style="flex-wrap:wrap;">
-                                <span>${isPending ? 'Added' : 'Dispatched'} ${formatShortDate(item.timestamp)}</span>
-                                <span class="active-age-tag ${isPending ? 'pending-age' : ''}">${ageText}</span>
-                                ${prevUnitHtml}
+                            <div class="active-meta-line">
+                                ${metaParts.join('<span class="meta-dot">·</span>')}
                             </div>
                         </div>
-                        <div class="active-meta-row">
-                            ${brokerHtml}
-                            ${orderHtml}
-                            ${puHtml}
+                        <div class="active-rate-box">
+                            <div class="active-rate-value ${rateNum > 0 ? '' : 'is-zero'}">${formatCurrency(rateNum)}</div>
+                            ${rpmText ? `<div class="active-rpm-sub">${rpmText}</div>` : ''}
                         </div>
                     </div>
 
-                    <div class="active-route-grid">
-                        <div class="active-stop-block">
-                            <div class="active-stop-header">
-                                <span class="active-stop-label pu"><span class="stop-dot"></span>Pick Up</span>
-                                <div class="stop-right-cluster">
-                                    <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
-                                    ${item.puAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Copy Pick Up address">${copyMiniIcon}</button>` : ''}
-                                </div>
+                    <div class="active-route-timeline">
+                        <div class="route-stop-row">
+                            <div class="route-marker-col" aria-hidden="true">
+                                <span class="stop-dot pu"></span>
+                                <span class="route-connector-line"></span>
                             </div>
-                            <div class="active-stop-addr">${formatStructuredStopHtml(item.puAddr)}</div>
+                            <div class="route-stop-main">${formatStructuredStopHtml(item.puAddr)}</div>
+                            <div class="route-stop-aside">
+                                <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
+                                ${item.puAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Copy Pick Up address">${copyMiniIcon}</button>` : ''}
+                            </div>
                         </div>
 
-                        <div class="active-route-divider" aria-hidden="true">
-                            <span class="route-arrow-badge">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                            </span>
-                        </div>
-
-                        <div class="active-stop-block">
-                            <div class="active-stop-header">
-                                <span class="active-stop-label del"><span class="stop-dot"></span>Delivery</span>
-                                <div class="stop-right-cluster">
-                                    <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
-                                    ${item.delAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Copy Delivery address">${copyMiniIcon}</button>` : ''}
-                                </div>
+                        <div class="route-stop-row">
+                            <div class="route-marker-col" aria-hidden="true">
+                                <span class="stop-dot del"></span>
                             </div>
-                            <div class="active-stop-addr">${formatStructuredStopHtml(item.delAddr)}</div>
+                            <div class="route-stop-main">${formatStructuredStopHtml(item.delAddr)}</div>
+                            <div class="route-stop-aside">
+                                <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
+                                ${item.delAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Copy Delivery address">${copyMiniIcon}</button>` : ''}
+                            </div>
                         </div>
                     </div>
 
                     ${reschedNoteHtml}
 
-                    <div class="active-specs-bar">
-                        <div class="active-freight-chips">
-                            ${freightChips.length ? freightChips.join('') : '<span class="freight-chip">Standard Freight</span>'}
-                        </div>
-                        <div class="active-financials">
-                            <span class="fin-chip">${milesNum.toLocaleString('en-US')} mi</span>
-                            <span class="fin-chip rate">${formatCurrency(rateNum)}</span>
-                            ${rpmText ? `<span class="fin-chip rpm">${rpmText}</span>` : ''}
-                        </div>
+                    <div class="active-specs-line">
+                        ${specParts.length ? specParts.join('<span class="meta-dot">·</span>') : 'Standard Freight'}
                     </div>
 
                     ${quickAssignBarHtml}
@@ -7657,28 +7527,26 @@ RATE: $${rawRate || "0"}`;
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 Complete
                             </button>
-                            ${isResched ? `<button type="button" class="btn-status-active" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                Make Active
-                            </button>` : `<button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                Reschedule
-                            </button>`}
-                            ${isPending ? '' : `
-                            <button type="button" class="btn-status-reassign" onclick="openAssignDriverModal('${escapeJsArg(item.id)}', false)" title="Swap directly to another driver">
-                                Reassign
-                            </button>
-                            <button type="button" class="btn-status-unassign" onclick="unassignDriverFromLoad('${escapeJsArg(item.id)}')" title="Remove driver and move load back to Pending without deleting">
-                                Unassign
-                            </button>`}
-                            <button type="button" class="btn-status-cancel" onclick="openCancelLoadModal('${escapeJsArg(item.id)}')">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                Cancel
-                            </button>
+                            ${isResched
+                                ? `<button type="button" class="btn-status-active" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">Make Active</button>`
+                                : `<button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">Reschedule</button>`}
                         </div>
-                        <div class="row-actions">
-                            <button type="button" class="mini-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy full driver dispatch text">Copy</button>
-                            <button type="button" class="mini-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details">Edit</button>
+
+                        <div class="card-right-actions">
+                            <button type="button" class="card-ghost-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy full driver dispatch text">Copy</button>
+                            <button type="button" class="card-ghost-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details">Edit</button>
+                            <div class="card-menu-wrap">
+                                <button type="button" class="card-menu-trigger" onclick="toggleCardMenu(event, this)" aria-label="More load actions" aria-haspopup="menu">
+                                    ${moreDotsIcon}
+                                </button>
+                                <div class="card-dropdown" role="menu">
+                                    ${isPending ? '' : `
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); openAssignDriverModal('${escapeJsArg(item.id)}', false);" role="menuitem">Reassign Driver</button>
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); unassignDriverFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Unassign Driver</button>
+                                    <div class="menu-divider"></div>`}
+                                    <button type="button" class="menu-item danger" onclick="closeAllCardMenus(); openCancelLoadModal('${escapeJsArg(item.id)}');" role="menuitem">Cancel Load</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -8958,10 +8826,29 @@ RATE: $${rawRate || "0"}`;
         }
     });
 
+        function closeAllCardMenus() {
+        document.querySelectorAll('.card-menu-wrap.open').forEach(el => el.classList.remove('open'));
+    }
+
+    function toggleCardMenu(e, btn) {
+        if (e) e.stopPropagation();
+        const wrap = btn.closest('.card-menu-wrap');
+        if (!wrap) return;
+        const willOpen = !wrap.classList.contains('open');
+        closeAllCardMenus();
+        if (willOpen) wrap.classList.add('open');
+    }
+
+    window.closeAllCardMenus = closeAllCardMenus;
+    window.toggleCardMenu = toggleCardMenu;
+
     document.addEventListener('click', (e) => {
         const wrap = document.getElementById('accountMenuWrap');
         if (wrap && wrap.classList.contains('open') && !wrap.contains(e.target)) {
             closeAccountMenu();
+        }
+        if (!e.target.closest('.card-menu-wrap')) {
+            closeAllCardMenus();
         }
     });
 
