@@ -3542,9 +3542,312 @@
                 justify-content: center;
             }
 
-            .toolbar-actions .btn-sm {
+                        .toolbar-actions .btn-sm {
                 flex: 1;
                 justify-content: center;
+            }
+        }
+
+        /* ================= DRIVERS TMS & COMPLIANCE STYLES ================= */
+        .tab-count.alert-danger {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .tab-count.alert-amber {
+            background: var(--amber);
+            color: #0f172a;
+        }
+
+        .compliance-alert-banner {
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            background: var(--danger-soft);
+            color: #991b1b;
+        }
+
+        .compliance-alert-banner.is-warn {
+            border-color: rgba(245, 158, 11, 0.42);
+            background: var(--amber-soft);
+            color: #92400e;
+        }
+
+        [data-theme="dark"] .compliance-alert-banner {
+            color: #fca5a5;
+        }
+
+        [data-theme="dark"] .compliance-alert-banner.is-warn {
+            color: #fcd34d;
+        }
+
+        .drivers-roster-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .driver-record-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--success);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px 14px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.16s ease, box-shadow 0.18s ease;
+        }
+
+        .driver-record-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+
+        .driver-record-card.is-warn {
+            border-left-color: var(--amber);
+        }
+
+        .driver-record-card.is-expired {
+            border-left-color: var(--danger);
+        }
+
+        .driver-record-card.is-inactive {
+            border-left-color: var(--border-strong);
+            opacity: 0.78;
+        }
+
+        .driver-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .driver-card-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .driver-card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+        }
+
+        .driver-doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .driver-doc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 11px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            font-size: 12.5px;
+        }
+
+        .driver-doc-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .driver-doc-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .driver-doc-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .driver-doc-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .doc-status-pill {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.25px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .doc-status-pill.ok {
+            background: var(--success-soft);
+            color: #059669;
+        }
+
+        .doc-status-pill.warn {
+            background: var(--amber-soft);
+            color: #b45309;
+        }
+
+        .doc-status-pill.expired {
+            background: var(--danger-soft);
+            color: #dc2626;
+        }
+
+        .doc-status-pill.missing {
+            background: var(--border);
+            color: var(--text-muted);
+        }
+
+        [data-theme="dark"] .doc-status-pill.ok { color: #34d399; }
+        [data-theme="dark"] .doc-status-pill.warn { color: #fbbf24; }
+        [data-theme="dark"] .doc-status-pill.expired { color: #f87171; }
+
+        .driver-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .driver-thumb-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .driver-thumb-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .driver-thumb-chip:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        /* Driver Profile Modal Sections */
+        .profile-section-box {
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .profile-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .doc-upload-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .doc-upload-slot {
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-align: center;
+            min-height: 112px;
+        }
+
+        .doc-upload-slot img {
+            max-width: 100%;
+            max-height: 92px;
+            border-radius: 4px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .doc-upload-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .doc-upload-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .doc-preview-img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: var(--radius-sm);
+            display: block;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1100px) {
+            .drivers-roster-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 740px) {
+            .doc-upload-grid {
+                grid-template-columns: 1fr;
+            }
+            .driver-doc-row {
+                flex-wrap: wrap;
             }
         }
     </style>
@@ -3720,6 +4023,151 @@
 
             <div class="confirm-actions" style="margin-top: 16px;">
                 <button type="button" class="btn-confirm-cancel" onclick="closeManageDriversModal()">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== DRIVER PROFILE & COMPLIANCE DOCS MODAL ==================== -->
+<div id="driverProfileModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeDriverProfileModal()">
+    <div class="modal-card" style="max-width: 660px; max-height: calc(100dvh - 32px); display: flex; flex-direction: column;">
+        <div class="modal-header">
+            <div id="driverProfileModalTitle" class="modal-title">Driver Profile &amp; Compliance Documents</div>
+            <button type="button" class="modal-close" onclick="closeDriverProfileModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" style="overflow-y: auto;">
+            <form id="driverProfileForm" onsubmit="handleSaveDriverProfile(event)" autocomplete="off">
+                <div class="profile-section-box">
+                    <div class="profile-section-title">
+                        <span>Basic Driver Information</span>
+                        <label class="multi-piece-check-label" style="font-size:11.5px;">
+                            <input type="checkbox" id="dpActiveCheck" checked>
+                            <span>Active Driver</span>
+                        </label>
+                    </div>
+                    <div class="grid-2" style="margin-bottom:10px;">
+                        <div class="field">
+                            <label for="dpUnit">Unit #</label>
+                            <input type="text" id="dpUnit" placeholder="e.g. 348" required>
+                        </div>
+                        <div class="field">
+                            <label for="dpName">Driver / Fleet Name</label>
+                            <input type="text" id="dpName" placeholder="e.g. NEBOJSA" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="dpPhone">Phone Number</label>
+                            <input type="tel" id="dpPhone" placeholder="e.g. (336) 555-0192">
+                        </div>
+                        <div class="field">
+                            <label for="dpEmail">Email (Optional)</label>
+                            <input type="email" id="dpEmail" placeholder="driver@example.com">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRIVER'S LICENSE / CDL -->
+                <div class="profile-section-box">
+                    <div class="profile-section-title">
+                        <span>Driver's License / CDL</span>
+                        <span id="dpLicenseStatusBadge" class="doc-status-pill missing">Not Set</span>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="dpLicenseNum">License #</label>
+                            <input type="text" id="dpLicenseNum" placeholder="e.g. 000012345678">
+                        </div>
+                        <div class="field">
+                            <label for="dpLicenseState">State</label>
+                            <input type="text" id="dpLicenseState" maxlength="2" placeholder="NC" oninput="this.value = this.value.toUpperCase()">
+                        </div>
+                        <div class="field">
+                            <label for="dpLicenseExp">Expiration Date</label>
+                            <input type="date" id="dpLicenseExp" onchange="updateProfileModalBadges()">
+                        </div>
+                    </div>
+                    <div class="doc-upload-grid">
+                        <div id="slot_licenseFront" class="doc-upload-slot"></div>
+                        <div id="slot_licenseBack" class="doc-upload-slot"></div>
+                    </div>
+                </div>
+
+                <!-- TWIC CARD -->
+                <div class="profile-section-box">
+                    <div class="profile-section-title">
+                        <span>TWIC Card</span>
+                        <span id="dpTwicStatusBadge" class="doc-status-pill missing">Not Set</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="dpTwicNum">TWIC Card #</label>
+                            <input type="text" id="dpTwicNum" placeholder="e.g. 12345678">
+                        </div>
+                        <div class="field">
+                            <label for="dpTwicExp">Expiration Date</label>
+                            <input type="date" id="dpTwicExp" onchange="updateProfileModalBadges()">
+                        </div>
+                    </div>
+                    <div class="doc-upload-grid">
+                        <div id="slot_twicFront" class="doc-upload-slot"></div>
+                        <div id="slot_twicBack" class="doc-upload-slot"></div>
+                    </div>
+                </div>
+
+                <!-- DRIVER INSURANCE -->
+                <div class="profile-section-box">
+                    <div class="profile-section-title">
+                        <span>Driver Insurance</span>
+                        <span id="dpInsuranceStatusBadge" class="doc-status-pill missing">Not Set</span>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="dpInsProvider">Insurance Provider</label>
+                            <input type="text" id="dpInsProvider" placeholder="e.g. Progressive">
+                        </div>
+                        <div class="field">
+                            <label for="dpInsPolicy">Policy #</label>
+                            <input type="text" id="dpInsPolicy" placeholder="e.g. POL-994821">
+                        </div>
+                        <div class="field">
+                            <label for="dpInsExp">Expiration Date</label>
+                            <input type="date" id="dpInsExp" onchange="updateProfileModalBadges()">
+                        </div>
+                    </div>
+                    <div class="doc-upload-grid" style="grid-template-columns: 1fr;">
+                        <div id="slot_insuranceDoc" class="doc-upload-slot"></div>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-bottom: 14px;">
+                    <label for="dpNotes">Internal Notes (Optional)</label>
+                    <textarea id="dpNotes" style="min-height:60px; font-family:'Inter', sans-serif;" placeholder="Equipment type, endorsements, restrictions, or reminders..."></textarea>
+                </div>
+
+                <div id="driverProfileFeedback" class="auth-error" style="margin-bottom: 12px;"></div>
+
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeDriverProfileModal()">Cancel</button>
+                    <button type="submit" id="saveDriverProfileBtn" class="auth-submit-btn" style="width:auto; padding:9px 18px; font-size:13px;">Save Driver Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== FULL-SIZE DOCUMENT PREVIEW MODAL ==================== -->
+<div id="docPreviewModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeDocPreview()" style="z-index: 1250;">
+    <div class="modal-card" style="max-width: 780px;">
+        <div class="modal-header">
+            <div id="docPreviewTitle" class="modal-title">Document Preview</div>
+            <button type="button" class="modal-close" onclick="closeDocPreview()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" style="text-align:center;">
+            <img id="docPreviewImg" class="doc-preview-img" src="" alt="Driver Document">
+            <div class="confirm-actions" style="margin-top: 14px; justify-content: space-between;">
+                <a id="docPreviewDownloadLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm primary-tint" style="text-decoration:none;">Open Full File ↗</a>
+                <button type="button" class="btn-confirm-cancel" onclick="closeDocPreview()">Close</button>
             </div>
         </div>
     </div>
@@ -3924,10 +4372,15 @@
             Active Loads
             <span id="activeLoadsTabBadge" class="tab-count">0</span>
         </button>
-        <button type="button" id="tabHistory" class="nav-tab" onclick="switchTab('history')">
+                <button type="button" id="tabHistory" class="nav-tab" onclick="switchTab('history')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             Driver History
             <span id="historyTabBadge" class="tab-count">0</span>
+        </button>
+        <button type="button" id="tabDrivers" class="nav-tab" onclick="switchTab('drivers')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2.2"></circle><path d="M5.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4"></path><line x1="14.5" y1="9.5" x2="18.5" y2="9.5"></line><line x1="14.5" y1="13.5" x2="18.5" y2="13.5"></line></svg>
+            Drivers
+            <span id="driversTabBadge" class="tab-count">0</span>
         </button>
         <button type="button" id="tabLogiStrip" class="nav-tab" onclick="switchTab('logistrip')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
@@ -4429,7 +4882,56 @@
 
     </div>
 
-        <!-- ==================== VIEW 3: LOGISTRIP v3.1 ==================== -->
+            <!-- ==================== VIEW: DRIVERS & COMPLIANCE (TMS) ==================== -->
+    <div id="viewDrivers" class="view-panel">
+        <div id="driversComplianceAlertBanner" class="compliance-alert-banner"></div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Active Drivers</div>
+                <div id="drvKpiActive" class="kpi-value blue">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">All Docs Current</div>
+                <div id="drvKpiCompliant" class="kpi-value green">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Expiring Soon</div>
+                <div id="drvKpiExpiring" class="kpi-value" style="color:var(--amber);">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Expired / Missing</div>
+                <div id="drvKpiAttention" class="kpi-value" style="color:var(--danger);">0</div>
+            </div>
+        </div>
+
+        <div class="active-loads-toolbar">
+            <div class="active-loads-filters">
+                <select id="driversViewFilter" onchange="renderDriversView()" title="Filter Drivers by Compliance Status">
+                    <option value="ALL">All Active Drivers</option>
+                    <option value="expired">Expired Documents</option>
+                    <option value="warn">Expiring Soon</option>
+                    <option value="missing">Missing Expiration Dates</option>
+                    <option value="ok">Fully Compliant</option>
+                    <option value="inactive">Inactive Drivers</option>
+                    <option value="EVERYONE">All (Active &amp; Inactive)</option>
+                </select>
+                <select id="complianceWindowSelect" onchange="setComplianceThresholdDays(this.value)" title="Alert me before expiration">
+                    <option value="30">Alert: 30 days before</option>
+                    <option value="60">Alert: 60 days before</option>
+                    <option value="90">Alert: 90 days before</option>
+                </select>
+                <input type="search" id="driversViewSearch" placeholder="Search unit, name, license, or policy #..." oninput="renderDriversView()">
+            </div>
+            <button type="button" class="btn-sm primary-tint" onclick="openDriverProfileModal(null)">
+                + Add Driver Record
+            </button>
+        </div>
+
+        <div id="driversRosterGrid" class="drivers-roster-grid"></div>
+    </div>
+
+    <!-- ==================== VIEW 3: LOGISTRIP v3.1 ==================== -->
     <div id="viewLogiStrip" class="view-panel">
         <div class="logistrip-wrapper">
             <div id="lsCard" class="ls-card">
@@ -4498,7 +5000,7 @@
         onSnapshot,
         query,
         orderBy,
-        writeBatch
+                writeBatch
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -4945,6 +5447,8 @@
         closeRescheduleModal();
         closeCancelLoadModal();
         closeAssignDriverModal();
+        closeDriverProfileModal();
+        closeDocPreview();
         closeConfirmModal();
         if (unsubscribeDispatches) {
             unsubscribeDispatches();
@@ -5521,6 +6025,10 @@
             if (document.getElementById('viewActiveLoads').classList.contains('active')) {
                 renderActiveLoads();
             }
+                        updateDriversComplianceBadge();
+            if (document.getElementById('viewDrivers')?.classList.contains('active')) {
+                renderDriversView();
+            }
             if (document.getElementById('viewHistory').classList.contains('active')) {
                 renderHistory();
             }
@@ -5576,7 +6084,8 @@
                         <span>${escapeHtml(d.label)}</span>
                         <span class="status-badge ${isActive ? 'active' : 'inactive'}">${isActive ? 'Active' : 'Inactive'}</span>
                     </div>
-                    <div class="row-actions">
+                                        <div class="row-actions">
+                        <button type="button" class="mini-btn" onclick="closeManageDriversModal(); openDriverProfileModal('${escapeJsArg(d.id)}');">Docs</button>
                         <button type="button" class="mini-btn toggle-status" onclick="toggleDriverActiveStatus('${escapeJsArg(d.id)}')">
                             ${isActive ? 'Set Inactive' : 'Set Active'}
                         </button>
@@ -5710,6 +6219,614 @@
             confirmLabel: 'Remove Driver',
             onConfirm: () => performRemoveDriverEntry(id)
         });
+    }
+
+        /* ================= DRIVERS TMS, DOCS & EXPIRATION ALERTS ================= */
+    const COMPLIANCE_WINDOW_KEY = 'ctdd_compliance_window_days';
+        const DOC_SLOTS = [
+        { key: 'licenseFront', label: 'License Front', accept: 'image/*' },
+        { key: 'licenseBack', label: 'License Back', accept: 'image/*' },
+        { key: 'twicFront', label: 'TWIC Front', accept: 'image/*' },
+        { key: 'twicBack', label: 'TWIC Back', accept: 'image/*' },
+        { key: 'insuranceDoc', label: 'Insurance Card / COI (Photo)', accept: 'image/*' }
+    ];
+
+    let editingDriverProfileId = null;
+    let driverProfileDocsState = {};
+    const driverDocCache = new Map();
+
+    function getComplianceThresholdDays() {
+        const stored = parseInt(localStorage.getItem(COMPLIANCE_WINDOW_KEY) || '30', 10);
+        return [30, 60, 90].includes(stored) ? stored : 30;
+    }
+
+    function setComplianceThresholdDays(val) {
+        const days = [30, 60, 90].includes(parseInt(val, 10)) ? parseInt(val, 10) : 30;
+        localStorage.setItem(COMPLIANCE_WINDOW_KEY, String(days));
+        updateDriversComplianceBadge();
+        if (document.getElementById('viewDrivers')?.classList.contains('active')) {
+            renderDriversView();
+        }
+    }
+
+    function parseIsoDateLocal(dateStr) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || '').trim());
+        if (!m) return null;
+        return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+    }
+
+    function getDocExpiryState(dateStr, thresholdDays = getComplianceThresholdDays()) {
+        const expDate = parseIsoDateLocal(dateStr);
+        if (!expDate) {
+            return { status: 'missing', daysLeft: null, label: 'No Date' };
+        }
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((expDate.getTime() - today.getTime()) / 86400000);
+
+        if (diffDays < 0) {
+            const ago = Math.abs(diffDays);
+            return { status: 'expired', daysLeft: diffDays, label: `Expired ${ago}d ago` };
+        }
+        if (diffDays === 0) {
+            return { status: 'expired', daysLeft: 0, label: 'Expires Today' };
+        }
+        if (diffDays <= thresholdDays) {
+            return { status: 'warn', daysLeft: diffDays, label: `${diffDays}d left` };
+        }
+        return { status: 'ok', daysLeft: diffDays, label: 'Current' };
+    }
+
+    function getDriverComplianceSummary(driver, thresholdDays = getComplianceThresholdDays()) {
+        const lic = getDocExpiryState(driver?.licenseExp, thresholdDays);
+        const twic = getDocExpiryState(driver?.twicExp, thresholdDays);
+        const ins = getDocExpiryState(driver?.insuranceExp, thresholdDays);
+
+        const checks = [
+            { name: 'License', ...lic },
+            { name: 'TWIC', ...twic },
+            { name: 'Insurance', ...ins }
+        ];
+
+        const expiredDocs = checks.filter(c => c.status === 'expired');
+        const warnDocs = checks.filter(c => c.status === 'warn');
+        const missingDocs = checks.filter(c => c.status === 'missing');
+
+        let overall = 'ok';
+        if (expiredDocs.length > 0) overall = 'expired';
+        else if (warnDocs.length > 0) overall = 'warn';
+        else if (missingDocs.length > 0) overall = 'missing';
+
+        return { lic, twic, ins, expiredDocs, warnDocs, missingDocs, overall };
+    }
+
+    function updateDriversComplianceBadge() {
+        const badge = document.getElementById('driversTabBadge');
+        if (!badge) return;
+
+        const threshold = getComplianceThresholdDays();
+        const activeDrivers = driversList.filter(d => d.active !== false);
+        let expiredCount = 0;
+        let warnCount = 0;
+
+        activeDrivers.forEach(d => {
+            const sum = getDriverComplianceSummary(d, threshold);
+            if (sum.expiredDocs.length > 0) expiredCount++;
+            else if (sum.warnDocs.length > 0) warnCount++;
+        });
+
+        badge.classList.remove('alert-danger', 'alert-amber');
+        if (expiredCount > 0) {
+            badge.textContent = `${expiredCount}!`;
+            badge.classList.add('alert-danger');
+            badge.title = `${expiredCount} active driver(s) have expired documents`;
+        } else if (warnCount > 0) {
+            badge.textContent = `${warnCount}`;
+            badge.classList.add('alert-amber');
+            badge.title = `${warnCount} active driver(s) have documents expiring within ${threshold} days`;
+        } else {
+            badge.textContent = String(activeDrivers.length);
+            badge.title = `${activeDrivers.length} active driver(s)`;
+        }
+    }
+
+    function formatDisplayIsoDate(dateStr) {
+        const d = parseIsoDateLocal(dateStr);
+        if (!d) return '—';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function renderDriversView() {
+        const gridEl = document.getElementById('driversRosterGrid');
+        const bannerEl = document.getElementById('driversComplianceAlertBanner');
+        const winSel = document.getElementById('complianceWindowSelect');
+        if (!gridEl) return;
+
+        const threshold = getComplianceThresholdDays();
+        if (winSel) winSel.value = String(threshold);
+
+        const activeDrivers = sortDriversList(driversList).filter(d => d.active !== false);
+        let compliantCount = 0;
+        let expiringCount = 0;
+        let attentionCount = 0;
+        const alertLines = [];
+
+        activeDrivers.forEach(d => {
+            const sum = getDriverComplianceSummary(d, threshold);
+            if (sum.overall === 'ok') compliantCount++;
+            else if (sum.overall === 'warn') expiringCount++;
+            else attentionCount++;
+
+            sum.expiredDocs.forEach(docItem => {
+                alertLines.push(`<strong>${escapeHtml(d.label)}</strong>: ${docItem.name} (${docItem.label})`);
+            });
+            sum.warnDocs.forEach(docItem => {
+                alertLines.push(`${escapeHtml(d.label)}: ${docItem.name} (${docItem.label})`);
+            });
+        });
+
+        document.getElementById('drvKpiActive').textContent = activeDrivers.length;
+        document.getElementById('drvKpiCompliant').textContent = compliantCount;
+        document.getElementById('drvKpiExpiring').textContent = expiringCount;
+        document.getElementById('drvKpiAttention').textContent = attentionCount;
+
+        const hasExpired = activeDrivers.some(d => getDriverComplianceSummary(d, threshold).expiredDocs.length > 0);
+        if (alertLines.length > 0) {
+            bannerEl.classList.toggle('is-warn', !hasExpired);
+            bannerEl.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <div><strong>${hasExpired ? 'Compliance Action Needed' : 'Upcoming Expirations'} (within ${threshold} days):</strong> ${alertLines.slice(0, 6).join(' · ')}${alertLines.length > 6 ? ` · +${alertLines.length - 6} more` : ''}</div>
+            `;
+            bannerEl.style.display = 'flex';
+        } else {
+            bannerEl.style.display = 'none';
+        }
+
+        const filterMode = document.getElementById('driversViewFilter')?.value || 'ALL';
+        const q = (document.getElementById('driversViewSearch')?.value || '').trim().toUpperCase();
+
+        const filtered = sortDriversList(driversList).filter(d => {
+            const isActive = d.active !== false;
+            const sum = getDriverComplianceSummary(d, threshold);
+
+            if (filterMode === 'ALL' && !isActive) return false;
+            if (filterMode === 'inactive' && isActive) return false;
+            if (filterMode === 'expired' && (!isActive || sum.expiredDocs.length === 0)) return false;
+            if (filterMode === 'warn' && (!isActive || sum.warnDocs.length === 0)) return false;
+            if (filterMode === 'missing' && (!isActive || sum.missingDocs.length === 0)) return false;
+            if (filterMode === 'ok' && (!isActive || sum.overall !== 'ok')) return false;
+
+            if (q) {
+                const hay = `${d.label || ''} ${d.phone || ''} ${d.licenseNum || ''} ${d.twicNum || ''} ${d.insuranceProvider || ''} ${d.insurancePolicy || ''}`.toUpperCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        updateDriversComplianceBadge();
+
+        if (filtered.length === 0) {
+            gridEl.innerHTML = `
+                <div class="form-section" style="grid-column: 1 / -1; margin-bottom: 0;">
+                    <div class="empty-state">
+                        <strong>No drivers match this filter</strong>
+                        Click "+ Add Driver Record" or switch your filter above to manage licenses, TWIC cards, and insurance.
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        gridEl.innerHTML = filtered.map(d => {
+            const isActive = d.active !== false;
+            const sum = getDriverComplianceSummary(d, threshold);
+            const cardClass = !isActive
+                ? 'is-inactive'
+                : (sum.expiredDocs.length > 0 ? 'is-expired' : (sum.warnDocs.length > 0 ? 'is-warn' : ''));
+
+                        const docMeta = d.docMeta || {};
+            const thumbButtons = DOC_SLOTS.filter(s => docMeta[s.key]?.hasFile).map(s => {
+                return `<button type="button" class="driver-thumb-chip" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${s.key}', '${escapeJsArg(d.label + ' · ' + s.label)}')">${escapeHtml(s.label.replace(' Card / COI (Photo)', ''))}</button>`;
+            }).join('');
+
+            const metaParts = [];
+            if (d.phone) metaParts.push(escapeHtml(d.phone));
+            if (d.email) metaParts.push(escapeHtml(d.email));
+
+            return `
+                <div class="driver-record-card ${cardClass}">
+                    <div class="driver-card-header">
+                        <div>
+                            <div class="driver-card-title">
+                                <span>${escapeHtml(d.label)}</span>
+                                <span class="status-badge ${isActive ? 'active' : 'inactive'}">${isActive ? 'Active' : 'Inactive'}</span>
+                            </div>
+                            ${metaParts.length ? `<div class="driver-card-sub">${metaParts.join(' · ')}</div>` : ''}
+                        </div>
+                        <button type="button" class="btn-sm primary-tint" onclick="openDriverProfileModal('${escapeJsArg(d.id)}')">Edit / Docs</button>
+                    </div>
+
+                    <div class="driver-doc-list">
+                        <div class="driver-doc-row">
+                            <div class="driver-doc-info">
+                                <span class="driver-doc-name">Driver's License ${d.licenseState ? `(${escapeHtml(d.licenseState)})` : ''}</span>
+                                <span class="driver-doc-meta">${d.licenseNum ? '#' + escapeHtml(d.licenseNum) + ' · ' : ''}Exp: ${formatDisplayIsoDate(d.licenseExp)}</span>
+                            </div>
+                            <div class="driver-doc-right">
+                                <span class="doc-status-pill ${sum.lic.status}">${escapeHtml(sum.lic.label)}</span>
+                            </div>
+                        </div>
+                        <div class="driver-doc-row">
+                            <div class="driver-doc-info">
+                                <span class="driver-doc-name">TWIC Card</span>
+                                <span class="driver-doc-meta">${d.twicNum ? '#' + escapeHtml(d.twicNum) + ' · ' : ''}Exp: ${formatDisplayIsoDate(d.twicExp)}</span>
+                            </div>
+                            <div class="driver-doc-right">
+                                <span class="doc-status-pill ${sum.twic.status}">${escapeHtml(sum.twic.label)}</span>
+                            </div>
+                        </div>
+                        <div class="driver-doc-row">
+                            <div class="driver-doc-info">
+                                <span class="driver-doc-name">Insurance ${d.insuranceProvider ? `(${escapeHtml(d.insuranceProvider)})` : ''}</span>
+                                <span class="driver-doc-meta">${d.insurancePolicy ? '#' + escapeHtml(d.insurancePolicy) + ' · ' : ''}Exp: ${formatDisplayIsoDate(d.insuranceExp)}</span>
+                            </div>
+                            <div class="driver-doc-right">
+                                <span class="doc-status-pill ${sum.ins.status}">${escapeHtml(sum.ins.label)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="driver-card-footer">
+                        <div class="driver-thumb-strip">
+                            ${thumbButtons || '<span style="font-size:11.5px; color:var(--text-muted);">No images uploaded yet</span>'}
+                        </div>
+                        <div class="row-actions">
+                            <button type="button" class="mini-btn toggle-status" onclick="toggleDriverActiveStatus('${escapeJsArg(d.id)}')">${isActive ? 'Set Inactive' : 'Set Active'}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateProfileModalBadges() {
+        const threshold = getComplianceThresholdDays();
+        const map = [
+            { input: 'dpLicenseExp', badge: 'dpLicenseStatusBadge' },
+            { input: 'dpTwicExp', badge: 'dpTwicStatusBadge' },
+            { input: 'dpInsExp', badge: 'dpInsuranceStatusBadge' }
+        ];
+        map.forEach(({ input, badge }) => {
+            const val = document.getElementById(input)?.value || '';
+            const state = getDocExpiryState(val, threshold);
+            const el = document.getElementById(badge);
+            if (!el) return;
+            el.className = `doc-status-pill ${state.status}`;
+            el.textContent = state.label;
+        });
+    }
+
+        function renderDocUploadSlots() {
+        DOC_SLOTS.forEach(slot => {
+            const el = document.getElementById(`slot_${slot.key}`);
+            if (!el) return;
+            const info = driverProfileDocsState[slot.key];
+
+            if (info && info.dataUrl && !info.isDeleted) {
+                el.innerHTML = `
+                    <div class="doc-upload-label">${escapeHtml(slot.label)}</div>
+                    <img src="${escapeHtml(info.dataUrl)}" alt="${escapeHtml(slot.label)}" onclick="openDocPreview('${escapeJsArg(info.dataUrl)}', '${escapeJsArg(slot.label)}')">
+                    <div class="doc-upload-actions">
+                        <label class="mini-btn" style="margin:0; cursor:pointer;">Replace<input type="file" accept="${slot.accept}" style="display:none;" onchange="handleDriverDocFileSelect('${slot.key}', this)"></label>
+                        <button type="button" class="mini-btn del" onclick="removeDriverDocFile('${slot.key}')">Remove</button>
+                    </div>
+                `;
+            } else if (info && info.loading) {
+                el.innerHTML = `<div class="doc-upload-label">${escapeHtml(slot.label)}<br><span style="font-weight:400;">Loading...</span></div>`;
+            } else {
+                el.innerHTML = `
+                    <div class="doc-upload-label">${escapeHtml(slot.label)}</div>
+                    <label class="btn-sm primary-tint" style="margin:0; cursor:pointer;">
+                        + Upload Photo
+                        <input type="file" accept="${slot.accept}" style="display:none;" onchange="handleDriverDocFileSelect('${slot.key}', this)">
+                    </label>
+                `;
+            }
+        });
+    }
+
+    async function loadDriverDocDataUrl(driverId, docKey) {
+        const cacheKey = `${driverId}:${docKey}`;
+        if (driverDocCache.has(cacheKey)) {
+            return driverDocCache.get(cacheKey);
+        }
+        const snap = await getDoc(doc(db, "drivers", driverId, "docs", docKey));
+        if (snap.exists() && snap.data()?.dataUrl) {
+            const dataUrl = snap.data().dataUrl;
+            driverDocCache.set(cacheKey, dataUrl);
+            return dataUrl;
+        }
+        return null;
+    }
+
+    async function viewStoredDriverDoc(driverId, docKey, title) {
+        try {
+            const dataUrl = await loadDriverDocDataUrl(driverId, docKey);
+            if (dataUrl) {
+                openDocPreview(dataUrl, title);
+            }
+        } catch (err) {
+            console.error('Could not load document image:', err);
+        }
+    }
+
+    async function openDriverProfileModal(driverId = null) {
+        const fb = document.getElementById('driverProfileFeedback');
+        if (fb) fb.style.display = 'none';
+
+        editingDriverProfileId = driverId || null;
+        const drv = driverId ? driversList.find(d => d.id === driverId) : null;
+
+        document.getElementById('driverProfileModalTitle').textContent = drv
+            ? `Driver Record: ${drv.label}`
+            : 'Add New Driver Record';
+
+        document.getElementById('dpUnit').value = drv?.unit || '';
+        document.getElementById('dpName').value = drv?.driverName || '';
+        document.getElementById('dpActiveCheck').checked = drv ? (drv.active !== false) : true;
+        document.getElementById('dpPhone').value = drv?.phone || '';
+        document.getElementById('dpEmail').value = drv?.email || '';
+        document.getElementById('dpLicenseNum').value = drv?.licenseNum || '';
+        document.getElementById('dpLicenseState').value = drv?.licenseState || '';
+        document.getElementById('dpLicenseExp').value = drv?.licenseExp || '';
+        document.getElementById('dpTwicNum').value = drv?.twicNum || '';
+        document.getElementById('dpTwicExp').value = drv?.twicExp || '';
+        document.getElementById('dpInsProvider').value = drv?.insuranceProvider || '';
+        document.getElementById('dpInsPolicy').value = drv?.insurancePolicy || '';
+        document.getElementById('dpInsExp').value = drv?.insuranceExp || '';
+        document.getElementById('dpNotes').value = drv?.notes || '';
+
+        driverProfileDocsState = {};
+        const docMeta = drv?.docMeta || {};
+        DOC_SLOTS.forEach(s => {
+            if (docMeta[s.key]?.hasFile) {
+                driverProfileDocsState[s.key] = { loading: true, name: docMeta[s.key].name || s.label, type: 'image/jpeg' };
+            }
+        });
+
+        renderDocUploadSlots();
+        updateProfileModalBadges();
+        document.getElementById('driverProfileModalBackdrop').classList.add('open');
+
+        if (drv) {
+            await Promise.all(DOC_SLOTS.map(async (s) => {
+                if (!docMeta[s.key]?.hasFile) return;
+                try {
+                    const dataUrl = await loadDriverDocDataUrl(drv.id, s.key);
+                    if (editingDriverProfileId !== drv.id) return;
+                    if (dataUrl) {
+                        driverProfileDocsState[s.key] = {
+                            dataUrl,
+                            name: docMeta[s.key].name || s.label,
+                            type: 'image/jpeg',
+                            uploadedAt: docMeta[s.key].uploadedAt || Date.now()
+                        };
+                    } else {
+                        delete driverProfileDocsState[s.key];
+                    }
+                } catch (_) {
+                    delete driverProfileDocsState[s.key];
+                }
+            }));
+            if (editingDriverProfileId === drv.id) renderDocUploadSlots();
+        }
+    }
+
+    function closeDriverProfileModal() {
+        document.getElementById('driverProfileModalBackdrop')?.classList.remove('open');
+        editingDriverProfileId = null;
+        driverProfileDocsState = {};
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 1000, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => reject(new Error('Could not read image'));
+                img.src = ev.target.result;
+            };
+            reader.onerror = () => reject(new Error('File read error'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function handleDriverDocFileSelect(docKey, inputEl) {
+        const file = inputEl?.files?.[0];
+        if (!file) return;
+
+        const fb = document.getElementById('driverProfileFeedback');
+        fb.style.display = 'none';
+
+        if (!file.type.startsWith('image/')) {
+            fb.textContent = 'Please upload a photo/screenshot (JPG or PNG). On the free Spark plan, Firestore stores compressed images instead of PDFs.';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const slotEl = document.getElementById(`slot_${docKey}`);
+        if (slotEl) slotEl.innerHTML = `<div class="doc-upload-label">Compressing...</div>`;
+
+        try {
+            let dataUrl = await compressImageToDataUrl(file, 1000, 0.72);
+            if (dataUrl.length > 850000) {
+                dataUrl = await compressImageToDataUrl(file, 800, 0.58);
+            }
+            if (dataUrl.length > 950000) {
+                throw new Error('Image is still too large after compression. Try cropping or taking a closer photo.');
+            }
+
+            driverProfileDocsState[docKey] = {
+                dataUrl,
+                name: file.name,
+                type: 'image/jpeg',
+                uploadedAt: Date.now(),
+                isNew: true
+            };
+            renderDocUploadSlots();
+        } catch (err) {
+            console.error('Image compression failed:', err);
+            fb.textContent = err.message || 'Could not process image.';
+            fb.style.display = 'block';
+            renderDocUploadSlots();
+        }
+    }
+
+    function removeDriverDocFile(docKey) {
+        driverProfileDocsState[docKey] = { isDeleted: true };
+        renderDocUploadSlots();
+    }
+
+    function openDocPreview(url, title = 'Document Preview') {
+        document.getElementById('docPreviewTitle').textContent = title;
+        document.getElementById('docPreviewImg').src = url;
+        document.getElementById('docPreviewDownloadLink').href = url;
+        document.getElementById('docPreviewModalBackdrop').classList.add('open');
+    }
+
+    function closeDocPreview() {
+        document.getElementById('docPreviewModalBackdrop')?.classList.remove('open');
+        const img = document.getElementById('docPreviewImg');
+        if (img) img.src = '';
+    }
+
+    async function handleSaveDriverProfile(e) {
+        e.preventDefault();
+        const fb = document.getElementById('driverProfileFeedback');
+        fb.style.display = 'none';
+
+        const unitRaw = document.getElementById('dpUnit').value.trim().toUpperCase();
+        const nameRaw = document.getElementById('dpName').value.trim().toUpperCase();
+        if (!unitRaw || !nameRaw) {
+            fb.textContent = 'Unit # and Driver / Fleet Name are required.';
+            fb.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('saveDriverProfileBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+
+        const label = `${unitRaw} - ${nameRaw}`;
+        const existing = editingDriverProfileId
+            ? driversList.find(d => d.id === editingDriverProfileId)
+            : driversList.find(d => String(d.label || '').toUpperCase() === label);
+
+        const docId = existing
+            ? existing.id
+            : 'drv_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString(36);
+        const maxOrder = driversList.reduce((max, d) => Math.max(max, typeof d.order === 'number' ? d.order : 0), 0);
+
+        const record = {
+            ...(existing || {}),
+            id: docId,
+            label,
+            unit: unitRaw,
+            driverName: nameRaw,
+            active: document.getElementById('dpActiveCheck').checked,
+            order: existing ? (existing.order ?? maxOrder + 1) : maxOrder + 1,
+            phone: document.getElementById('dpPhone').value.trim(),
+            email: document.getElementById('dpEmail').value.trim(),
+            licenseNum: document.getElementById('dpLicenseNum').value.trim().toUpperCase(),
+            licenseState: document.getElementById('dpLicenseState').value.trim().toUpperCase(),
+            licenseExp: document.getElementById('dpLicenseExp').value || '',
+            twicNum: document.getElementById('dpTwicNum').value.trim().toUpperCase(),
+            twicExp: document.getElementById('dpTwicExp').value || '',
+            insuranceProvider: document.getElementById('dpInsProvider').value.trim(),
+            insurancePolicy: document.getElementById('dpInsPolicy').value.trim().toUpperCase(),
+            insuranceExp: document.getElementById('dpInsExp').value || '',
+            notes: document.getElementById('dpNotes').value.trim(),
+                        docMeta: (() => {
+                const meta = { ...(existing?.docMeta || {}) };
+                DOC_SLOTS.forEach(s => {
+                    const st = driverProfileDocsState[s.key];
+                    if (st?.isDeleted) {
+                        delete meta[s.key];
+                    } else if (st?.dataUrl) {
+                        meta[s.key] = {
+                            hasFile: true,
+                            name: st.name || s.label,
+                            type: 'image/jpeg',
+                            uploadedAt: st.uploadedAt || Date.now()
+                        };
+                    }
+                });
+                return meta;
+            })(),
+            createdAt: existing?.createdAt || Date.now(),
+            updatedAt: Date.now(),
+            savedBy: currentUsername || 'admin'
+        };
+
+        try {
+            setCloudStatus('cloud-syncing', 'Saving Driver Record...');
+            await setDoc(doc(db, "drivers", docId), record);
+
+            const docOps = [];
+            DOC_SLOTS.forEach(s => {
+                const st = driverProfileDocsState[s.key];
+                const subRef = doc(db, "drivers", docId, "docs", s.key);
+                const cacheKey = `${docId}:${s.key}`;
+                if (st?.isDeleted) {
+                    driverDocCache.delete(cacheKey);
+                    docOps.push(deleteDoc(subRef).catch(() => {}));
+                } else if (st?.isNew && st?.dataUrl) {
+                    driverDocCache.set(cacheKey, st.dataUrl);
+                    docOps.push(setDoc(subRef, {
+                        dataUrl: st.dataUrl,
+                        name: st.name || s.label,
+                        type: 'image/jpeg',
+                        uploadedAt: st.uploadedAt || Date.now()
+                    }));
+                }
+            });
+            await Promise.all(docOps);
+
+            if (existing) {
+                driversList = driversList.map(d => d.id === docId ? record : d);
+            } else {
+                driversList.push(record);
+            }
+            driversList = sortDriversList(driversList);
+            writeLocalDrivers(driversList);
+            renderDriverDropdowns();
+            updateDriversComplianceBadge();
+            renderDriversView();
+
+            setCloudStatus('cloud-online', 'Synced');
+            closeDriverProfileModal();
+        } catch (err) {
+            console.error('Failed to save driver profile:', err);
+            setCloudStatus('cloud-error', 'Save Blocked');
+            fb.textContent = 'Save blocked. Make sure you added match /docs/{docKey} inside /drivers/{driverId} in Firestore Rules.';
+            fb.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Save Driver Record';
+        }
     }
 
     /* ================= PERIOD KEY & LABEL HELPERS (MON–SUN) ================= */
@@ -6357,21 +7474,24 @@
         renderLocationDropdowns();
     }
 
-                function switchTab(tab) {
+                     function switchTab(tab) {
         closeAccountMenu();
         const isBuilder = tab === 'builder';
         const isActiveLoads = tab === 'active';
         const isHistory = tab === 'history';
+        const isDrivers = tab === 'drivers';
         const isLogiStrip = tab === 'logistrip';
 
         document.getElementById('tabBuilder').classList.toggle('active', isBuilder);
         document.getElementById('tabActiveLoads').classList.toggle('active', isActiveLoads);
         document.getElementById('tabHistory').classList.toggle('active', isHistory);
+        document.getElementById('tabDrivers').classList.toggle('active', isDrivers);
         document.getElementById('tabLogiStrip').classList.toggle('active', isLogiStrip);
 
         document.getElementById('viewBuilder').classList.toggle('active', isBuilder);
         document.getElementById('viewActiveLoads').classList.toggle('active', isActiveLoads);
         document.getElementById('viewHistory').classList.toggle('active', isHistory);
+        document.getElementById('viewDrivers').classList.toggle('active', isDrivers);
         document.getElementById('viewLogiStrip').classList.toggle('active', isLogiStrip);
 
         if (isActiveLoads) {
@@ -6379,6 +7499,8 @@
         } else if (isHistory) {
             checkUnsyncedLocalLoads();
             renderHistory();
+        } else if (isDrivers) {
+            renderDriversView();
         } else if (isLogiStrip) {
             setTimeout(() => {
                 const lsInput = document.getElementById('lsRawInput');
@@ -9087,6 +10209,17 @@ RATE: $${rawRate || "0"}`;
     window.handleAddDriverSubmit = handleAddDriverSubmit;
     window.toggleDriverActiveStatus = toggleDriverActiveStatus;
     window.removeDriverEntry = removeDriverEntry;
+    window.setComplianceThresholdDays = setComplianceThresholdDays;
+    window.renderDriversView = renderDriversView;
+    window.openDriverProfileModal = openDriverProfileModal;
+    window.closeDriverProfileModal = closeDriverProfileModal;
+    window.updateProfileModalBadges = updateProfileModalBadges;
+    window.handleDriverDocFileSelect = handleDriverDocFileSelect;
+    window.removeDriverDocFile = removeDriverDocFile;
+    window.viewStoredDriverDoc = viewStoredDriverDoc;
+    window.openDocPreview = openDocPreview;
+    window.closeDocPreview = closeDocPreview;
+    window.handleSaveDriverProfile = handleSaveDriverProfile;
     window.openSaveLocationModal = openSaveLocationModal;
     window.closeSaveLocationModal = closeSaveLocationModal;
     window.toggleCustomGroupInput = toggleCustomGroupInput;
@@ -9178,6 +10311,10 @@ RATE: $${rawRate || "0"}`;
                 closeSaveLocationModal();
             } else if (document.getElementById('manageLocationsModalBackdrop').classList.contains('open')) {
                 closeManageLocationsModal();
+            } else if (document.getElementById('docPreviewModalBackdrop')?.classList.contains('open')) {
+                closeDocPreview();
+            } else if (document.getElementById('driverProfileModalBackdrop')?.classList.contains('open')) {
+                closeDriverProfileModal();
             } else if (document.getElementById('manageDriversModalBackdrop').classList.contains('open')) {
                 closeManageDriversModal();
                         } else if (document.getElementById('resetPinModalBackdrop').classList.contains('open')) {
