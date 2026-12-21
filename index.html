@@ -2625,6 +2625,97 @@
         }
 
         /* Single-Row Action Footer */
+                .checkcall-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .checkcall-pill {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .checkcall-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .checkcall-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .checkcall-note-row {
+            margin-top: 7px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .checkcall-note-input {
+            width: 100%;
+            font-size: 12px;
+            padding: 6px 9px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            color: var(--text-main);
+            transition: border-color 0.14s ease, background 0.14s ease;
+        }
+
+        .checkcall-note-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface);
+        }
+
+        .invoice-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.25px;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.14s ease;
+        }
+
+        .invoice-pill.unbilled {
+            background: var(--surface-sub);
+            border-color: var(--border-strong);
+            color: var(--text-muted);
+        }
+
+        .invoice-pill.invoiced {
+            background: var(--amber-soft);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: #b45309;
+        }
+
+        .invoice-pill.paid {
+            background: var(--success-soft);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #059669;
+        }
+
+        [data-theme="dark"] .invoice-pill.invoiced { color: #fbbf24; }
+        [data-theme="dark"] .invoice-pill.paid { color: #34d399; }
+
         .active-card-actions {
             display: flex;
             align-items: center;
@@ -4973,11 +5064,30 @@
                             </div>
                             <input type="text" id="miles" placeholder="0" oninput="onManualMilesInput()">
                         </div>
-                        <div class="field">
+                                                <div class="field">
                             <div class="label-row">
                                 <label for="rate">Rate ($)</label>
                             </div>
                             <input type="text" id="rate" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+                        <div class="field">
+                            <div class="label-row"><label for="deadheadMiles">Deadhead Mi</label></div>
+                            <input type="text" id="deadheadMiles" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <div class="label-row"><label for="detentionPay">Detention ($)</label></div>
+                            <input type="text" id="detentionPay" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <div class="label-row"><label for="layoverPay">Layover ($)</label></div>
+                            <input type="text" id="layoverPay" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
+                            <div class="label-row"><label for="lumperPay">Lumper ($)</label></div>
+                            <input type="text" id="lumperPay" placeholder="0" oninput="updateDisplay()">
                         </div>
                     </div>
                 </div>
@@ -5159,7 +5269,39 @@
                                 <th>Last Dispatch</th>
                             </tr>
                         </thead>
-                        <tbody id="driverTotalsBody"></tbody>
+                                                <tbody id="driverTotalsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- BROKER SCOREBOARD -->
+        <div id="brokerTotalsSection" class="form-section collapsible-section">
+            <div class="section-header" onclick="toggleHistorySection('brokerTotalsSection')">
+                <div class="section-header-left">
+                    <svg class="section-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    <div class="section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+                    </div>
+                    <div class="section-title">Broker Scoreboard</div>
+                </div>
+                <span class="section-hint">Revenue, Avg $/Mi &amp; unpaid balances by broker</span>
+            </div>
+
+            <div class="collapsible-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Broker / Company</th>
+                                <th class="num">Loads</th>
+                                <th class="num">Total Miles</th>
+                                <th class="num">Total Revenue</th>
+                                <th class="num">Avg $/Mi</th>
+                                <th class="num">Unpaid Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="brokerTotalsBody"></tbody>
                     </table>
                 </div>
             </div>
@@ -8676,7 +8818,7 @@ RATE: $${rawRate || "0"}`;
         editingEntryOriginalTimestamp = null;
         updateEditBannerUI();
 
-                const ids = ['brokerName', 'etlDriverName', 'manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
+                 const ids = ['brokerName', 'etlDriverName', 'manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'deadheadMiles', 'detentionPay', 'layoverPay', 'lumperPay', 'puTime', 'delTime'];
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = '';
@@ -8740,16 +8882,22 @@ RATE: $${rawRate || "0"}`;
         return !isLoadActiveState(item);
     }
 
+        function getAccessorialTotal(item) {
+        return parseNumber(item?.detentionPay || 0)
+            + parseNumber(item?.layoverPay || 0)
+            + parseNumber(item?.lumperPay || 0);
+    }
+
     function getEffectiveMiles(item) {
         if (String(item?.status || '').toLowerCase() === 'canceled') return 0;
-        return parseNumber(item?.miles);
+        return parseNumber(item?.miles) + parseNumber(item?.deadheadMiles || 0);
     }
 
     function getEffectiveRate(item) {
         if (String(item?.status || '').toLowerCase() === 'canceled') {
             return parseNumber(item?.tonuRate || 0);
         }
-        return parseNumber(item?.rate);
+        return parseNumber(item?.rate) + getAccessorialTotal(item);
     }
 
     function updateActiveLoadsBadge() {
@@ -8816,8 +8964,12 @@ RATE: $${rawRate || "0"}`;
             ? activeRows.map(r => `PC ${r.index}: ${[r.weight ? r.weight + ' LBS' : '', r.dims].filter(Boolean).join(' · ') || 'TBD'}`).join(' | ')
             : document.getElementById('dims').value.trim();
 
-        const miles = parseNumber(document.getElementById('miles').value);
+                const miles = parseNumber(document.getElementById('miles').value);
         const rate = parseNumber(document.getElementById('rate').value);
+        const deadheadMiles = parseNumber(document.getElementById('deadheadMiles')?.value || 0);
+        const detentionPay = parseNumber(document.getElementById('detentionPay')?.value || 0);
+        const layoverPay = parseNumber(document.getElementById('layoverPay')?.value || 0);
+        const lumperPay = parseNumber(document.getElementById('lumperPay')?.value || 0);
 
         const now = Date.now();
         const isEditingExisting = Boolean(editingEntryId);
@@ -8886,6 +9038,10 @@ RATE: $${rawRate || "0"}`;
             dims,
             miles,
             rate,
+            deadheadMiles,
+            detentionPay,
+            layoverPay,
+            lumperPay,
             dispatchText: normalizedDispatchText,
             loggedBy: existingRecord?.loggedBy || currentUsername || 'admin',
             ...(isEditingExisting ? { editedBy: currentUsername || 'admin' } : {})
@@ -9479,7 +9635,16 @@ RATE: $${rawRate || "0"}`;
                         <span class="specs-items">${specParts.length ? specParts.join('<span class="meta-dot">·</span>') : 'Standard Freight'}</span>
                     </div>
 
-                    ${quickAssignBarHtml}
+                                        ${quickAssignBarHtml}
+
+                    <div class="checkcall-strip">
+                        ${['Dispatched', 'At PU', 'Loaded', 'At DEL', 'POD Sent'].map(stage => `
+                            <button type="button" class="checkcall-pill ${item.checkStage === stage ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${stage}')">${stage}</button>
+                        `).join('')}
+                    </div>
+                    <div class="checkcall-note-row">
+                        <input type="text" class="checkcall-note-input" placeholder="Shared check-call note (e.g. door 4, 30 min wait)..." value="${escapeHtml(item.checkNote || '')}" onkeydown="if(event.key==='Enter'){this.blur();}" onblur="saveLoadCheckCallNote('${escapeJsArg(item.id)}', this.value)">
+                    </div>
 
                     <div class="active-card-actions">
                         <div class="status-action-group">
@@ -9504,6 +9669,11 @@ RATE: $${rawRate || "0"}`;
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); openAssignDriverModal('${escapeJsArg(item.id)}', false);" role="menuitem">Reassign Driver</button>
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); unassignDriverFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Unassign Driver</button>
                                     <div class="menu-divider"></div>`}
+                                                                        <button type="button" class="menu-item" onclick="closeAllCardMenus(); loadEntryIntoBuilder('${escapeJsArg(item.id)}');" role="menuitem">Clone / Duplicate Load</button>
+                                    <div class="menu-divider"></div>
+                                                                        <button type="button" class="menu-item" onclick="closeAllCardMenus(); copyLoadTrackingLink('${escapeJsArg(item.id)}');" role="menuitem">Copy Tracking Link</button>
+                                    ${item.trackingToken ? `<button type="button" class="menu-item" onclick="closeAllCardMenus(); openLoadTrackingMap('${escapeJsArg(item.id)}');" role="menuitem">View Live Map ↗</button>` : ''}
+                                    <div class="menu-divider"></div>
                                     <button type="button" class="menu-item danger" onclick="closeAllCardMenus(); openCancelLoadModal('${escapeJsArg(item.id)}');" role="menuitem">Cancel Load</button>
                                 </div>
                             </div>
@@ -9882,9 +10052,10 @@ RATE: $${rawRate || "0"}`;
         return index < 2;
     }
 
-    function togglePeriodGroup(key) {
+        function togglePeriodGroup(key) {
         const items = getFilteredHistory();
         const groups = buildPeriodGroups(items, breakdownMode);
+
         const idx = groups.findIndex(g => g.key === key);
         const current = isGroupExpanded(breakdownMode, key, idx >= 0 ? idx : 0);
         manualGroupExpanded[`${breakdownMode}:${key}`] = !current;
@@ -10003,10 +10174,49 @@ RATE: $${rawRate || "0"}`;
                         <td class="num">${d.miles.toLocaleString('en-US')}</td>
                         <td class="num rate-text">${formatCurrency(d.rate)}</td>
                         <td class="num">${formatCurrency(rpm)}</td>
-                        <td style="color:var(--text-muted); font-size:12px;">${formatShortDate(d.lastTimestamp)}</td>
+                                                <td style="color:var(--text-muted); font-size:12px;">${formatShortDate(d.lastTimestamp)}</td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        const brokerBody = document.getElementById('brokerTotalsBody');
+        if (brokerBody) {
+            const brokerMap = {};
+            items.forEach(item => {
+                const name = String(item.broker || 'UNLISTED').trim().toUpperCase() || 'UNLISTED';
+                const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
+                const effMiles = getEffectiveMiles(item);
+                const effRate = getEffectiveRate(item);
+                const invState = String(item.invoiceStatus || 'unbilled').toLowerCase();
+                if (!brokerMap[name]) {
+                    brokerMap[name] = { name, loads: 0, miles: 0, rate: 0, unpaid: 0 };
+                }
+                if (!isCanceled) brokerMap[name].loads += 1;
+                brokerMap[name].miles += effMiles;
+                brokerMap[name].rate += effRate;
+                if (invState !== 'paid' && effRate > 0) {
+                    brokerMap[name].unpaid += effRate;
+                }
+            });
+            const brokerRows = Object.values(brokerMap).sort((a, b) => b.rate - a.rate || b.loads - a.loads);
+            if (brokerRows.length === 0) {
+                brokerBody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><strong>No broker data yet</strong>Add a Broker / Company when logging loads to track performance here.</div></td></tr>`;
+            } else {
+                brokerBody.innerHTML = brokerRows.map(b => {
+                    const rpm = b.miles > 0 ? (b.rate / b.miles) : 0;
+                    return `
+                        <tr>
+                            <td><span class="broker-pill">${escapeHtml(b.name)}</span></td>
+                            <td class="num"><span class="load-count-badge">${b.loads}</span></td>
+                            <td class="num">${b.miles.toLocaleString('en-US')}</td>
+                            <td class="num rate-text">${formatCurrency(b.rate)}</td>
+                            <td class="num">${formatCurrency(rpm)}</td>
+                            <td class="num" style="color:${b.unpaid > 0 ? '#b45309' : 'var(--text-muted)'}; font-weight:${b.unpaid > 0 ? '700' : '500'};">${formatCurrency(b.unpaid)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
         }
 
         const groups = buildPeriodGroups(items, breakdownMode);
@@ -10036,17 +10246,22 @@ RATE: $${rawRate || "0"}`;
             const expanded = isGroupExpanded(breakdownMode, group.key, idx);
             const groupRpm = group.miles > 0 ? (group.rate / group.miles) : 0;
 
-                                                const rowsHtml = group.items.map(item => {
+                         const rowsHtml = group.items.map(item => {
                 const refText = item.orderNum ? `ORD: ${formatTruncatedRef(item.orderNum)}` : '---';
                 const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
+                const effMiles = getEffectiveMiles(item);
+                const effRate = getEffectiveRate(item);
                 const brokerCell = item.broker
                     ? `<span class="broker-pill">${escapeHtml(item.broker)}</span>`
                     : `<span style="color:var(--text-muted); font-size:12px;">---</span>`;
+                const invState = String(item.invoiceStatus || 'unbilled').toLowerCase();
+                const invLabel = invState === 'paid' ? 'Paid' : (invState === 'invoiced' ? 'Invoiced' : 'Needs Invoice');
+                const invoicePill = (!isCanceled || effRate > 0)
+                    ? ` <button type="button" class="invoice-pill ${invState}" onclick="cycleInvoiceStatus('${escapeJsArg(item.id)}')" title="Click to cycle: Needs Invoice → Invoiced → Paid">${invLabel}</button>`
+                    : '';
                 const statusBadge = isCanceled
-                    ? `<span class="load-status-pill canceled" title="${escapeHtml(item.cancelReason || 'Canceled load')}">Canceled</span>`
-                    : `<span class="load-status-pill completed">Completed</span>`;
-                const effMiles = getEffectiveMiles(item);
-                const effRate = getEffectiveRate(item);
+                    ? `<span class="load-status-pill canceled" title="${escapeHtml(item.cancelReason || 'Canceled load')}">Canceled</span>${invoicePill}`
+                    : `<span class="load-status-pill completed">Completed</span>${invoicePill}`;
 
                 return `
                     <tr style="${isCanceled ? 'opacity: 0.78;' : ''}">
@@ -10079,7 +10294,10 @@ RATE: $${rawRate || "0"}`;
                             <span class="period-title">${escapeHtml(group.label)}</span>
                             <span class="load-count-badge">${group.items.length} ${group.items.length === 1 ? 'load' : 'loads'}</span>
                         </div>
-                        <div class="period-metrics-cluster">
+                                                <div class="period-metrics-cluster" style="display:flex; gap:8px; align-items:center;">
+                            <button type="button" class="btn-sm" onclick="event.stopPropagation(); printPeriodSettlement('${escapeJsArg(group.key)}')" title="Open printable settlement statement">
+                                Print Settlement
+                            </button>
                             <button type="button" class="btn-sm primary-tint" onclick="event.stopPropagation(); exportPeriodCSV('${escapeJsArg(group.key)}')" title="Export only this ${modeUnitSingular.toLowerCase()} to CSV">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                                 Export ${modeUnitSingular} CSV
@@ -10157,6 +10375,11 @@ RATE: $${rawRate || "0"}`;
         syncMultiPieceUI();
         document.getElementById('miles').value = item.miles || '';
         document.getElementById('rate').value = item.rate || '';
+        const setOptVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+        setOptVal('deadheadMiles', item.deadheadMiles);
+        setOptVal('detentionPay', item.detentionPay);
+        setOptVal('layoverPay', item.layoverPay);
+        setOptVal('lumperPay', item.lumperPay);
         updateRemoveButtonsVisibility();
         updateDisplay();
         switchTab('builder');
@@ -10169,6 +10392,50 @@ RATE: $${rawRate || "0"}`;
         editingEntryOriginalTimestamp = null;
         updateEditBannerUI();
         populateBuilderFromItem(item);
+    }
+
+        async function saveLoadPatch(id, patch) {
+        const idx = dispatchRecords.findIndex(x => x.id === id);
+        if (idx === -1) return;
+        const updated = { ...dispatchRecords[idx], ...patch, updatedAt: Date.now() };
+        dispatchRecords[idx] = updated;
+        writeLocalCache(dispatchRecords);
+        if (document.getElementById('viewActiveLoads')?.classList.contains('active')) renderActiveLoads();
+        if (document.getElementById('viewHistory')?.classList.contains('active')) renderHistory();
+        try {
+            setCloudStatus('cloud-syncing', 'Saving...');
+            await setDoc(doc(db, "dispatches", id), updated);
+            setCloudStatus('cloud-online', 'Synced');
+        } catch (err) {
+            console.error('Failed to save load update:', err);
+            setCloudStatus('cloud-error', 'Sync Failed');
+        }
+    }
+
+    function setLoadCheckCallStage(id, stage) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+        const nextStage = item.checkStage === stage ? '' : stage;
+        saveLoadPatch(id, { checkStage: nextStage, checkUpdatedAt: Date.now() });
+    }
+
+    function saveLoadCheckCallNote(id, rawNote) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+        const note = String(rawNote || '').trim();
+        if ((item.checkNote || '') === note) return;
+        saveLoadPatch(id, { checkNote: note, checkUpdatedAt: Date.now() });
+    }
+
+    function cycleInvoiceStatus(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+        const current = String(item.invoiceStatus || 'unbilled').toLowerCase();
+        const next = current === 'unbilled' ? 'invoiced' : (current === 'invoiced' ? 'paid' : 'unbilled');
+        saveLoadPatch(id, {
+            invoiceStatus: next,
+            paidAt: next === 'paid' ? Date.now() : (item.paidAt || null)
+        });
     }
 
     function editEntryInBuilder(id) {
@@ -10752,14 +11019,144 @@ RATE: $${rawRate || "0"}`;
     window.openRescheduleModal = openRescheduleModal;
     window.closeRescheduleModal = closeRescheduleModal;
     window.handleRescheduleSubmit = handleRescheduleSubmit;
+        function generateTrackingToken() {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function buildTrackingBaseUrl() {
+        const url = new URL('track.html', window.location.href);
+        url.search = '';
+        url.hash = '';
+        return url.toString();
+    }
+
+    async function copyLoadTrackingLink(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+
+        let token = item.trackingToken || '';
+        const baseUrl = buildTrackingBaseUrl();
+
+        if (!token) {
+            token = generateTrackingToken();
+            const routeLabel = `${summarizeStop(item.puAddr)} → ${summarizeStop(item.delAddr)}`;
+            try {
+                setCloudStatus('cloud-syncing', 'Creating tracking link...');
+                await setDoc(doc(db, 'tracking', token), {
+                    loadId: item.id,
+                    unit: item.unit || '',
+                    orderNum: item.orderNum || '',
+                    routeLabel,
+                    active: true,
+                    createdAt: Date.now()
+                });
+                const updated = { ...item, trackingToken: token, updatedAt: Date.now() };
+                dispatchRecords = dispatchRecords.map(d => d.id === id ? updated : d);
+                writeLocalCache(dispatchRecords);
+                await setDoc(doc(db, 'dispatches', id), updated);
+                if (document.getElementById('viewActiveLoads')?.classList.contains('active')) renderActiveLoads();
+                setCloudStatus('cloud-online', 'Synced');
+            } catch (err) {
+                console.error('Failed to create tracking link:', err);
+                setCloudStatus('cloud-error', 'Tracking Failed');
+                return;
+            }
+        }
+
+        const shareUrl = `${baseUrl}?t=${encodeURIComponent(token)}`;
+        writeClipboard(shareUrl, () => {
+            showToast?.('Tracking link copied to clipboard!');
+        });
+    }
+
+    function openLoadTrackingMap(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item || !item.trackingToken) return;
+        const mapUrl = `${buildTrackingBaseUrl()}?t=${encodeURIComponent(item.trackingToken)}&view=1`;
+        window.open(mapUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    window.copyLoadTrackingLink = copyLoadTrackingLink;
+    window.openLoadTrackingMap = openLoadTrackingMap;
     window.openCancelLoadModal = openCancelLoadModal;
     window.closeCancelLoadModal = closeCancelLoadModal;
     window.handleCancelLoadSubmit = handleCancelLoadSubmit;
     window.reopenArchivedLoad = reopenArchivedLoad;
     window.loadEntryIntoBuilder = loadEntryIntoBuilder;
     window.editEntryInBuilder = editEntryInBuilder;
+    window.setLoadCheckCallStage = setLoadCheckCallStage;
+    window.saveLoadCheckCallNote = saveLoadCheckCallNote;
+    window.cycleInvoiceStatus = cycleInvoiceStatus;
     window.copySavedEntry = copySavedEntry;
     window.deleteHistoryEntry = deleteHistoryEntry;
+        function printPeriodSettlement(periodKey) {
+        const items = getFilteredHistory();
+        const groups = buildPeriodGroups(items, breakdownMode);
+        const group = groups.find(g => g.key === periodKey);
+        if (!group) return;
+
+        const driverFilter = document.getElementById('historyDriverFilter')?.value || 'ALL';
+        const titleDriver = driverFilter === 'ALL' ? 'All Drivers' : driverFilter;
+        const totalMiles = group.items.reduce((s, it) => s + getEffectiveMiles(it), 0);
+        const totalPay = group.items.reduce((s, it) => s + getEffectiveRate(it), 0);
+        const avgRpm = totalMiles > 0 ? totalPay / totalMiles : 0;
+
+        const rows = group.items.map(it => {
+            const acc = getAccessorialTotal(it);
+            const miles = getEffectiveMiles(it);
+            const total = getEffectiveRate(it);
+            const base = String(it.status || '').toLowerCase() === 'canceled'
+                ? parseNumber(it.tonuRate || 0)
+                : parseNumber(it.rate || 0);
+            return `<tr>
+                <td>${formatShortDate(it.timestamp)}</td>
+                <td>${escapeHtml(it.unit)}</td>
+                <td>${escapeHtml(it.orderNum || '---')}</td>
+                <td>${escapeHtml(summarizeStop(it.puAddr))} &rarr; ${escapeHtml(summarizeStop(it.delAddr))}</td>
+                <td style="text-align:right;">${miles.toLocaleString('en-US')}</td>
+                <td style="text-align:right;">${formatCurrency(base)}</td>
+                <td style="text-align:right;">${formatCurrency(acc)}</td>
+                <td style="text-align:right; font-weight:700;">${formatCurrency(total)}</td>
+            </tr>`;
+        }).join('');
+
+        const win = window.open('', '_blank', 'width=960,height=720');
+        if (!win) return;
+        win.document.write(`<!DOCTYPE html><html><head><title>Settlement - ${escapeHtml(group.label)}</title>
+        <style>
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; padding: 32px; max-width: 900px; margin: 0 auto; }
+            .hdr { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #0b2241; padding-bottom:14px; margin-bottom:20px; }
+            h1 { margin:0; font-size:22px; color:#0b2241; }
+            .sub { font-size:13px; color:#475569; margin-top:4px; }
+            .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+            .kpi { border:1px solid #cbd5e1; border-radius:8px; padding:12px; }
+            .kpi small { display:block; font-size:10px; text-transform:uppercase; color:#64748b; font-weight:700; letter-spacing:0.4px; }
+            .kpi strong { font-size:18px; color:#0f172a; }
+            table { width:100%; border-collapse:collapse; font-size:12.5px; }
+            th { text-align:left; background:#f1f5f9; padding:8px 10px; border-bottom:1px solid #cbd5e1; font-size:11px; text-transform:uppercase; }
+            td { padding:8px 10px; border-bottom:1px solid #e2e8f0; }
+            .tot { margin-top:16px; text-align:right; font-size:18px; font-weight:800; color:#0b2241; }
+            @media print { .no-print { display:none; } body { padding:10px; } }
+        </style></head><body>
+        <div class="hdr">
+            <div><h1>Conti Trans LLC &middot; Settlement Statement</h1><div class="sub">${escapeHtml(group.label)} &middot; Driver: <strong>${escapeHtml(titleDriver)}</strong></div></div>
+            <button class="no-print" onclick="window.print()" style="padding:8px 14px; background:#1677ff; color:#fff; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Print / Save PDF</button>
+        </div>
+        <div class="kpis">
+            <div class="kpi"><small>Loads</small><strong>${group.items.length}</strong></div>
+            <div class="kpi"><small>Total Miles</small><strong>${totalMiles.toLocaleString('en-US')}</strong></div>
+            <div class="kpi"><small>Avg $/Mi</small><strong>${formatCurrency(avgRpm)}</strong></div>
+            <div class="kpi"><small>Total Gross</small><strong>${formatCurrency(totalPay)}</strong></div>
+        </div>
+        <table><thead><tr><th>Date</th><th>Unit</th><th>Order #</th><th>Route</th><th style="text-align:right;">Miles</th><th style="text-align:right;">Base</th><th style="text-align:right;">Accessorials</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rows}</tbody></table>
+                <div class="tot">Statement Total: ${formatCurrency(totalPay)}</div>
+        <\/body><\/html>`);
+        win.document.close();
+    }
+
+    window.printPeriodSettlement = printPeriodSettlement;
     window.exportPeriodCSV = exportPeriodCSV;
     window.exportHistoryCSV = exportHistoryCSV;
     window.lsPasteFromClipboard = lsPasteFromClipboard;
