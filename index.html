@@ -4785,11 +4785,14 @@
                     </div>
                     
                                         <div class="grid-assignment">
-                        <div class="field">
+                                                <div class="field">
                             <div class="label-row">
                                 <label for="unitSelect">Unit &amp; Driver</label>
                             </div>
                             <select id="unitSelect" onchange="updateDisplay()"></select>
+                            <div id="etlDriverNameWrap" style="display:none; margin-top:6px;">
+                                <input type="text" id="etlDriverName" placeholder="ETL Driver Name" oninput="this.value = this.value.toUpperCase(); updateDisplay();">
+                            </div>
                         </div>
                         <div class="field">
                             <div class="label-row">
@@ -8459,8 +8462,24 @@ DIMS:
 ${pieceLines}`;
     }
 
+        function getResolvedUnitValue() {
+        const rawUnit = (document.getElementById('unitSelect')?.value || '').trim();
+        const wrap = document.getElementById('etlDriverNameWrap');
+        const nameInput = document.getElementById('etlDriverName');
+        const isEtl = /^247\s*-\s*ETL$/i.test(rawUnit);
+
+        if (wrap) {
+            wrap.style.display = isEtl ? 'block' : 'none';
+        }
+        if (isEtl && nameInput) {
+            const extraName = nameInput.value.trim().toUpperCase();
+            return extraName ? `${rawUnit} - ${extraName}` : rawUnit;
+        }
+        return rawUnit;
+    }
+
     function updateDisplay() {
-        const unit = document.getElementById('unitSelect').value || "TBD";
+        const unit = getResolvedUnitValue() || "TBD";
         const puTime = document.getElementById('puTime').value.trim() || "ASAP";
         const delTime = document.getElementById('delTime').value.trim() || "ASAP";
         
@@ -8657,7 +8676,7 @@ RATE: $${rawRate || "0"}`;
         editingEntryOriginalTimestamp = null;
         updateEditBannerUI();
 
-        const ids = ['brokerName', 'manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
+                const ids = ['brokerName', 'etlDriverName', 'manualPU', 'manualDel', 'orderNum', 'puNum', 'pcs', 'weight', 'dims', 'miles', 'rate', 'puTime', 'delTime'];
         ids.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = '';
@@ -8772,8 +8791,8 @@ RATE: $${rawRate || "0"}`;
             .join('');
     }
 
-        async function logCurrentDispatch(dispatchText, forcePending = false) {
-        const rawUnit = document.getElementById('unitSelect').value;
+                async function logCurrentDispatch(dispatchText, forcePending = false) {
+        const rawUnit = getResolvedUnitValue();
         const unit = (forcePending || isUnassignedUnit(rawUnit)) ? UNASSIGNED_UNIT : rawUnit;
         const normalizedDispatchText = forcePending
             ? replaceUnitInDispatchText(dispatchText, UNASSIGNED_UNIT)
