@@ -4978,8 +4978,8 @@
 <footer id="appFooter" style="display:none;">VERSION 9.6 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
-    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import {
+        import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
         getAuth,
         onAuthStateChanged,
         signInWithEmailAndPassword,
@@ -4988,7 +4988,7 @@
         reauthenticateWithCredential,
         updatePassword,
         signOut
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import {
         getFirestore,
         collection,
@@ -5000,8 +5000,8 @@
         onSnapshot,
         query,
         orderBy,
-                writeBatch
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+        writeBatch
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyAUUIWdGoDIbGKr1pnZ4pEqRXab37vOlRE",
@@ -6670,13 +6670,20 @@
         const slotEl = document.getElementById(`slot_${docKey}`);
         if (slotEl) slotEl.innerHTML = `<div class="doc-upload-label">Compressing...</div>`;
 
-        try {
-            let dataUrl = await compressImageToDataUrl(file, 1000, 0.72);
-            if (dataUrl.length > 850000) {
-                dataUrl = await compressImageToDataUrl(file, 800, 0.58);
+                try {
+            const compressionSteps = [
+                [1000, 0.72],
+                [850, 0.60],
+                [720, 0.50],
+                [600, 0.42]
+            ];
+            let dataUrl = '';
+            for (const [maxW, quality] of compressionSteps) {
+                dataUrl = await compressImageToDataUrl(file, maxW, quality);
+                if (dataUrl.length <= 900000) break;
             }
-            if (dataUrl.length > 950000) {
-                throw new Error('Image is still too large after compression. Try cropping or taking a closer photo.');
+            if (dataUrl.length > 900000) {
+                throw new Error('Image is still too large for Firestore (1 MB limit) after compression. Try cropping or taking a closer photo.');
             }
 
             driverProfileDocsState[docKey] = {
@@ -7542,10 +7549,26 @@
         }
     }
 
+        const MAX_JSON_CACHE_ENTRIES = 300;
+
     function writeJsonCache(key, obj) {
         try {
-            localStorage.setItem(key, JSON.stringify(obj));
+            const entries = Object.entries(obj || {});
+            const trimmed = entries.length > MAX_JSON_CACHE_ENTRIES
+                ? Object.fromEntries(entries.slice(entries.length - MAX_JSON_CACHE_ENTRIES))
+                : obj;
+            localStorage.setItem(key, JSON.stringify(trimmed));
         } catch (_) {}
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     function setMilesStatus(text, isError = false) {
@@ -7596,10 +7619,10 @@
             return geoCache[normKey];
         }
 
-        // Primary: OpenStreetMap Nominatim
+                // Primary: OpenStreetMap Nominatim
         try {
             const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us,ca&limit=1&q=${encodeURIComponent(normKey)}`;
-            const res = await fetch(nomUrl, { headers: { 'Accept': 'application/json' } });
+            const res = await fetchWithTimeout(nomUrl, { headers: { 'Accept': 'application/json' } });
             if (res.ok) {
                 const data = await res.json();
                 if (Array.isArray(data) && data.length > 0) {
@@ -7611,10 +7634,10 @@
             }
         } catch (_) {}
 
-        // Fallback: Komoot Photon Geocoder
+                // Fallback: Komoot Photon Geocoder
         try {
             const photonUrl = `https://photon.komoot.io/api/?limit=1&q=${encodeURIComponent(normKey)}`;
-            const res = await fetch(photonUrl);
+            const res = await fetchWithTimeout(photonUrl);
             if (res.ok) {
                 const data = await res.json();
                 const feat = data?.features?.[0];
@@ -7649,8 +7672,8 @@
             return routeCache[routeKey];
         }
 
-        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${puCoords.lon},${puCoords.lat};${delCoords.lon},${delCoords.lat}?overview=false`;
-        const res = await fetch(osrmUrl);
+                const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${puCoords.lon},${puCoords.lat};${delCoords.lon},${delCoords.lat}?overview=false`;
+        const res = await fetchWithTimeout(osrmUrl);
         if (!res.ok) {
             throw new Error('Routing service unavailable');
         }
@@ -9868,7 +9891,9 @@ RATE: $${rawRate || "0"}`;
             ? '-' + driverFilter.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')
             : '';
 
-        downloadLoadsCSV(items, `conti-trans${driverSlug}-dispatch-history-${new Date().toISOString().slice(0, 10)}.csv`);
+                const now = new Date();
+        const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        downloadLoadsCSV(items, `conti-trans${driverSlug}-dispatch-history-${localDate}.csv`);
     }
 
         /* ================= GLOBAL LIGHT / DARK THEME ================= */
