@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Conti Trans - Driver Dispatch</title>
-    <link rel="icon" type="image/png" href="ctdd-appicon.png">
-    <link rel="apple-touch-icon" href="ctdd-appicon.png">
+    <title>Conti Trans - Freight System</title>
+    <link rel="icon" type="image/png" href="ctfs-appicon.png">
+    <link rel="apple-touch-icon" href="ctfs-appicon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="CTDD">
+    <meta name="apple-mobile-web-app-title" content="CTFS">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -261,8 +261,8 @@
         }
 
         .auth-logo {
-            max-height: 92px;
-            max-width: 100%;
+            max-height: 54px;
+            max-width: 260px;
             width: auto;
             object-fit: contain;
             margin-bottom: 12px;
@@ -702,8 +702,8 @@
         }
 
                 .header-logo {
-            height: 58px;
-            max-width: 300px;
+            height: 36px;
+            max-width: 210px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -3618,7 +3618,7 @@
                 justify-self: start;
             }
                         .header-logo {
-                height: 44px;
+                height: 30px;
             }
             .top-bar-right {
                 justify-self: end;
@@ -4253,7 +4253,7 @@
 
         <div class="auth-card">
             <div class="auth-brand">
-                <img src="title_image.png" alt="Conti Trans Logo" class="auth-logo" onerror="this.style.display='none';">
+                <img src="ct-freightsystem.png" alt="Conti Trans Freight System" class="auth-logo" onerror="this.style.display='none';">
                 <div id="authSubtitle" class="auth-subtitle">Enter your username and 4-digit PIN to unlock</div>
             </div>
 
@@ -4759,7 +4759,7 @@
 <!-- ==================== TOP NAVIGATION BAR (MODERN MINIMAL) ==================== -->
 <header id="appTopBar" class="top-bar">
     <div class="brand-zone">
-        <img src="title_image.png" alt="Conti Trans Logo" class="header-logo" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';">
+        <img id="headerLogo" src="ct-driverdispatch.png" alt="Conti Trans Driver Dispatch" class="header-logo" onerror="this.style.display='none'; document.getElementById('headerFallback').style.display='block';">
         <div id="headerFallback" class="header-fallback">CONTI TRANS LLC</div>
     </div>
 
@@ -8075,6 +8075,21 @@
         document.getElementById('viewHistory').classList.toggle('active', isHistory);
         document.getElementById('viewDrivers').classList.toggle('active', isDrivers);
         document.getElementById('viewLogiStrip').classList.toggle('active', isLogiStrip);
+
+        const headerLogo = document.getElementById('headerLogo');
+        if (headerLogo) {
+            const tabLogos = {
+                builder:   { src: 'ct-driverdispatch.png', alt: 'Conti Trans Driver Dispatch' },
+                active:    { src: 'ct-activeloads.png',    alt: 'Conti Trans Active Loads' },
+                history:   { src: 'ct-driverhistory.png',  alt: 'Conti Trans Driver History' },
+                drivers:   { src: 'ct-drivers.png',        alt: 'Conti Trans Drivers' },
+                logistrip: { src: 'ct-loaddata.png',       alt: 'Conti Trans Load Data' }
+            };
+            const picked = tabLogos[tab] || tabLogos.builder;
+            headerLogo.src = picked.src;
+            headerLogo.alt = picked.alt;
+            headerLogo.style.display = '';
+        }
 
         if (isActiveLoads) {
             renderActiveLoads();
