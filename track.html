@@ -826,7 +826,7 @@
                         document.getElementById('drvSpeed').textContent = `${speedMph} mph`;
                         document.getElementById('drvAcc').textContent = acc !== null ? `±${acc}m` : '—';
 
-                        if (now - lastWriteAt < 10000) return;
+                        if (now - lastWriteAt < 300000) return;
                         lastWriteAt = now;
 
                         try {
