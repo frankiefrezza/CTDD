@@ -12635,10 +12635,10 @@ RATE: $${rawRate || "0"}`;
         const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
         const curYear = new Date().getFullYear();
 
-        // Already formatted like DEC-21-2026 1445
+        // Already formatted like DEC-21-2026 14:45 or DEC-21-2026 1445
         const already = str.match(/^([A-Za-z]{3})-(\d{1,2})-(\d{4})\s+(\d{1,2}):?(\d{2})$/);
         if (already) {
-            return `${already[1].toUpperCase()}-${already[2].padStart(2,'0')}-${already[3]} ${already[4].padStart(2,'0')}${already[5]}`;
+            return `${already[1].toUpperCase()}-${already[2].padStart(2,'0')}-${already[3]} ${already[4].padStart(2,'0')}:${already[5]}`;
         }
 
         // Numeric date: 12/22 1445, 12/22/2026 14:45, 12-22-26 1445
@@ -12649,7 +12649,7 @@ RATE: $${rawRate || "0"}`;
             if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31) {
                 let yr = num[3] ? parseInt(num[3], 10) : curYear;
                 if (yr < 100) yr += 2000;
-                const time = (num[4] && num[5]) ? ` ${num[4].padStart(2,'0')}${num[5]}` : '';
+                const time = (num[4] && num[5]) ? ` ${num[4].padStart(2,'0')}:${num[5]}` : '';
                 return `${MONTHS[mo - 1]}-${String(dy).padStart(2,'0')}-${yr}${time}`;
             }
         }
@@ -12662,7 +12662,7 @@ RATE: $${rawRate || "0"}`;
                 const dy = parseInt(mon[2], 10);
                 let yr = mon[3] ? parseInt(mon[3], 10) : curYear;
                 if (yr < 100) yr += 2000;
-                const time = (mon[4] && mon[5]) ? ` ${mon[4].padStart(2,'0')}${mon[5]}` : '';
+                const time = (mon[4] && mon[5]) ? ` ${mon[4].padStart(2,'0')}:${mon[5]}` : '';
                 return `${MONTHS[mIdx]}-${String(dy).padStart(2,'0')}-${yr}${time}`;
             }
         }
@@ -12859,12 +12859,14 @@ RATE: $${rawRate || "0"}`;
             return;
         }
 
-        win.document.write(`<!DOCTYPE html><html><head><title>CNW RC ${escapeHtml(orderNum || 'DRAFT')}<\/title>
+        win.document.write(`<!DOCTYPE html><html><head><title>CNW POD ${escapeHtml(orderNum || 'DRAFT')}<\/title>
         <style>
-            @page { size: letter; margin: 0.7in 0.8in; }
+            @page { size: letter; margin: 0; }
+            * { box-sizing: border-box; }
             body { font-family: Arial, Helvetica, sans-serif; color: #000; margin: 0; padding: 36px 48px; max-width: 780px; margin-left: auto; margin-right: auto; font-size: 14px; line-height: 1.38; }
-            .toolbar { display:flex; justify-content:flex-end; gap:10px; margin-bottom:24px; padding-bottom:12px; border-bottom:1px solid #e2e8f0; }
+            .toolbar { display:flex; justify-content:flex-end; gap:10px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #e2e8f0; }
             .btn-print { padding:8px 16px; background:#1677ff; color:#fff; border:none; border-radius:6px; font-weight:600; font-size:13px; cursor:pointer; }
+            .doc-tag { font-size:11px; color:#555; margin-bottom:14px; letter-spacing:0.01em; }
             .title { text-align:center; font-size:21px; font-weight:700; text-decoration:underline; margin-bottom:34px; }
             .order-line { text-align:center; font-size:19px; font-weight:700; text-decoration:underline; margin-bottom:26px; }
             .cnw-block { text-align:right; font-size:13.5px; font-weight:700; margin-bottom:26px; line-height:1.32; }
@@ -12881,11 +12883,12 @@ RATE: $${rawRate || "0"}`;
             .sig-line { display:inline-block; min-width:190px; border-bottom:1.5px dotted #000; text-align:center; padding:0 8px 2px; font-weight:400; }
             .sig-row { margin-top:42px; }
             .carrier-name { margin-bottom:12px; }
-            @media print { .toolbar { display:none; } body { padding:0; max-width:none; } }
+            @media print { .toolbar { display:none; } body { padding:0.45in 0.8in 0.6in; max-width:none; } }
         <\/style><\/head><body>
         <div class="toolbar">
             <button class="btn-print" onclick="window.print()">Print / Save PDF<\/button>
         <\/div>
+        <div class="doc-tag">CNW POD ${escapeHtml(orderNum || 'DRAFT')}<\/div>
         <div class="title">Rate Confirmation<\/div>
         <div class="order-line">ORDER#:&nbsp;&nbsp;${escapeHtml(orderNum || '________')}<\/div>
         <div class="cnw-block">
