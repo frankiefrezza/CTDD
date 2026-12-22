@@ -662,6 +662,30 @@
                     return canvas.toDataURL('image/jpeg', quality);
                 }
 
+                function captureOneShotGpsPin(contextLabel) {
+                    if (!navigator.geolocation) return;
+                    navigator.geolocation.getCurrentPosition(async (pos) => {
+                        const now = Date.now();
+                        const speedMph = typeof pos.coords.speed === 'number' && pos.coords.speed >= 0
+                            ? Math.round(pos.coords.speed * 2.23694)
+                            : 0;
+                        const acc = typeof pos.coords.accuracy === 'number' ? Math.round(pos.coords.accuracy) : null;
+                        try {
+                            await updateDoc(trackRef, {
+                                lat: pos.coords.latitude,
+                                lng: pos.coords.longitude,
+                                accuracy: acc,
+                                speedMph,
+                                heading: typeof pos.coords.heading === 'number' ? Math.round(pos.coords.heading) : null,
+                                updatedAt: now
+                            });
+                            if (podStatusText && contextLabel) {
+                                podStatusText.textContent = `${contextLabel} + GPS pin saved at ${new Date(now).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+                            }
+                        } catch (_) {}
+                    }, () => {}, { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 });
+                }
+
                 stageBtns.forEach(btn => {
                     btn.addEventListener('click', async () => {
                         const stage = btn.dataset.stage;
@@ -676,9 +700,11 @@
                                 updatedAt: now
                             });
                             applyDriverStatusUI({ checkStage: stage });
+                            const timeStr = new Date(now).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
                             if (podStatusText && !podPreviewThumb?.src) {
-                                podStatusText.textContent = `Updated status to "${stage}" at ${new Date(now).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+                                podStatusText.textContent = `Updated status to "${stage}" at ${timeStr}.`;
                             }
+                            captureOneShotGpsPin(podPreviewThumb?.src ? '' : `Updated status to "${stage}"`);
                         } catch (e) {
                             console.error('Status update failed:', e);
                             showError('Could not update status. Check connection and try again.');
@@ -723,6 +749,7 @@
                                 updatedAt: now
                             });
                             applyDriverStatusUI({ checkStage: 'POD Sent', podDataUrl: dataUrl, podUploadedAt: now });
+                            captureOneShotGpsPin('POD sent to dispatch');
                         } catch (e) {
                             console.error('POD upload failed:', e);
                             showError(e?.message || 'Could not upload POD.');
