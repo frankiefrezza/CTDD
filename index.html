@@ -5054,7 +5054,7 @@
 
                     <div id="multiPieceRowsContainer" class="multi-piece-panel" style="display:none;"></div>
 
-                                        <div class="grid-2">
+                    <div class="grid-3">
                         <div class="field">
                             <div class="label-row">
                                 <label for="miles">Total Miles <span id="milesStatusBadge" style="font-weight:500; color:var(--primary); margin-left:4px;"></span></label>
@@ -5064,7 +5064,13 @@
                             </div>
                             <input type="text" id="miles" placeholder="0" oninput="onManualMilesInput()">
                         </div>
-                                                <div class="field">
+                        <div class="field">
+                            <div class="label-row">
+                                <label for="deadheadMiles">Deadhead Mi</label>
+                            </div>
+                            <input type="text" id="deadheadMiles" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                        <div class="field">
                             <div class="label-row">
                                 <label for="rate">Rate ($)</label>
                             </div>
@@ -5072,11 +5078,7 @@
                         </div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
-                        <div class="field">
-                            <div class="label-row"><label for="deadheadMiles">Deadhead Mi</label></div>
-                            <input type="text" id="deadheadMiles" placeholder="0" oninput="updateDisplay()">
-                        </div>
+                    <div id="editOnlyAccessorialsRow" style="display:none; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
                         <div class="field">
                             <div class="label-row"><label for="detentionPay">Detention ($)</label></div>
                             <input type="text" id="detentionPay" placeholder="0" oninput="updateDisplay()">
@@ -8692,6 +8694,7 @@ RATE: $${rawRate || "0"}`;
         const copyBtn = document.getElementById('copyBtn');
         const dateInput = document.getElementById('editEntryDateInput');
         const previewEl = document.getElementById('editPayWeekPreview');
+        const accessorialsRow = document.getElementById('editOnlyAccessorialsRow');
         if (!banner || !copyBtn) return;
 
         const isPendingSel = isUnassignedUnit(document.getElementById('unitSelect')?.value);
@@ -8711,11 +8714,13 @@ RATE: $${rawRate || "0"}`;
                 updatePayWeekPreviewLabel('editEntryDateInput', 'editPayWeekPreview', effectiveTs);
             }
             banner.classList.add('active');
+            if (accessorialsRow) accessorialsRow.style.display = 'grid';
             copyBtn.innerHTML = isPendingSel
                 ? `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Save Pending Edit`
-                : `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Copy &amp; Save Edit`;
+                : `<svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1-2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Copy &amp; Save Edit`;
         } else {
             banner.classList.remove('active');
+            if (accessorialsRow) accessorialsRow.style.display = 'none';
             if (dateInput) dateInput.value = '';
             if (previewEl) previewEl.textContent = '';
             copyBtn.innerHTML = isPendingSel
