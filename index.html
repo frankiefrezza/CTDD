@@ -7088,6 +7088,18 @@
         });
     }
 
+    function formatShortDispatchUnit(label) {
+        const raw = String(label || '').trim();
+        if (!raw || isUnassignedUnit(raw)) return raw;
+        const m = raw.match(/^(\d+)\s*-\s*(.+)$/);
+        if (!m) return raw;
+        const unit = m[1];
+        const name = m[2].trim();
+        if (/^CONTI\s+TRANS$/i.test(name)) return `${unit} - CONTI TRANS`;
+        const firstPart = name.split(/\s+/)[0];
+        return `${unit} - ${firstPart}`;
+    }
+
     function renderDriverDropdowns() {
         const unitSelect = document.getElementById('unitSelect');
         const driverFilter = document.getElementById('historyDriverFilter');
@@ -7097,17 +7109,20 @@
         const prevFilterVal = driverFilter.value;
 
         const activeDrivers = sortDriversList(driversList).filter(d => d.active !== false);
+        const activeShortLabels = activeDrivers.map(d => formatShortDispatchUnit(d.label));
 
-                unitSelect.innerHTML =
+        unitSelect.innerHTML =
             `<option value="${UNASSIGNED_UNIT}">UNASSIGNED (Pending / Sitting Load)</option>` +
-            (activeDrivers.length
-                ? activeDrivers.map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`).join('')
+            (activeShortLabels.length
+                ? activeShortLabels.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('')
                 : '');
 
-                if (prevUnitVal && (prevUnitVal === UNASSIGNED_UNIT || activeDrivers.some(d => d.label === prevUnitVal))) {
+        if (prevUnitVal && (prevUnitVal === UNASSIGNED_UNIT || activeShortLabels.includes(prevUnitVal))) {
             unitSelect.value = prevUnitVal;
-        } else if (activeDrivers.length > 0) {
-            unitSelect.value = activeDrivers[0].label;
+        } else if (prevUnitVal && activeShortLabels.includes(formatShortDispatchUnit(prevUnitVal))) {
+            unitSelect.value = formatShortDispatchUnit(prevUnitVal);
+        } else if (activeShortLabels.length > 0) {
+            unitSelect.value = activeShortLabels[0];
         }
 
         const allUnitLabels = [];
@@ -10568,7 +10583,8 @@ RATE: $${rawRate || "0"}`;
         const moreDotsIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>`;
         const activeDriverOptionsHtml = sortDriversList(driversList)
             .filter(d => d.active !== false)
-            .map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`)
+            .map(d => formatShortDispatchUnit(d.label))
+            .map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`)
             .join('');
 
         syncActiveTrackingListeners(filtered);
@@ -10909,8 +10925,9 @@ RATE: $${rawRate || "0"}`;
 
         const select = document.getElementById('assignDriverSelect');
         const activeDrivers = sortDriversList(driversList).filter(d => d.active !== false);
+        const activeShortLabels = activeDrivers.map(d => formatShortDispatchUnit(d.label));
         select.innerHTML = `<option value="">-- Choose active driver --</option>` +
-            activeDrivers.map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`).join('');
+            activeShortLabels.map(lbl => `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}</option>`).join('');
 
         const etlWrap = document.getElementById('assignEtlDriverNameWrap');
         const etlInput = document.getElementById('assignEtlDriverName');
@@ -10918,16 +10935,17 @@ RATE: $${rawRate || "0"}`;
         if (etlWrap) etlWrap.style.display = 'none';
 
         const currentUnitStr = String(item.unit || '').trim();
+        const shortCurrent = formatShortDispatchUnit(currentUnitStr);
         const etlMatch = currentUnitStr.match(/^(247\s*-\s*ETL)\s*-\s*(.+)$/i);
 
-        if (!isPending && activeDrivers.some(d => d.label === currentUnitStr)) {
-            select.value = currentUnitStr;
-        } else if (!isPending && etlMatch && activeDrivers.some(d => /^247\s*-\s*ETL$/i.test(d.label))) {
-            select.value = activeDrivers.find(d => /^247\s*-\s*ETL$/i.test(d.label)).label;
+        if (!isPending && activeShortLabels.includes(shortCurrent)) {
+            select.value = shortCurrent;
+        } else if (!isPending && etlMatch && activeShortLabels.some(lbl => /^247\s*-\s*ETL$/i.test(lbl))) {
+            select.value = activeShortLabels.find(lbl => /^247\s*-\s*ETL$/i.test(lbl));
             if (etlWrap) etlWrap.style.display = 'block';
             if (etlInput) etlInput.value = etlMatch[2].trim().toUpperCase();
         } else if (!isPending && /^247\s*-\s*ETL$/i.test(currentUnitStr)) {
-            select.value = activeDrivers.find(d => /^247\s*-\s*ETL$/i.test(d.label))?.label || '';
+            select.value = activeShortLabels.find(lbl => /^247\s*-\s*ETL$/i.test(lbl)) || '';
             if (etlWrap) etlWrap.style.display = 'block';
         }
 
