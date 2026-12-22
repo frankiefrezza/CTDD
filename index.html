@@ -3983,45 +3983,32 @@
             box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.14);
         }
 
-                .drivers-roster-grid {
+        .drivers-roster-grid {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 11px;
             background: transparent;
             border: none;
             box-shadow: none;
             overflow: visible;
         }
 
-        .drivers-table-head,
         .driver-table-row {
             display: grid;
-            grid-template-columns: minmax(210px, 1.35fr) minmax(175px, 1.15fr) minmax(165px, 1.05fr) minmax(150px, 1fr) auto;
-            gap: 14px;
+            grid-template-columns: minmax(255px, 1.25fr) repeat(3, minmax(195px, 1fr)) 130px;
+            gap: 0;
             align-items: center;
-            padding: 13px 18px;
-        }
-
-        .drivers-table-head {
-            background: transparent;
-            border: none;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.45px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            padding-top: 2px;
-            padding-bottom: 2px;
-            padding-left: 22px;
-        }
-
-        .driver-table-row {
+            padding: 14px 16px 14px 14px;
             background: var(--surface);
             border: 1px solid var(--border);
-                        border-left: 6px solid var(--danger);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
+            border-left: 5px solid var(--danger);
+            border-radius: 14px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
             transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.14s ease;
+        }
+
+        .driver-table-row.is-empty-row {
+            padding: 11px 16px 11px 14px;
         }
 
         .driver-table-row:hover {
@@ -4029,10 +4016,10 @@
             border-top-color: var(--border-strong);
             border-right-color: var(--border-strong);
             border-bottom-color: var(--border-strong);
-            box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.16);
+            box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.14);
         }
 
-        .driver-table-row.is-ok { border-left-color: var(--success); }
+        .driver-table-row.is-ok { border-left-color: #10b981; }
         .driver-table-row.is-warn { border-left-color: var(--amber); }
         .driver-table-row.is-expired { border-left-color: var(--danger); }
         .driver-table-row.is-inactive {
@@ -4041,47 +4028,102 @@
         }
 
         .driver-cell-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
             min-width: 0;
+            padding-right: 16px;
+        }
+
+        .driver-unit-badge {
+            width: 58px;
+            height: 40px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            color: #0f172a;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            line-height: 1;
+            text-align: center;
+        }
+        .driver-table-row.is-ok .driver-unit-badge {
+            background: #e9f8f0;
+            border-color: #d1fae5;
+            color: #064e3b;
+        }
+        .driver-table-row.is-warn .driver-unit-badge {
+            background: var(--amber-soft);
+            border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+            color: #78350f;
+        }
+        [data-theme="dark"] .driver-unit-badge {
+            color: var(--text-main);
+            background: var(--surface-sub);
+            border-color: var(--border);
+        }
+        [data-theme="dark"] .driver-table-row.is-ok .driver-unit-badge {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+        [data-theme="dark"] .driver-table-row.is-warn .driver-unit-badge {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
+        }
+
+        .driver-name-wrap {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
         }
 
         .driver-card-title {
-            font-size: 14px;
-            font-weight: 700;
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: -0.15px;
             color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-        }
-
-        .driver-unit-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 6px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            flex-shrink: 0;
+            line-height: 1.2;
         }
 
         .driver-card-sub {
             font-size: 11.5px;
             color: var(--text-muted);
-            margin-top: 4px;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 2px 4px;
-            margin-left: -5px;
+            gap: 4px 6px;
+            margin-left: -4px;
+        }
+
+        .driver-contact-sep {
+            width: 1px;
+            height: 12px;
+            background: var(--border-strong);
+            display: inline-block;
+            flex-shrink: 0;
+            opacity: 0.7;
         }
 
         .driver-contact-copy {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 1px 5px;
+            gap: 5px;
+            padding: 1px 4px;
             margin: 0;
             border-radius: 5px;
             border: 1px solid transparent;
@@ -4098,7 +4140,7 @@
         }
 
         .driver-contact-copy svg {
-            opacity: 0.65;
+            opacity: 0.78;
             flex-shrink: 0;
         }
 
@@ -4127,28 +4169,70 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 5px;
-            padding: 2px 0 2px 14px;
+            gap: 6px;
+            padding: 2px 16px;
             border-left: 1px solid var(--border);
+            min-height: 60px;
         }
 
-        .driver-doc-cell-top {
+        .driver-doc-cell.is-empty-span {
+            grid-column: 2 / 5;
+            min-height: 28px;
+            padding: 2px 16px;
+        }
+
+        .driver-doc-heading {
             display: flex;
             align-items: center;
-            gap: 7px;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+            white-space: nowrap;
+            min-width: 0;
+        }
+
+        .driver-doc-title-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .driver-doc-title-group > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .driver-doc-heading svg {
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+        [data-theme="dark"] .driver-doc-heading svg {
+            color: #60a5fa;
+        }
+
+        .driver-doc-status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .driver-doc-date {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-muted);
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .driver-doc-meta {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
+            font-size: 11.5px;
+            font-weight: 500;
             color: var(--text-muted);
             white-space: nowrap;
             overflow: hidden;
@@ -4156,50 +4240,77 @@
         }
 
         .driver-doc-empty {
-            font-size: 12px;
+            font-size: 15px;
+            font-weight: 500;
             color: var(--text-muted);
             opacity: 0.65;
         }
 
-        .driver-doc-chips {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-wrap: wrap;
-        }
-
-        .driver-thumb-chip {
+        .driver-doc-seg {
             display: inline-flex;
             align-items: center;
-            padding: 2px 7px;
-            border-radius: 5px;
+            flex-shrink: 0;
             border: 1px solid var(--border);
-            background: var(--surface);
+            border-radius: 6px;
+            background: var(--surface-sub);
+            overflow: hidden;
+        }
+
+        .driver-doc-seg-btn {
+            appearance: none;
+            border: none;
+            background: transparent;
             color: var(--primary);
-            font-size: 10.5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.14s ease;
-        }
-
-        .driver-thumb-chip:hover {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-        }
-
-        .doc-status-pill {
-            font-size: 9.5px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 10px;
             font-weight: 700;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            padding: 2px 7px;
-            border-radius: 999px;
+            letter-spacing: 0.1px;
+            line-height: 1;
+            padding: 4px 6px;
+            cursor: pointer;
+            transition: background 0.14s ease, color 0.14s ease;
             white-space: nowrap;
         }
 
+        .driver-doc-seg-btn + .driver-doc-seg-btn {
+            border-left: 1px solid var(--border);
+        }
+
+        .driver-doc-seg-btn:hover {
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+        }
+
+        [data-theme="dark"] .driver-doc-seg {
+            background: rgba(15, 23, 42, 0.55);
+            border-color: var(--border);
+        }
+
+        [data-theme="dark"] .driver-doc-seg-btn {
+            color: #60a5fa;
+        }
+
+        [data-theme="dark"] .driver-doc-seg-btn:hover {
+            background: rgba(59, 130, 246, 0.22);
+            color: #93c5fd;
+        }
+
+        .doc-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            line-height: 1.15;
+        }
+
         .doc-status-pill.ok {
-            background: var(--success-soft);
-            color: #059669;
+            background: #dcfce7;
+            color: #15803d;
         }
 
         .doc-status-pill.warn {
@@ -4218,23 +4329,49 @@
             color: var(--text-muted);
         }
 
-        [data-theme="dark"] .doc-status-pill.ok { color: #34d399; }
+        [data-theme="dark"] .doc-status-pill.ok { background: rgba(16, 185, 129, 0.18); color: #34d399; }
         [data-theme="dark"] .doc-status-pill.warn { color: #fbbf24; }
         [data-theme="dark"] .doc-status-pill.expired { color: #f87171; }
 
         .driver-actions-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+            padding-left: 16px;
+            border-left: 1px solid var(--border);
+            min-height: 44px;
+            white-space: nowrap;
+        }
+
+        .driver-action-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            justify-content: flex-end;
-            white-space: nowrap;
+            justify-content: center;
+            min-width: 98px;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 9px;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+
+        .driver-action-btn:hover {
+            background: rgba(37, 99, 235, 0.16);
+            border-color: var(--primary);
         }
 
         .driver-status-link {
             background: transparent;
             border: none;
-            padding: 4px 6px;
-            font-size: 11.5px;
+            padding: 2px 6px;
+            font-size: 11px;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
@@ -4244,7 +4381,7 @@
 
         .driver-status-link:hover {
             color: var(--text-main);
-            background: var(--surface);
+            background: var(--surface-hover);
         }
 
         #driversViewSearch {
@@ -4252,27 +4389,31 @@
             flex: 1 1 260px;
         }
 
-        @media (max-width: 920px) {
-            .drivers-table-head {
-                display: none;
-            }
+        @media (max-width: 980px) {
             .driver-table-row {
                 grid-template-columns: 1fr;
                 gap: 10px;
                 padding: 14px 16px;
             }
-            .driver-doc-cell::before {
-                content: attr(data-label);
-                font-size: 10px;
-                font-weight: 700;
-                letter-spacing: 0.4px;
-                text-transform: uppercase;
-                color: var(--text-muted);
+            .driver-cell-main {
+                padding-right: 0;
+            }
+            .driver-doc-cell {
+                border-left: none;
+                border-top: 1px solid var(--border);
+                padding: 10px 0 0;
+                min-height: 0;
+            }
+            .driver-doc-cell.is-empty-span {
+                grid-column: 1;
             }
             .driver-actions-cell {
-                justify-content: space-between;
-                padding-top: 8px;
+                flex-direction: row;
+                justify-content: flex-end;
+                border-left: none;
                 border-top: 1px solid var(--border);
+                padding: 10px 0 0;
+                min-height: 0;
             }
         }
 
@@ -7429,20 +7570,23 @@
             return;
         }
 
-                const headerHtml = `
-            <div class="drivers-table-head">
-                <div>Driver</div>
-                <div>Driver's License</div>
-                <div>TWIC Card</div>
-                <div>Insurance</div>
-                <div style="text-align:right;">Actions</div>
-            </div>
-        `;
+        const licDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><circle cx="8.5" cy="11" r="2"></circle><path d="M5.5 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8"></path><line x1="14" y1="10" x2="19" y2="10"></line><line x1="14" y1="14" x2="18" y2="14"></line></svg>`;
+        const twicDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
+        const coiDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`;
+        const phoneMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
+        const mailMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`;
+
+        const statusBadgeIcon = (st) => {
+            if (st === 'ok') return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg>`;
+            if (st === 'warn') return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>`;
+            if (st === 'expired') return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.3 12.9-1.4 1.4L12 13.4l-2.9 2.9-1.4-1.4L10.6 12 7.7 9.1l1.4-1.4L12 10.6l2.9-2.9 1.4 1.4L13.4 12l2.9 2.9z"/></svg>`;
+            return '';
+        };
 
         const rowsHtml = filtered.map(d => {
             const isActive = d.active !== false;
             const sum = getDriverComplianceSummary(d, threshold);
-                        const hasAnyCompliantDoc = [sum.lic, sum.twic, sum.ins].some(item => item.status === 'ok');
+            const hasAnyCompliantDoc = [sum.lic, sum.twic, sum.ins].some(item => item.status === 'ok');
             const rowClass = !isActive
                 ? 'is-inactive'
                 : (sum.expiredDocs.length > 0
@@ -7457,35 +7601,38 @@
                 const slotDef = DOC_SLOTS.find(s => s.key === key);
                 const fullLabel = slotDef ? slotDef.label : shortLabel;
                 const pc = Number(docMeta[key]?.pageCount || 1);
-                const chipLabel = pc > 1 ? `PDF (${pc}p)` : shortLabel;
-                return `<button type="button" class="driver-thumb-chip" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}', ${pc})">${escapeHtml(chipLabel)}</button>`;
+                const chipLabel = pc > 1 ? `PDF ${pc}p` : shortLabel;
+                return `<button type="button" class="driver-doc-seg-btn" title="Open ${escapeHtml(fullLabel)}" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}', ${pc})">${escapeHtml(chipLabel)}</button>`;
             };
 
-            const renderDocCell = (label, statusObj, expDate, numText, extraLabel, chipsHtml) => {
-                const hasData = Boolean(expDate || numText || extraLabel || chipsHtml);
+            const renderDocCell = (iconHtml, label, statusObj, subLine, chipsHtml) => {
+                const hasData = Boolean(statusObj.status !== 'missing' || subLine || chipsHtml);
+                const segHtml = chipsHtml ? `<div class="driver-doc-seg">${chipsHtml}</div>` : '';
                 if (!hasData) {
-                    return `<div class="driver-doc-cell" data-label="${escapeHtml(label)}"><span class="driver-doc-empty">—</span></div>`;
+                    return `
+                        <div class="driver-doc-cell" data-label="${escapeHtml(label)}">
+                            <div class="driver-doc-heading"><span class="driver-doc-title-group">${iconHtml}<span>${escapeHtml(label)}</span></span></div>
+                            <span class="driver-doc-empty">—</span>
+                        </div>
+                    `;
                 }
-                const metaLine = [
-                    extraLabel ? escapeHtml(extraLabel) : '',
-                    numText ? '#' + escapeHtml(numText) : ''
-                ].filter(Boolean).join(' · ');
-
                 return `
                     <div class="driver-doc-cell" data-label="${escapeHtml(label)}">
-                        <div class="driver-doc-cell-top">
-                            <span class="doc-status-pill ${statusObj.status}">${escapeHtml(statusObj.label)}</span>
-                                                        ${expDate ? `<span class="driver-doc-date"><span style="color:var(--text-muted); font-weight:600; font-size:10.5px; letter-spacing:0.2px; margin-right:3px;">EXP:</span>${formatDisplayIsoDate(expDate)}</span>` : ''}
+                        <div class="driver-doc-heading">
+                            <span class="driver-doc-title-group">${iconHtml}<span>${escapeHtml(label)}</span></span>
+                            ${segHtml}
                         </div>
-                        ${metaLine ? `<div class="driver-doc-meta" title="${metaLine}">${metaLine}</div>` : ''}
-                        ${chipsHtml ? `<div class="driver-doc-chips">${chipsHtml}</div>` : ''}
+                        <div class="driver-doc-status-row">
+                            <span class="doc-status-pill ${statusObj.status}">${statusBadgeIcon(statusObj.status)}<span>${escapeHtml(statusObj.label)}</span></span>
+                        </div>
+                        ${subLine ? `<div class="driver-doc-meta" title="${escapeHtml(subLine)}">${escapeHtml(subLine)}</div>` : ''}
                     </div>
                 `;
             };
 
             const licChips = slotChip('licenseFront', 'Front') + slotChip('licenseBack', 'Back');
             const twicChips = slotChip('twicFront', 'Front') + slotChip('twicBack', 'Back');
-            const insChips = slotChip('insuranceDoc', 'Photo');
+            const insChips = slotChip('insuranceDoc', 'View');
 
             const hasAnyDocData = Boolean(
                 d.licenseNum || d.licenseExp || d.licenseState ||
@@ -7495,43 +7642,60 @@
             );
 
             const parts = String(d.label || '').split(/\s*-\s*/);
-            const titleHtml = parts.length >= 2
-                ? `<span class="driver-unit-tag">${escapeHtml(parts[0])}</span><span>${escapeHtml(parts.slice(1).join(' - '))}</span>`
-                : `<span>${escapeHtml(d.label)}</span>`;
+            const unitText = parts.length >= 2 ? parts[0].trim() : '';
+            const nameText = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : String(d.label || '').trim();
 
-            const contactCopyIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
             const metaParts = [];
             if (d.phone) {
                 const formattedPhone = formatPhoneNumberUS(d.phone);
-                metaParts.push(`<button type="button" class="driver-contact-copy" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(formattedPhone)}', this)" title="Click to copy phone number"><span>${escapeHtml(formattedPhone)}</span>${contactCopyIcon}</button>`);
+                metaParts.push(`<button type="button" class="driver-contact-copy" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(formattedPhone)}', this)" title="Click to copy phone number">${phoneMiniIcon}<span>${escapeHtml(formattedPhone)}</span></button>`);
             }
             if (d.email) {
-                metaParts.push(`<button type="button" class="driver-contact-copy" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(d.email)}', this)" title="Click to copy email address"><span>${escapeHtml(d.email)}</span>${contactCopyIcon}</button>`);
+                metaParts.push(`<button type="button" class="driver-contact-copy" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(d.email)}', this)" title="Click to copy email address">${mailMiniIcon}<span>${escapeHtml(d.email)}</span></button>`);
             }
 
+            const licSub = d.licenseExp
+                ? `Exp: ${formatDisplayIsoDate(d.licenseExp)}`
+                : [d.licenseState, d.licenseNum ? '#' + d.licenseNum : ''].filter(Boolean).join(' · ');
+            const twicSub = d.twicExp
+                ? `Exp: ${formatDisplayIsoDate(d.twicExp)}`
+                : (d.twicNum ? `#${d.twicNum}` : '');
+            const coiSub = [
+                d.insuranceProvider || '',
+                d.insurancePolicy ? (d.insuranceProvider ? `#${d.insurancePolicy}` : `Policy #${d.insurancePolicy}`) : '',
+                (!d.insuranceProvider && !d.insurancePolicy && d.insuranceExp) ? `Exp: ${formatDisplayIsoDate(d.insuranceExp)}` : ''
+            ].filter(Boolean).join(' · ');
+
             return `
-                <div class="driver-table-row ${rowClass}">
+                <div class="driver-table-row ${rowClass} ${!hasAnyDocData ? 'is-empty-row' : ''}">
                     <div class="driver-cell-main">
-                        <div class="driver-card-title">
-                            ${titleHtml}
-                            ${!isActive ? '<span class="status-badge inactive">Inactive</span>' : ''}
+                        <div class="driver-unit-badge">${escapeHtml(unitText || '—')}</div>
+                        <div class="driver-name-wrap">
+                            <div class="driver-card-title">
+                                <span>${escapeHtml(nameText)}</span>
+                                ${!isActive ? '<span class="status-badge inactive">Inactive</span>' : ''}
+                            </div>
+                            ${metaParts.length ? `<div class="driver-card-sub">${metaParts.join('<span class="driver-contact-sep"></span>')}</div>` : ''}
                         </div>
-                        ${metaParts.length ? `<div class="driver-card-sub">${metaParts.join('<span class="meta-dot">·</span>')}</div>` : ''}
                     </div>
 
-                    ${renderDocCell("Driver's License", sum.lic, d.licenseExp, d.licenseNum, d.licenseState, licChips)}
-                    ${renderDocCell("TWIC Card", sum.twic, d.twicExp, d.twicNum, '', twicChips)}
-                    ${renderDocCell("Insurance", sum.ins, d.insuranceExp, d.insurancePolicy, d.insuranceProvider, insChips)}
+                    ${hasAnyDocData ? `
+                        ${renderDocCell(licDocIcon, 'Driver License', sum.lic, licSub, licChips)}
+                        ${renderDocCell(twicDocIcon, 'TWIC Card', sum.twic, twicSub, twicChips)}
+                        ${renderDocCell(coiDocIcon, 'COI', sum.ins, coiSub, insChips)}
+                    ` : `
+                        <div class="driver-doc-cell is-empty-span"><span class="driver-doc-empty">—</span></div>
+                    `}
 
-                                        <div class="driver-actions-cell">
+                    <div class="driver-actions-cell">
+                        <button type="button" class="driver-action-btn" onclick="openDriverProfileModal('${escapeJsArg(d.id)}')">${hasAnyDocData ? 'Edit / Docs' : 'Add Docs'}</button>
                         ${!isActive ? `<button type="button" class="driver-status-link" onclick="toggleDriverActiveStatus('${escapeJsArg(d.id)}')">Set Active</button>` : ''}
-                        <button type="button" class="btn-sm primary-tint" onclick="openDriverProfileModal('${escapeJsArg(d.id)}')">${hasAnyDocData ? 'Edit / Docs' : 'Add Docs'}</button>
                     </div>
                 </div>
             `;
         }).join('');
 
-        gridEl.innerHTML = headerHtml + rowsHtml;
+        gridEl.innerHTML = rowsHtml;
     }
 
     function setDriversQuickFilter(mode) {
