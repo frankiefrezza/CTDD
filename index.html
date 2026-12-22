@@ -4600,6 +4600,59 @@
         .active-loads-grid {
             align-items: start;
         }
+        .alc-split-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+        .alc-col-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px 2px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .alc-col-head-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .alc-col-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .alc-col-dot.active { background: var(--primary); }
+        .alc-col-dot.pending { background: var(--purple); }
+        .alc-col-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 18px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .alc-col-empty {
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 20px 14px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            background: var(--surface-subtle);
+        }
         .active-load-card.alc-v2 {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -6133,11 +6186,6 @@
                     <button type="button" id="copyBtn" class="action-btn copy-btn" onclick="copyDispatch(true)">
                         <svg style="margin-right:8px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                         Copy &amp; Log Load
-                    </button>
-                </div>
-                <div id="cnwRcBuilderBtnWrap" style="display:none; margin-top:8px;">
-                    <button type="button" class="action-btn clear-btn" style="width:100%; border-color:rgba(22,119,255,0.35); color:var(--primary); background:var(--primary-soft);" onclick="openCnwRcFromBuilder()">
-                        Generate CNW Rate Confirmation (PDF)
                     </button>
                 </div>
                 <div class="shortcut-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy only</a> · <a href="#" onclick="saveAsPendingLoad(); return false;" style="color:var(--purple); text-decoration:none; font-weight:600;">Save as pending (no copy)</a></div>
@@ -10950,7 +10998,10 @@ RATE: $${rawRate || "0"}`;
         syncActiveTrackingListeners(filtered);
         updateToggleAllActiveLoadsBtn(filtered.map(r => r.id));
 
-        gridEl.innerHTML = filtered.map(item => {
+        const activeItems = filtered.filter(item => !isPendingLoad(item));
+        const unassignedItems = filtered.filter(item => isPendingLoad(item));
+
+        const renderLoadCardHtml = (item) => {
             const isPending = isPendingLoad(item);
             const st = String(item.status || 'active').toLowerCase();
             const isResched = !isPending && st === 'rescheduled';
@@ -11223,7 +11274,28 @@ RATE: $${rawRate || "0"}`;
                     </div>
                 </div>
             `;
-        }).join('');
+        };
+
+        gridEl.innerHTML = `
+            <div class="alc-split-col">
+                <div class="alc-col-head">
+                    <span class="alc-col-head-left"><span class="alc-col-dot active"></span>Active Loads</span>
+                    <span class="alc-col-count">${activeItems.length}</span>
+                </div>
+                ${activeItems.length > 0
+                    ? activeItems.map(renderLoadCardHtml).join('')
+                    : `<div class="alc-col-empty">No active loads</div>`}
+            </div>
+            <div class="alc-split-col">
+                <div class="alc-col-head">
+                    <span class="alc-col-head-left"><span class="alc-col-dot pending"></span>Unassigned</span>
+                    <span class="alc-col-count">${unassignedItems.length}</span>
+                </div>
+                ${unassignedItems.length > 0
+                    ? unassignedItems.map(renderLoadCardHtml).join('')
+                    : `<div class="alc-col-empty">No unassigned loads</div>`}
+            </div>
+        `;
     }
 
     async function persistLoadStatusUpdate(updatedRecord, statusLabel) {
