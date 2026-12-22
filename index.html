@@ -10100,6 +10100,17 @@ RATE: $${rawRate || "0"}`;
                     ${quickAssignBarHtml}
 
                     <div class="active-status-block">
+                        ${item.trackingToken ? `
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; color:var(--text-muted); padding:0 2px;">
+                                <span style="display:inline-flex; align-items:center; gap:5px; font-weight:600; color:var(--success);">
+                                    <span style="width:6px; height:6px; border-radius:50%; background:var(--success); display:inline-block;"></span>
+                                    Synced with Live Tracking
+                                </span>
+                                ${livePodCache.has(item.trackingToken)
+                                    ? `<button type="button" class="driver-thumb-chip" onclick="viewLiveLoadPod('${escapeJsArg(item.trackingToken)}', '${escapeJsArg((item.unit || 'Load') + (item.orderNum ? ' · ORD ' + item.orderNum : '') + ' · POD')}')">View POD</button>`
+                                    : `<span style="font-size:10.5px;">Waiting for POD</span>`}
+                            </div>
+                        ` : ''}
                         <div class="checkcall-strip">
                             ${['Dispatched', 'At PU', 'Loaded', 'At DEL', 'POD Sent'].map(stage => `
                                 <button type="button" class="checkcall-pill ${item.checkStage === stage ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${stage}')">${stage}</button>
