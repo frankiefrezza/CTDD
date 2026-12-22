@@ -4597,6 +4597,9 @@
             }
         }
         /* ===== ACTIVE LOAD CARD v2 (Compact Clean Design) ===== */
+        .active-loads-grid {
+            align-items: start;
+        }
         .active-load-card.alc-v2 {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -4608,6 +4611,10 @@
             flex-direction: column;
             gap: 0;
             animation: none;
+            transition: box-shadow 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+        }
+        .active-load-card.alc-v2.is-collapsed {
+            padding: 12px 14px 11px;
         }
         .active-load-card.alc-v2.is-pending { border-left-color: var(--purple); }
         .active-load-card.alc-v2.is-rescheduled { border-left-color: var(--amber); }
@@ -4621,6 +4628,133 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .alc-head-right {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .alc-chevron-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+            margin-top: 1px;
+            transition: transform 0.18s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+        .alc-chevron-btn:hover {
+            color: var(--text-main);
+            border-color: var(--border-strong);
+            background: var(--surface);
+        }
+        .active-load-card.alc-v2:not(.is-collapsed) .alc-chevron-btn svg {
+            transform: rotate(180deg);
+        }
+        .alc-summary-strip {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 9px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-muted);
+            min-width: 0;
+        }
+        .active-load-card.alc-v2.is-collapsed .alc-summary-strip {
+            display: flex;
+        }
+        .alc-summary-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+            overflow: hidden;
+        }
+        .alc-summary-ord {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 11.5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 1px 6px;
+            border-radius: 5px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+        }
+        .alc-summary-ord:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .alc-summary-route {
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 12px;
+        }
+        .alc-summary-arrow {
+            color: var(--text-muted);
+            margin: 0 3px;
+            font-weight: 500;
+        }
+        .alc-mini-progress {
+            display: none;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            margin-top: 9px;
+        }
+        .active-load-card.alc-v2.is-collapsed .alc-mini-progress {
+            display: grid;
+        }
+        .alc-mini-seg {
+            height: 4px;
+            border-radius: 999px;
+            background: var(--border);
+            transition: background 0.15s ease;
+        }
+        .alc-mini-seg.done {
+            background: #22c55e;
+        }
+        .alc-mini-seg.current {
+            background: var(--primary);
+        }
+        .alc-expand-body {
+            display: flex;
+            flex-direction: column;
+        }
+        .active-load-card.alc-v2.is-collapsed .alc-expand-body {
+            display: none;
+        }
+        .alc-broker-inline {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            background: rgba(22, 119, 255, 0.1);
+            color: var(--primary);
+        }
+        [data-theme="dark"] .alc-broker-inline {
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
         }
         .alc-unit-name {
             font-size: 16px;
@@ -6049,9 +6183,14 @@
                 </select>
                 <input type="search" id="activeLoadSearch" placeholder="Search Order #, PU #, or Broker..." oninput="renderActiveLoads()">
             </div>
-            <button type="button" class="btn-sm primary-tint" onclick="switchTab('builder')">
-                + New Dispatch
-            </button>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                <button type="button" id="toggleAllActiveLoadsBtn" class="btn-sm" onclick="toggleAllActiveLoads()" title="Expand or collapse all active load cards">
+                    Expand All
+                </button>
+                <button type="button" class="btn-sm primary-tint" onclick="switchTab('builder')">
+                    + New Dispatch
+                </button>
+            </div>
         </div>
 
         <div id="activeLoadsGrid" class="active-loads-grid"></div>
@@ -10679,6 +10818,62 @@ RATE: $${rawRate || "0"}`;
     window.startInlineRateEdit = startInlineRateEdit;
     window.finishInlineRateEdit = finishInlineRateEdit;
 
+    const expandedActiveLoadIds = new Set();
+
+    function extractShortCityState(addr) {
+        const lines = String(addr || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        if (!lines.length) return '—';
+        // Search from bottom for a "CITY, ST" (optionally with ZIP) line
+        for (let i = lines.length - 1; i >= 0; i--) {
+            const m = lines[i].match(/^([A-Za-z0-9.\s'\-\/]+,\s*[A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?\b/i);
+            if (m) return m[1].toUpperCase();
+        }
+        return lines[0].toUpperCase();
+    }
+
+    function updateToggleAllActiveLoadsBtn(visibleIds) {
+        const btn = document.getElementById('toggleAllActiveLoadsBtn');
+        if (!btn) return;
+        const ids = Array.isArray(visibleIds) ? visibleIds : dispatchRecords.filter(isLoadActiveState).map(r => r.id);
+        const allOpen = ids.length > 0 && ids.every(id => expandedActiveLoadIds.has(id));
+        btn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+    }
+
+    function toggleActiveLoadCard(id) {
+        if (!id) return;
+        if (expandedActiveLoadIds.has(id)) expandedActiveLoadIds.delete(id);
+        else expandedActiveLoadIds.add(id);
+        renderActiveLoads();
+    }
+
+    function toggleAllActiveLoads() {
+        const statusFilter = document.getElementById('activeStatusFilter')?.value || 'ALL';
+        const driverFilter = document.getElementById('activeDriverFilter')?.value || 'ALL';
+        const searchQuery = (document.getElementById('activeLoadSearch')?.value || '').trim().toUpperCase();
+        const visibleIds = dispatchRecords.filter(isLoadActiveState).filter(item => {
+            const effectiveStatus = isPendingLoad(item) ? 'pending' : String(item.status || 'active').toLowerCase();
+            if (statusFilter !== 'ALL' && effectiveStatus !== statusFilter) return false;
+            const normalizedUnit = isUnassignedUnit(item.unit) ? UNASSIGNED_UNIT : item.unit;
+            if (driverFilter !== 'ALL' && normalizedUnit !== driverFilter) return false;
+            if (searchQuery) {
+                const hay = `${item.orderNum || ''} ${item.puNum || ''} ${item.broker || ''} ${item.unit || ''} ${item.previousUnit || ''}`.toUpperCase();
+                if (!hay.includes(searchQuery)) return false;
+            }
+            return true;
+        }).map(r => r.id);
+
+        const allOpen = visibleIds.length > 0 && visibleIds.every(id => expandedActiveLoadIds.has(id));
+        if (allOpen) {
+            visibleIds.forEach(id => expandedActiveLoadIds.delete(id));
+        } else {
+            visibleIds.forEach(id => expandedActiveLoadIds.add(id));
+        }
+        renderActiveLoads();
+    }
+
+    window.toggleActiveLoadCard = toggleActiveLoadCard;
+    window.toggleAllActiveLoads = toggleAllActiveLoads;
+
     function renderActiveLoads() {
         const gridEl = document.getElementById('activeLoadsGrid');
         if (!gridEl) return;
@@ -10753,6 +10948,7 @@ RATE: $${rawRate || "0"}`;
             .join('');
 
         syncActiveTrackingListeners(filtered);
+        updateToggleAllActiveLoadsBtn(filtered.map(r => r.id));
 
         gridEl.innerHTML = filtered.map(item => {
             const isPending = isPendingLoad(item);
@@ -10850,22 +11046,49 @@ RATE: $${rawRate || "0"}`;
             const currentStageIdx = checkStages.findIndex(s => s.val === item.checkStage);
 
             const hasRefRow = item.broker || item.orderNum || item.puNum || (isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit));
+            const isExpanded = expandedActiveLoadIds.has(item.id);
+            const puShort = extractShortCityState(item.puAddr);
+            const delShort = extractShortCityState(item.delAddr);
+            const chevronIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
             return `
-                <div class="active-load-card alc-v2 ${cardClass}">
-                    <div class="alc-head-row">
+                <div class="active-load-card alc-v2 ${cardClass} ${isExpanded ? '' : 'is-collapsed'}">
+                    <div class="alc-head-row" onclick="toggleActiveLoadCard('${escapeJsArg(item.id)}')" title="${isExpanded ? 'Click to collapse load details' : 'Click to expand full load details'}">
                         <div style="min-width:0; flex:1;">
                             <div class="alc-unit-name">${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</div>
                             <div class="alc-status-age">
                                 <span class="alc-status-badge ${pillClass}">${pillLabel}</span>
+                                ${(!isExpanded && item.broker) ? `<span class="alc-broker-inline">${escapeHtml(item.broker)}</span>` : ''}
                                 <span class="alc-age">${ageText}</span>
                             </div>
                         </div>
-                        <div class="alc-rate-col">
-                            <div class="alc-rate-amt ${rateNum > 0 ? '' : 'is-zero'}" onclick="startInlineRateEdit('${escapeJsArg(item.id)}', this)" title="Click to edit rate">${formatCurrency(rateNum)}</div>
-                            ${rpmTextV2 ? `<div class="alc-rate-sub">${rpmTextV2}</div>` : ''}
+                        <div class="alc-head-right">
+                            <div class="alc-rate-col">
+                                <div class="alc-rate-amt ${rateNum > 0 ? '' : 'is-zero'}" onclick="event.stopPropagation(); startInlineRateEdit('${escapeJsArg(item.id)}', this)" title="Click to edit rate">${formatCurrency(rateNum)}</div>
+                                ${rpmTextV2 ? `<div class="alc-rate-sub">${rpmTextV2}</div>` : ''}
+                            </div>
+                            <button type="button" class="alc-chevron-btn" onclick="event.stopPropagation(); toggleActiveLoadCard('${escapeJsArg(item.id)}')" aria-expanded="${isExpanded ? 'true' : 'false'}" aria-label="${isExpanded ? 'Collapse load card' : 'Expand load card'}" title="${isExpanded ? 'Collapse' : 'Expand'}">
+                                ${chevronIcon}
+                            </button>
                         </div>
                     </div>
+
+                    <div class="alc-summary-strip" onclick="toggleActiveLoadCard('${escapeJsArg(item.id)}')">
+                        <div class="alc-summary-left">
+                            ${item.orderNum ? `<span class="alc-summary-ord" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #">${escapeHtml(item.orderNum)}</span>` : ''}
+                            <span class="alc-summary-route" title="${escapeHtml(puShort + ' → ' + delShort)}">${escapeHtml(puShort)}<span class="alc-summary-arrow">&rarr;</span>${escapeHtml(delShort)}</span>
+                        </div>
+                        <span class="alc-time-pill pu" style="flex-shrink:0;">${escapeHtml(item.puTime || 'ASAP')}</span>
+                    </div>
+
+                    <div class="alc-mini-progress" aria-hidden="true">
+                        ${checkStages.map((_, idx) => {
+                            const cls = idx === currentStageIdx ? 'current' : (idx < currentStageIdx ? 'done' : '');
+                            return `<span class="alc-mini-seg ${cls}"></span>`;
+                        }).join('')}
+                    </div>
+
+                    <div class="alc-expand-body">
 
                     ${hasRefRow ? `
                         <div class="alc-refs-row">
@@ -10996,6 +11219,7 @@ RATE: $${rawRate || "0"}`;
                                 </div>
                             </div>
                         </div>
+                    </div>
                     </div>
                 </div>
             `;
