@@ -2126,7 +2126,7 @@
             gap: 18px;
         }
 
-                        .active-load-card {
+        .active-load-card {
             position: relative;
             background: var(--surface);
             border: 1px solid var(--border);
@@ -2136,7 +2136,7 @@
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
@@ -2144,7 +2144,7 @@
             transform: translateY(-1px);
             border-color: var(--border-strong);
             border-left-color: var(--primary);
-            box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.1);
         }
 
         .active-load-card.is-rescheduled {
@@ -2159,15 +2159,14 @@
             border-left-color: var(--purple);
         }
 
-                .active-load-card.is-pending:hover {
+        .active-load-card.is-pending:hover {
             border-left-color: var(--purple);
         }
 
         .active-load-card:not(.is-pending):not(.is-rescheduled) {
-            border-color: color-mix(in srgb, var(--primary) 26%, var(--border));
+            border-color: var(--border);
             border-left-color: var(--primary);
-            box-shadow: var(--shadow-card), -2px 0 12px -4px rgba(37, 99, 235, 0.22);
-            animation: activeCardBarPulse 2.6s ease-in-out infinite;
+            animation: activeCardBarPulse 2.8s ease-in-out infinite;
         }
 
         .active-load-card:not(.is-pending):not(.is-rescheduled):hover {
@@ -2177,11 +2176,9 @@
         @keyframes activeCardBarPulse {
             0%, 100% {
                 border-left-color: var(--primary);
-                box-shadow: var(--shadow-card), -2px 0 8px -4px rgba(37, 99, 235, 0.14);
             }
             50% {
-                border-left-color: color-mix(in srgb, var(--primary) 55%, #ffffff);
-                box-shadow: var(--shadow-card), -3px 0 16px -2px rgba(37, 99, 235, 0.38);
+                border-left-color: color-mix(in srgb, var(--primary) 58%, #ffffff);
             }
         }
 
@@ -2195,6 +2192,8 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 14px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--border);
         }
 
         .active-header-left {
@@ -2214,11 +2213,11 @@
         }
 
         .active-meta-line {
-            margin-top: 4px;
+            margin-top: 8px;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            gap: 6px;
             font-size: 12px;
             color: var(--text-muted);
         }
@@ -2231,45 +2230,79 @@
         .broker-pill {
             display: inline-flex;
             align-items: center;
+            height: 24px;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.25px;
-            padding: 1px 7px;
-            border-radius: 5px;
+            letter-spacing: 0.35px;
+            padding: 0 8px;
+            border-radius: 6px;
             background: var(--primary-soft);
+            border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
             color: var(--primary);
         }
 
         .meta-copy-link {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            height: 24px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 11.5px;
             font-weight: 600;
             color: var(--text-main);
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
             cursor: pointer;
-            padding: 1px 4px;
-            margin: 0 -4px;
-            border-radius: 4px;
-            transition: background 0.14s ease, color 0.14s ease;
+            padding: 0 8px;
+            margin: 0;
+            border-radius: 6px;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        }
+
+        .meta-copy-link .ref-label {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .meta-copy-link svg {
+            color: var(--text-muted);
+            flex-shrink: 0;
         }
 
         .meta-copy-link:hover {
             background: var(--primary-soft);
+            border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+            color: var(--primary);
+        }
+
+        .meta-copy-link:hover svg,
+        .meta-copy-link:hover .ref-label {
             color: var(--primary);
         }
 
         .meta-copy-link.copied-flash {
             background: var(--success-soft);
+            border-color: color-mix(in srgb, var(--success) 30%, transparent);
             color: #059669;
         }
 
-        [data-theme="dark"] .meta-copy-link.copied-flash {
+        .meta-copy-link.copied-flash svg,
+        .meta-copy-link.copied-flash .ref-label {
+            color: #059669;
+        }
+
+        [data-theme="dark"] .meta-copy-link.copied-flash,
+        [data-theme="dark"] .meta-copy-link.copied-flash svg,
+        [data-theme="dark"] .meta-copy-link.copied-flash .ref-label {
             color: #34d399;
         }
 
         .meta-age-text {
+            font-size: 12px;
             font-weight: 500;
             color: var(--text-muted);
         }
@@ -2279,17 +2312,34 @@
             font-weight: 600;
         }
 
+        .meta-prev-chip {
+            display: inline-flex;
+            align-items: center;
+            height: 24px;
+            padding: 0 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--surface-sub);
+            border: 1px dashed var(--border-strong);
+        }
+
         .active-rate-box {
             text-align: right;
             flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
         }
 
-                .active-rate-value {
+        .active-rate-value {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
             color: #059669;
-            line-height: 1.2;
+            line-height: 1.15;
             cursor: pointer;
             padding: 2px 6px;
             margin: -2px -6px 0 0;
@@ -2423,12 +2473,23 @@
         [data-theme="dark"] .load-status-pill.completed { color: #34d399; }
         [data-theme="dark"] .load-status-pill.canceled { color: #f87171; }
 
+        /* Unified Route + Freight Panel */
+        .active-route-panel {
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 11px 12px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         /* Clean Route Timeline */
         .active-route-timeline {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            padding: 2px 0;
+            gap: 11px;
+            padding: 0;
             position: relative;
         }
 
@@ -2470,7 +2531,7 @@
         .route-connector-line {
             position: absolute;
             top: 15px;
-            bottom: -18px;
+            bottom: -16px;
             left: 50%;
             width: 1.5px;
             background: var(--border-strong);
@@ -2484,9 +2545,9 @@
         .stop-facility-line {
             display: block;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 650;
             color: var(--text-main);
-            line-height: 1.3;
+            line-height: 1.28;
             word-break: break-word;
         }
 
@@ -2495,7 +2556,7 @@
             font-size: 12px;
             line-height: 1.38;
             color: var(--text-muted);
-            margin-top: 1px;
+            margin-top: 2px;
             white-space: pre-line;
             word-break: break-word;
         }
@@ -2503,7 +2564,7 @@
         .route-stop-aside {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
             padding-top: 1px;
         }
@@ -2512,8 +2573,9 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             font-weight: 600;
-            color: var(--text-muted);
-            background: var(--surface-sub);
+            color: var(--text-main);
+            background: var(--surface);
+            border: 1px solid var(--border);
             padding: 2px 7px;
             border-radius: 5px;
             white-space: nowrap;
@@ -2534,7 +2596,8 @@
         }
 
         .stop-copy-btn:hover {
-            background: var(--surface-hover);
+            background: var(--surface);
+            border-color: var(--border);
             color: var(--primary);
         }
 
@@ -2560,17 +2623,17 @@
             color: #fcd34d;
         }
 
-                /* Anchored Freight Strip */
+        /* Anchored Freight Strip inside Route Panel */
         .active-specs-line {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 7px 11px;
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 9px 0 0;
+            border-top: 1px dashed var(--border-strong);
+            background: transparent;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-main);
         }
 
@@ -2583,7 +2646,27 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            gap: 6px;
+        }
+
+        .spec-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 25px;
+            padding: 0 9px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .spec-chip svg {
+            color: var(--text-muted);
+            flex-shrink: 0;
         }
 
         /* Quick Assign (Pending Only) */
@@ -2624,40 +2707,54 @@
             display: flex;
         }
 
-        /* Single-Row Action Footer */
-                .checkcall-strip {
+        /* Unified Status & Check-Call Block */
+        .active-status-block {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 5px;
-            margin-top: 8px;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .checkcall-strip {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 3px;
+            padding: 3px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin-top: 0;
         }
 
         .checkcall-pill {
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--surface-sub);
+            padding: 5px 4px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
             color: var(--text-muted);
             cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             transition: all 0.14s ease;
         }
 
         .checkcall-pill:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            background: var(--surface);
+            color: var(--text-main);
         }
 
         .checkcall-pill.active {
             background: var(--primary);
             border-color: var(--primary);
             color: #ffffff;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
         }
 
         .checkcall-note-row {
-            margin-top: 7px;
+            margin-top: 0;
             display: flex;
             gap: 6px;
             align-items: center;
@@ -2666,18 +2763,19 @@
         .checkcall-note-input {
             width: 100%;
             font-size: 12px;
-            padding: 6px 9px;
+            padding: 7px 10px;
             border-radius: 7px;
             border: 1px solid var(--border);
-            background: var(--surface-sub);
+            background: var(--surface);
             color: var(--text-main);
-            transition: border-color 0.14s ease, background 0.14s ease;
+            transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
         }
 
         .checkcall-note-input:focus {
             outline: none;
             border-color: var(--primary);
             background: var(--surface);
+            box-shadow: 0 0 0 3px var(--primary-soft);
         }
 
         .invoice-pill {
@@ -3971,10 +4069,56 @@
         .driver-card-sub {
             font-size: 11.5px;
             color: var(--text-muted);
-            margin-top: 3px;
-            white-space: nowrap;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+        }
+
+        .driver-contact-copy {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 6px;
+            margin: 0;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+            max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .driver-contact-copy svg {
+            opacity: 0.65;
+            flex-shrink: 0;
+        }
+
+        .driver-contact-copy:hover {
+            background: var(--primary-soft);
+            border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+            color: var(--primary);
+        }
+
+        .driver-contact-copy:hover svg {
+            opacity: 1;
+        }
+
+        .driver-contact-copy.copied-flash {
+            background: var(--success-soft);
+            border-color: color-mix(in srgb, var(--success) 30%, transparent);
+            color: #059669;
+        }
+
+        [data-theme="dark"] .driver-contact-copy.copied-flash {
+            color: #34d399;
         }
 
         .driver-doc-cell {
@@ -4431,7 +4575,7 @@
             <button type="button" class="modal-close" onclick="closeDriverProfileModal()" aria-label="Close">&times;</button>
         </div>
         <div class="modal-body" style="overflow-y: auto;">
-            <form id="driverProfileForm" onsubmit="handleSaveDriverProfile(event)" autocomplete="off">
+            <form id="driverProfileForm" onsubmit="handleSaveDriverProfile(event)" autocomplete="off" novalidate>
                 <div class="profile-section-box">
                     <div class="profile-section-title">
                         <span>Basic Driver Information</span>
@@ -4453,7 +4597,7 @@
                     <div class="grid-2">
                         <div class="field">
                             <label for="dpPhone">Phone Number</label>
-                            <input type="tel" id="dpPhone" placeholder="e.g. (336) 555-0192">
+                            <input type="tel" id="dpPhone" placeholder="e.g. (336) 555-0192" oninput="this.value = formatPhoneNumberUS(this.value)" maxlength="14">
                         </div>
                         <div class="field">
                             <label for="dpEmail">Email (Optional)</label>
@@ -4563,9 +4707,15 @@
         </div>
         <div class="modal-body" style="text-align:center;">
             <img id="docPreviewImg" class="doc-preview-img" src="" alt="Driver Document">
-                        <div class="confirm-actions" style="margin-top: 14px; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-                <div style="display: flex; gap: 8px; align-items: center;">
+            <div id="docPreviewPager" style="display:none; align-items:center; justify-content:center; gap:10px; margin-top:12px;">
+                <button type="button" id="docPreviewPrevBtn" class="btn-sm" onclick="changeDocPreviewPage(-1)">&larr; Prev</button>
+                <span id="docPreviewPageLabel" style="font-size:12px; font-weight:600; color:var(--text-muted); min-width:86px; text-align:center;">Page 1 of 1</span>
+                <button type="button" id="docPreviewNextBtn" class="btn-sm" onclick="changeDocPreviewPage(1)">Next &rarr;</button>
+            </div>
+            <div class="confirm-actions" style="margin-top: 14px; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                     <button type="button" id="docPreviewSaveBtn" class="btn-sm primary-tint" onclick="saveCurrentDocPreview()">Save Image</button>
+                    <button type="button" id="docPreviewPdfBtn" class="btn-sm primary-tint" onclick="saveCurrentDocAsPdf()">Save PDF</button>
                     <button type="button" id="docPreviewShareBtn" class="btn-sm" onclick="shareCurrentDocPreview()">Share</button>
                 </div>
                 <button type="button" class="btn-confirm-cancel" onclick="closeDocPreview()">Close</button>
@@ -6685,7 +6835,7 @@
         { key: 'licenseBack', label: 'License Back', accept: 'image/*' },
         { key: 'twicFront', label: 'TWIC Front', accept: 'image/*' },
         { key: 'twicBack', label: 'TWIC Back', accept: 'image/*' },
-        { key: 'insuranceDoc', label: 'Insurance Card / COI (Photo)', accept: 'image/*' }
+        { key: 'insuranceDoc', label: 'Insurance Card / COI (Photo or PDF)', accept: 'image/*,application/pdf,.pdf' }
     ];
 
     let editingDriverProfileId = null;
@@ -6901,7 +7051,9 @@
                 if (!docMeta[key]?.hasFile) return '';
                 const slotDef = DOC_SLOTS.find(s => s.key === key);
                 const fullLabel = slotDef ? slotDef.label : shortLabel;
-                return `<button type="button" class="driver-thumb-chip" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}')">${escapeHtml(shortLabel)}</button>`;
+                const pc = Number(docMeta[key]?.pageCount || 1);
+                const chipLabel = pc > 1 ? `PDF (${pc}p)` : shortLabel;
+                return `<button type="button" class="driver-thumb-chip" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}', ${pc})">${escapeHtml(chipLabel)}</button>`;
             };
 
             const renderDocCell = (label, statusObj, expDate, numText, extraLabel, chipsHtml) => {
@@ -6942,9 +7094,15 @@
                 ? `<span class="driver-unit-tag">${escapeHtml(parts[0])}</span><span>${escapeHtml(parts.slice(1).join(' - '))}</span>`
                 : `<span>${escapeHtml(d.label)}</span>`;
 
+            const contactCopyIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
             const metaParts = [];
-            if (d.phone) metaParts.push(escapeHtml(d.phone));
-            if (d.email) metaParts.push(escapeHtml(d.email));
+            if (d.phone) {
+                const formattedPhone = formatPhoneNumberUS(d.phone);
+                metaParts.push(`<button type="button" class="driver-contact-copy" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(formattedPhone)}', this)" title="Click to copy phone number"><span>${escapeHtml(formattedPhone)}</span>${contactCopyIcon}</button>`);
+            }
+            if (d.email) {
+                metaParts.push(`<button type="button" class="driver-contact-copy" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(d.email)}', this)" title="Click to copy email address"><span>${escapeHtml(d.email)}</span>${contactCopyIcon}</button>`);
+            }
 
             return `
                 <div class="driver-table-row ${rowClass}">
@@ -6953,7 +7111,7 @@
                             ${titleHtml}
                             ${!isActive ? '<span class="status-badge inactive">Inactive</span>' : ''}
                         </div>
-                        ${metaParts.length ? `<div class="driver-card-sub" title="${metaParts.join(' · ')}">${metaParts.join(' · ')}</div>` : ''}
+                        ${metaParts.length ? `<div class="driver-card-sub">${metaParts.join('<span class="meta-dot">·</span>')}</div>` : ''}
                     </div>
 
                     ${renderDocCell("Driver's License", sum.lic, d.licenseExp, d.licenseNum, d.licenseState, licChips)}
@@ -6979,6 +7137,18 @@
         }
     }
 
+    function formatPhoneNumberUS(value) {
+        let digits = String(value || '').replace(/\D/g, '');
+        if (digits.length === 11 && digits.startsWith('1')) {
+            digits = digits.slice(1);
+        }
+        digits = digits.slice(0, 10);
+        if (digits.length === 0) return '';
+        if (digits.length <= 3) return digits;
+        if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+        return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    }
+
     function updateProfileModalBadges() {
         const threshold = getComplianceThresholdDays();
         const map = [
@@ -6996,16 +7166,20 @@
         });
     }
 
-        function renderDocUploadSlots() {
+    function renderDocUploadSlots() {
         DOC_SLOTS.forEach(slot => {
             const el = document.getElementById(`slot_${slot.key}`);
             if (!el) return;
             const info = driverProfileDocsState[slot.key];
 
             if (info && info.dataUrl && !info.isDeleted) {
+                const pc = Array.isArray(info.pages) ? info.pages.length : Number(info.pageCount || 1);
+                const pageBadge = pc > 1
+                    ? ` <span style="font-weight:700; color:var(--primary); font-size:10.5px;">(${pc} pages)</span>`
+                    : '';
                 el.innerHTML = `
-                    <div class="doc-upload-label">${escapeHtml(slot.label)}</div>
-                    <img src="${escapeHtml(info.dataUrl)}" alt="${escapeHtml(slot.label)}" onclick="openDocPreview('${escapeJsArg(info.dataUrl)}', '${escapeJsArg(slot.label)}')">
+                    <div class="doc-upload-label">${escapeHtml(slot.label)}${pageBadge}</div>
+                    <img src="${escapeHtml(info.dataUrl)}" alt="${escapeHtml(slot.label)}" onclick="previewDriverModalDoc('${slot.key}', '${escapeJsArg(slot.label)}')">
                     <div class="doc-upload-actions">
                         <label class="mini-btn" style="margin:0; cursor:pointer;">Replace<input type="file" accept="${slot.accept}" style="display:none;" onchange="handleDriverDocFileSelect('${slot.key}', this)"></label>
                         <button type="button" class="mini-btn del" onclick="removeDriverDocFile('${slot.key}')">Remove</button>
@@ -7017,12 +7191,36 @@
                 el.innerHTML = `
                     <div class="doc-upload-label">${escapeHtml(slot.label)}</div>
                     <label class="btn-sm primary-tint" style="margin:0; cursor:pointer;">
-                        + Upload Photo
+                        ${slot.accept.includes('pdf') ? '+ Upload Photo / PDF' : '+ Upload Photo'}
                         <input type="file" accept="${slot.accept}" style="display:none;" onchange="handleDriverDocFileSelect('${slot.key}', this)">
                     </label>
                 `;
             }
         });
+    }
+
+    async function previewDriverModalDoc(docKey, label) {
+        const info = driverProfileDocsState[docKey];
+        if (!info || !info.dataUrl) return;
+        const pc = Array.isArray(info.pages) ? info.pages.length : Number(info.pageCount || 1);
+        if (Array.isArray(info.pages) && info.pages.length > 0) {
+            openDocPreview(info.pages, label);
+            return;
+        }
+        if (editingDriverProfileId && pc > 1) {
+            try {
+                const pages = await loadDriverDocPages(editingDriverProfileId, docKey, pc);
+                if (pages.length) {
+                    info.pages = pages;
+                    info.pageCount = pages.length;
+                    openDocPreview(pages, label);
+                    return;
+                }
+            } catch (err) {
+                console.error('Could not load all PDF pages:', err);
+            }
+        }
+        openDocPreview([info.dataUrl], label);
     }
 
     async function loadDriverDocDataUrl(driverId, docKey) {
@@ -7039,14 +7237,22 @@
         return null;
     }
 
-    async function viewStoredDriverDoc(driverId, docKey, title) {
+    async function loadDriverDocPages(driverId, docKey, pageCount = 1) {
+        const total = Math.max(1, Number(pageCount || 1));
+        const keys = [docKey];
+        for (let p = 2; p <= total; p++) keys.push(`${docKey}_p${p}`);
+        const results = await Promise.all(keys.map(k => loadDriverDocDataUrl(driverId, k).catch(() => null)));
+        return results.filter(Boolean);
+    }
+
+    async function viewStoredDriverDoc(driverId, docKey, title, pageCount = 1) {
         try {
-            const dataUrl = await loadDriverDocDataUrl(driverId, docKey);
-            if (dataUrl) {
-                openDocPreview(dataUrl, title);
+            const pages = await loadDriverDocPages(driverId, docKey, pageCount);
+            if (pages.length > 0) {
+                openDocPreview(pages, title);
             }
         } catch (err) {
-            console.error('Could not load document image:', err);
+            console.error('Could not load document pages:', err);
         }
     }
 
@@ -7076,7 +7282,7 @@
                 toggleActiveBtn.style.display = 'none';
             }
         }
-        document.getElementById('dpPhone').value = drv?.phone || '';
+        document.getElementById('dpPhone').value = formatPhoneNumberUS(drv?.phone || '');
         document.getElementById('dpEmail').value = drv?.email || '';
         document.getElementById('dpLicenseNum').value = drv?.licenseNum || '';
         document.getElementById('dpLicenseState').value = drv?.licenseState || '';
@@ -7104,11 +7310,13 @@
             await Promise.all(DOC_SLOTS.map(async (s) => {
                 if (!docMeta[s.key]?.hasFile) return;
                 try {
+                    const pc = Math.max(1, Number(docMeta[s.key]?.pageCount || 1));
                     const dataUrl = await loadDriverDocDataUrl(drv.id, s.key);
                     if (editingDriverProfileId !== drv.id) return;
                     if (dataUrl) {
                         driverProfileDocsState[s.key] = {
                             dataUrl,
+                            pageCount: pc,
                             name: docMeta[s.key].name || s.label,
                             type: 'image/jpeg',
                             uploadedAt: docMeta[s.key].uploadedAt || Date.now()
@@ -7163,6 +7371,82 @@
         });
     }
 
+    let pdfJsLoadPromise = null;
+    function loadPdfJs() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsLoadPromise) return pdfJsLoadPromise;
+        pdfJsLoadPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            script.async = true;
+            script.onload = () => {
+                if (window.pdfjsLib) {
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                    resolve(window.pdfjsLib);
+                } else {
+                    pdfJsLoadPromise = null;
+                    reject(new Error('PDF viewer failed to initialize.'));
+                }
+            };
+            script.onerror = () => {
+                pdfJsLoadPromise = null;
+                reject(new Error('Could not load PDF converter. Check your internet connection and try again.'));
+            };
+            document.head.appendChild(script);
+        });
+        return pdfJsLoadPromise;
+    }
+
+    const MAX_PDF_PAGES = 12;
+
+    async function renderPdfPageToDataUrl(pdf, pageNum, maxWidth = 1400, quality = 0.80) {
+        const page = await pdf.getPage(pageNum);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = Math.min(2.2, maxWidth / Math.max(1, baseViewport.width));
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        return canvas.toDataURL('image/jpeg', quality);
+    }
+
+    async function compressPdfToPages(file, onProgress) {
+        const pdfjsLib = await loadPdfJs();
+        const buffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        const totalPages = pdf.numPages || 1;
+        const count = Math.min(totalPages, MAX_PDF_PAGES);
+        const pdfSteps = [
+            [1400, 0.80],
+            [1200, 0.72],
+            [1000, 0.65],
+            [850, 0.55],
+            [720, 0.45]
+        ];
+
+        const pages = [];
+        for (let p = 1; p <= count; p++) {
+            if (onProgress) onProgress(p, count);
+            let dataUrl = '';
+            for (const [maxW, quality] of pdfSteps) {
+                dataUrl = await renderPdfPageToDataUrl(pdf, p, maxW, quality);
+                if (dataUrl.length <= 900000) break;
+            }
+            if (dataUrl.length > 900000) {
+                throw new Error(`Page ${p} is still too large for Firestore (1 MB limit) after compression.`);
+            }
+            pages.push(dataUrl);
+        }
+        return { pages, totalPages, capped: totalPages > MAX_PDF_PAGES };
+    }
+
     async function handleDriverDocFileSelect(docKey, inputEl) {
         const file = inputEl?.files?.[0];
         if (!file) return;
@@ -7170,44 +7454,75 @@
         const fb = document.getElementById('driverProfileFeedback');
         fb.style.display = 'none';
 
-        if (!file.type.startsWith('image/')) {
-            fb.textContent = 'Please upload a photo/screenshot (JPG or PNG). On the free Spark plan, Firestore stores compressed images instead of PDFs.';
+        const slotDef = DOC_SLOTS.find(s => s.key === docKey);
+        const allowsPdf = Boolean(slotDef?.accept?.includes('pdf'));
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+        const isImage = file.type.startsWith('image/');
+
+        if (!isImage && !(allowsPdf && isPdf)) {
+            fb.textContent = allowsPdf
+                ? 'Please upload a JPG, PNG, or PDF file.'
+                : 'Please upload a photo or screenshot (JPG or PNG).';
             fb.style.display = 'block';
+            inputEl.value = '';
             return;
         }
 
         const slotEl = document.getElementById(`slot_${docKey}`);
-        if (slotEl) slotEl.innerHTML = `<div class="doc-upload-label">Compressing...</div>`;
+        if (slotEl) {
+            slotEl.innerHTML = `<div class="doc-upload-label">${isPdf ? 'Converting PDF...' : 'Compressing...'}</div>`;
+        }
 
-                try {
-            const compressionSteps = [
-                [1000, 0.72],
-                [850, 0.60],
-                [720, 0.50],
-                [600, 0.42]
-            ];
-            let dataUrl = '';
-            for (const [maxW, quality] of compressionSteps) {
-                dataUrl = await compressImageToDataUrl(file, maxW, quality);
-                if (dataUrl.length <= 900000) break;
-            }
-            if (dataUrl.length > 900000) {
-                throw new Error('Image is still too large for Firestore (1 MB limit) after compression. Try cropping or taking a closer photo.');
+        try {
+            let pages = [];
+            let savedName = file.name;
+            if (isPdf) {
+                const res = await compressPdfToPages(file, (p, count) => {
+                    if (slotEl) {
+                        slotEl.innerHTML = `<div class="doc-upload-label">Converting page ${p} of ${count}...</div>`;
+                    }
+                });
+                pages = res.pages;
+                savedName = file.name.replace(/\.pdf$/i, '') + '.pdf';
+                if (res.capped) {
+                    fb.textContent = `Saved the first ${MAX_PDF_PAGES} of ${res.totalPages} pages so the record stays fast in Firestore.`;
+                    fb.style.display = 'block';
+                }
+            } else {
+                const compressionSteps = [
+                    [1000, 0.72],
+                    [850, 0.60],
+                    [720, 0.50],
+                    [600, 0.42]
+                ];
+                let dataUrl = '';
+                for (const [maxW, quality] of compressionSteps) {
+                    dataUrl = await compressImageToDataUrl(file, maxW, quality);
+                    if (dataUrl.length <= 900000) break;
+                }
+                if (dataUrl.length > 900000) {
+                    throw new Error('Image is still too large for Firestore (1 MB limit) after compression. Try cropping or taking a closer photo.');
+                }
+                pages = [dataUrl];
             }
 
             driverProfileDocsState[docKey] = {
-                dataUrl,
-                name: file.name,
+                dataUrl: pages[0],
+                pages,
+                pageCount: pages.length,
+                name: savedName,
                 type: 'image/jpeg',
                 uploadedAt: Date.now(),
                 isNew: true
             };
             renderDocUploadSlots();
         } catch (err) {
-            console.error('Image compression failed:', err);
-            fb.textContent = err.message || 'Could not process image.';
+            console.error('Document processing failed:', err);
+            fb.textContent = err.message || 'Could not process document.';
             fb.style.display = 'block';
             renderDocUploadSlots();
+        } finally {
+            inputEl.value = '';
         }
     }
 
@@ -7216,7 +7531,9 @@
         renderDocUploadSlots();
     }
 
-        let currentDocPreviewUrl = '';
+    let currentDocPreviewUrl = '';
+    let currentDocPreviewPages = [];
+    let currentDocPreviewIndex = 0;
     let currentDocPreviewTitle = 'document';
 
     function buildDocFilename(title) {
@@ -7232,13 +7549,111 @@
         return await res.blob();
     }
 
-    function openDocPreview(url, title = 'Document Preview') {
-        currentDocPreviewUrl = url || '';
+    function renderDocPreviewCurrentPage() {
+        const img = document.getElementById('docPreviewImg');
+        const pager = document.getElementById('docPreviewPager');
+        const label = document.getElementById('docPreviewPageLabel');
+        const prevBtn = document.getElementById('docPreviewPrevBtn');
+        const nextBtn = document.getElementById('docPreviewNextBtn');
+        const saveBtn = document.getElementById('docPreviewSaveBtn');
+
+        currentDocPreviewUrl = currentDocPreviewPages[currentDocPreviewIndex] || '';
+        if (img) img.src = currentDocPreviewUrl;
+
+        const total = currentDocPreviewPages.length;
+        if (pager) pager.style.display = total > 1 ? 'flex' : 'none';
+        if (label) label.textContent = `Page ${currentDocPreviewIndex + 1} of ${total}`;
+        if (prevBtn) prevBtn.disabled = currentDocPreviewIndex <= 0;
+        if (nextBtn) nextBtn.disabled = currentDocPreviewIndex >= total - 1;
+        if (saveBtn) saveBtn.textContent = total > 1 ? `Save Page ${currentDocPreviewIndex + 1}` : 'Save Image';
+    }
+
+    function changeDocPreviewPage(delta) {
+        const nextIdx = currentDocPreviewIndex + delta;
+        if (nextIdx < 0 || nextIdx >= currentDocPreviewPages.length) return;
+        currentDocPreviewIndex = nextIdx;
+        renderDocPreviewCurrentPage();
+    }
+
+    let jsPdfLoadPromise = null;
+    function loadJsPdf() {
+        if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+        if (jsPdfLoadPromise) return jsPdfLoadPromise;
+        jsPdfLoadPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            script.async = true;
+            script.onload = () => {
+                if (window.jspdf?.jsPDF) {
+                    resolve(window.jspdf.jsPDF);
+                } else {
+                    jsPdfLoadPromise = null;
+                    reject(new Error('PDF exporter failed to initialize.'));
+                }
+            };
+            script.onerror = () => {
+                jsPdfLoadPromise = null;
+                reject(new Error('Could not load PDF exporter. Check your internet connection and try again.'));
+            };
+            document.head.appendChild(script);
+        });
+        return jsPdfLoadPromise;
+    }
+
+    function loadImageSize(dataUrl) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve({ width: img.naturalWidth || img.width, height: img.naturalHeight || img.height });
+            img.onerror = reject;
+            img.src = dataUrl;
+        });
+    }
+
+    async function saveCurrentDocAsPdf() {
+        if (!currentDocPreviewPages.length) return;
+        const btn = document.getElementById('docPreviewPdfBtn');
+        const oldText = btn ? btn.textContent : 'Save PDF';
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Building PDF...';
+        }
+        try {
+            const jsPDF = await loadJsPdf();
+            let pdf = null;
+            for (let i = 0; i < currentDocPreviewPages.length; i++) {
+                const pageUrl = currentDocPreviewPages[i];
+                const { width, height } = await loadImageSize(pageUrl);
+                const orientation = width > height ? 'landscape' : 'portrait';
+                if (!pdf) {
+                    pdf = new jsPDF({ orientation, unit: 'px', format: [width, height], hotfixes: ['px_scaling'] });
+                } else {
+                    pdf.addPage([width, height], orientation);
+                }
+                pdf.addImage(pageUrl, 'JPEG', 0, 0, width, height);
+            }
+            const base = buildDocFilename(currentDocPreviewTitle).replace(/\.[^.]+$/, '');
+            pdf.save(`${base}.pdf`);
+            if (btn) btn.textContent = 'Saved PDF';
+            setTimeout(() => { if (btn) btn.textContent = oldText; }, 1600);
+        } catch (err) {
+            console.error('Export PDF failed:', err);
+            if (btn) btn.textContent = 'PDF Failed';
+            setTimeout(() => { if (btn) btn.textContent = oldText; }, 1800);
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+
+    function openDocPreview(urlOrPages, title = 'Document Preview') {
+        currentDocPreviewPages = Array.isArray(urlOrPages)
+            ? urlOrPages.filter(Boolean)
+            : (urlOrPages ? [urlOrPages] : []);
+        currentDocPreviewIndex = 0;
         currentDocPreviewTitle = title || 'Document Preview';
         document.getElementById('docPreviewTitle').textContent = currentDocPreviewTitle;
-        document.getElementById('docPreviewImg').src = currentDocPreviewUrl;
         const shareBtn = document.getElementById('docPreviewShareBtn');
         if (shareBtn) shareBtn.textContent = 'Share';
+        renderDocPreviewCurrentPage();
         document.getElementById('docPreviewModalBackdrop').classList.add('open');
     }
 
@@ -7247,6 +7662,8 @@
         const img = document.getElementById('docPreviewImg');
         if (img) img.src = '';
         currentDocPreviewUrl = '';
+        currentDocPreviewPages = [];
+        currentDocPreviewIndex = 0;
     }
 
     async function saveCurrentDocPreview() {
@@ -7332,7 +7749,7 @@
             driverName: nameRaw,
             active: document.getElementById('dpActiveCheck').checked,
             order: existing ? (existing.order ?? maxOrder + 1) : maxOrder + 1,
-            phone: document.getElementById('dpPhone').value.trim(),
+            phone: formatPhoneNumberUS(document.getElementById('dpPhone').value),
             email: document.getElementById('dpEmail').value.trim(),
             licenseNum: document.getElementById('dpLicenseNum').value.trim().toUpperCase(),
             licenseState: document.getElementById('dpLicenseState').value.trim().toUpperCase(),
@@ -7343,15 +7760,19 @@
             insurancePolicy: document.getElementById('dpInsPolicy').value.trim().toUpperCase(),
             insuranceExp: document.getElementById('dpInsExp').value || '',
             notes: document.getElementById('dpNotes').value.trim(),
-                        docMeta: (() => {
+            docMeta: (() => {
                 const meta = { ...(existing?.docMeta || {}) };
                 DOC_SLOTS.forEach(s => {
                     const st = driverProfileDocsState[s.key];
                     if (st?.isDeleted) {
                         delete meta[s.key];
                     } else if (st?.dataUrl) {
+                        const pc = Array.isArray(st.pages)
+                            ? st.pages.length
+                            : Math.max(1, Number(st.pageCount || existing?.docMeta?.[s.key]?.pageCount || 1));
                         meta[s.key] = {
                             hasFile: true,
+                            pageCount: pc,
                             name: st.name || s.label,
                             type: 'image/jpeg',
                             uploadedAt: st.uploadedAt || Date.now()
@@ -7372,19 +7793,34 @@
             const docOps = [];
             DOC_SLOTS.forEach(s => {
                 const st = driverProfileDocsState[s.key];
+                const oldPc = Math.max(1, Number(existing?.docMeta?.[s.key]?.pageCount || 1));
                 const subRef = doc(db, "drivers", docId, "docs", s.key);
                 const cacheKey = `${docId}:${s.key}`;
                 if (st?.isDeleted) {
                     driverDocCache.delete(cacheKey);
                     docOps.push(deleteDoc(subRef).catch(() => {}));
+                    for (let p = 2; p <= oldPc; p++) {
+                        driverDocCache.delete(`${docId}:${s.key}_p${p}`);
+                        docOps.push(deleteDoc(doc(db, "drivers", docId, "docs", `${s.key}_p${p}`)).catch(() => {}));
+                    }
                 } else if (st?.isNew && st?.dataUrl) {
-                    driverDocCache.set(cacheKey, st.dataUrl);
-                    docOps.push(setDoc(subRef, {
-                        dataUrl: st.dataUrl,
-                        name: st.name || s.label,
-                        type: 'image/jpeg',
-                        uploadedAt: st.uploadedAt || Date.now()
-                    }));
+                    const pagesToSave = Array.isArray(st.pages) && st.pages.length ? st.pages : [st.dataUrl];
+                    pagesToSave.forEach((pageDataUrl, idx) => {
+                        const pageKey = idx === 0 ? s.key : `${s.key}_p${idx + 1}`;
+                        driverDocCache.set(`${docId}:${pageKey}`, pageDataUrl);
+                        docOps.push(setDoc(doc(db, "drivers", docId, "docs", pageKey), {
+                            dataUrl: pageDataUrl,
+                            name: st.name || s.label,
+                            type: 'image/jpeg',
+                            pageNumber: idx + 1,
+                            pageCount: pagesToSave.length,
+                            uploadedAt: st.uploadedAt || Date.now()
+                        }));
+                    });
+                    for (let p = pagesToSave.length + 1; p <= oldPc; p++) {
+                        driverDocCache.delete(`${docId}:${s.key}_p${p}`);
+                        docOps.push(deleteDoc(doc(db, "drivers", docId, "docs", `${s.key}_p${p}`)).catch(() => {}));
+                    }
                 }
             });
             await Promise.all(docOps);
@@ -7405,7 +7841,9 @@
         } catch (err) {
             console.error('Failed to save driver profile:', err);
             setCloudStatus('cloud-error', 'Save Blocked');
-            fb.textContent = 'Save blocked. Make sure you added match /docs/{docKey} inside /drivers/{driverId} in Firestore Rules.';
+            fb.textContent = err?.message
+                ? `Save failed: ${err.message}`
+                : 'Save blocked. Make sure you added match /docs/{docKey} inside /drivers/{driverId} in Firestore Rules.';
             fb.style.display = 'block';
         } finally {
             btn.disabled = false;
@@ -9540,6 +9978,8 @@ RATE: $${rawRate || "0"}`;
             .map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`)
             .join('');
 
+        syncActiveTrackingListeners(filtered);
+
         gridEl.innerHTML = filtered.map(item => {
             const isPending = isPendingLoad(item);
             const st = String(item.status || 'active').toLowerCase();
@@ -9553,17 +9993,16 @@ RATE: $${rawRate || "0"}`;
                 ? (elapsedRaw === 'Just now' ? 'Just added' : `Sitting ${elapsedRaw.replace(' ago', '')}`)
                 : elapsedRaw;
 
-            const metaParts = [];
-            if (item.broker) metaParts.push(`<span class="broker-pill">${escapeHtml(item.broker)}</span>`);
+            const refChips = [];
+            if (item.broker) refChips.push(`<span class="broker-pill">${escapeHtml(item.broker)}</span>`);
             if (item.orderNum) {
-                metaParts.push(`<span class="meta-copy-link" onclick="copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #">ORD# ${escapeHtml(item.orderNum)} ${copyMiniIcon}</span>`);
+                refChips.push(`<span class="meta-copy-link" onclick="copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #"><span class="ref-label">ORD</span>${escapeHtml(item.orderNum)}${copyMiniIcon}</span>`);
             }
             if (item.puNum) {
-                metaParts.push(`<span class="meta-copy-link" onclick="copyChipText('${escapeJsArg(item.puNum)}', this)" title="Click to copy PU #">PU# ${escapeHtml(item.puNum)} ${copyMiniIcon}</span>`);
+                refChips.push(`<span class="meta-copy-link" onclick="copyChipText('${escapeJsArg(item.puNum)}', this)" title="Click to copy PU #"><span class="ref-label">PU</span>${escapeHtml(item.puNum)}${copyMiniIcon}</span>`);
             }
-            metaParts.push(`<span class="meta-age-text ${isPending ? 'pending-age' : ''}">${ageText}</span>`);
             if (isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit)) {
-                metaParts.push(`<span>Prev: ${escapeHtml(item.previousUnit)}</span>`);
+                refChips.push(`<span class="meta-prev-chip">Prev: ${escapeHtml(item.previousUnit)}</span>`);
             }
 
                         const milesNum = parseNumber(item.miles);
@@ -9573,15 +10012,18 @@ RATE: $${rawRate || "0"}`;
             if (milesNum > 0 && rateNum > 0) rpmParts.push(`$${(rateNum / milesNum).toFixed(2)}/mi`);
             const rpmText = rpmParts.join(' · ');
 
+            const pcsIcon = `<svg class="specs-icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`;
+            const scaleIcon = `<svg class="specs-icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>`;
+            const boxIcon = `<svg class="specs-icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`;
+
             const specParts = [];
-            if (item.pcs) specParts.push(`${escapeHtml(item.pcs)} PCS`);
-            if (item.weight) specParts.push(`${escapeHtml(item.weight)} LBS`);
+            if (item.pcs) specParts.push(`<span class="spec-chip">${pcsIcon}<span>${escapeHtml(item.pcs)} PCS</span></span>`);
+            if (item.weight) specParts.push(`<span class="spec-chip">${scaleIcon}<span>${escapeHtml(item.weight)} LBS</span></span>`);
             if (item.sameDimsWeight === false && item.dims) {
-                specParts.push(`<span title="${escapeHtml(item.dims)}">Mixed Dims</span>`);
+                specParts.push(`<span class="spec-chip" title="${escapeHtml(item.dims)}">${boxIcon}<span>Mixed Dims</span></span>`);
             } else if (item.dims) {
-                specParts.push(`${escapeHtml(item.dims)}`);
+                specParts.push(`<span class="spec-chip">${boxIcon}<span>${escapeHtml(item.dims)}</span></span>`);
             }
-            const pkgIcon = `<svg class="specs-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`;
 
             const reschedNoteHtml = ((isResched || isPending) && item.rescheduleNote)
                 ? `<div class="reschedule-note-box">
@@ -9612,10 +10054,9 @@ RATE: $${rawRate || "0"}`;
                                     <span class="status-pulse-dot"></span>
                                     ${pillLabel}
                                 </span>
+                                <span class="meta-age-text ${isPending ? 'pending-age' : ''}">${ageText}</span>
                             </div>
-                            <div class="active-meta-line">
-                                ${metaParts.join('<span class="meta-dot">·</span>')}
-                            </div>
+                            ${refChips.length ? `<div class="active-meta-line">${refChips.join('')}</div>` : ''}
                         </div>
                         <div class="active-rate-box">
                             <div class="active-rate-value ${rateNum > 0 ? '' : 'is-zero'}" onclick="startInlineRateEdit('${escapeJsArg(item.id)}', this)" title="Click to edit rate">${formatCurrency(rateNum)}</div>
@@ -9623,47 +10064,61 @@ RATE: $${rawRate || "0"}`;
                         </div>
                     </div>
 
-                    <div class="active-route-timeline">
-                        <div class="route-stop-row">
-                            <div class="route-marker-col" aria-hidden="true">
-                                <span class="stop-dot pu"></span>
-                                <span class="route-connector-line"></span>
+                    <div class="active-route-panel">
+                        <div class="active-route-timeline">
+                            <div class="route-stop-row">
+                                <div class="route-marker-col" aria-hidden="true">
+                                    <span class="stop-dot pu"></span>
+                                    <span class="route-connector-line"></span>
+                                </div>
+                                <div class="route-stop-main">${formatStructuredStopHtml(item.puAddr)}</div>
+                                <div class="route-stop-aside">
+                                    <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
+                                    ${item.puAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Copy Pick Up address">${copyMiniIcon}</button>` : ''}
+                                </div>
                             </div>
-                            <div class="route-stop-main">${formatStructuredStopHtml(item.puAddr)}</div>
-                            <div class="route-stop-aside">
-                                <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
-                                ${item.puAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Copy Pick Up address">${copyMiniIcon}</button>` : ''}
+
+                            <div class="route-stop-row">
+                                <div class="route-marker-col" aria-hidden="true">
+                                    <span class="stop-dot del"></span>
+                                </div>
+                                <div class="route-stop-main">${formatStructuredStopHtml(item.delAddr)}</div>
+                                <div class="route-stop-aside">
+                                    <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
+                                    ${item.delAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Copy Delivery address">${copyMiniIcon}</button>` : ''}
+                                </div>
                             </div>
                         </div>
 
-                        <div class="route-stop-row">
-                            <div class="route-marker-col" aria-hidden="true">
-                                <span class="stop-dot del"></span>
-                            </div>
-                            <div class="route-stop-main">${formatStructuredStopHtml(item.delAddr)}</div>
-                            <div class="route-stop-aside">
-                                <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
-                                ${item.delAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Copy Delivery address">${copyMiniIcon}</button>` : ''}
-                            </div>
+                        <div class="active-specs-line">
+                            <span class="specs-items">${specParts.length ? specParts.join('') : '<span class="spec-chip">Standard Freight</span>'}</span>
                         </div>
                     </div>
 
                     ${reschedNoteHtml}
 
-                                        <div class="active-specs-line">
-                        ${pkgIcon}
-                        <span class="specs-items">${specParts.length ? specParts.join('<span class="meta-dot">·</span>') : 'Standard Freight'}</span>
-                    </div>
+                    ${quickAssignBarHtml}
 
-                                        ${quickAssignBarHtml}
-
-                    <div class="checkcall-strip">
-                        ${['Dispatched', 'At PU', 'Loaded', 'At DEL', 'POD Sent'].map(stage => `
-                            <button type="button" class="checkcall-pill ${item.checkStage === stage ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${stage}')">${stage}</button>
-                        `).join('')}
-                    </div>
-                    <div class="checkcall-note-row">
-                        <input type="text" class="checkcall-note-input" placeholder="Shared check-call note (e.g. door 4, 30 min wait)..." value="${escapeHtml(item.checkNote || '')}" onkeydown="if(event.key==='Enter'){this.blur();}" onblur="saveLoadCheckCallNote('${escapeJsArg(item.id)}', this.value)">
+                    <div class="active-status-block">
+                        ${item.trackingToken ? `
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; color:var(--text-muted); padding:0 2px;">
+                                <span style="display:inline-flex; align-items:center; gap:5px; font-weight:600; color:var(--success);">
+                                    <span style="width:6px; height:6px; border-radius:50%; background:var(--success); display:inline-block;"></span>
+                                    Synced with Live Tracking
+                                </span>
+                                ${livePodCache.has(item.trackingToken)
+                                    ? `<button type="button" class="driver-thumb-chip" onclick="viewLiveLoadPod('${escapeJsArg(item.trackingToken)}', '${escapeJsArg((item.unit || 'Load') + (item.orderNum ? ' · ORD ' + item.orderNum : '') + ' · POD')}')">View POD</button>`
+                                    : `<span style="font-size:10.5px;">Waiting for POD</span>`}
+                            </div>
+                        ` : ''}
+                        <div class="checkcall-strip">
+                            ${['Dispatched', 'At PU', 'Loaded', 'At DEL', 'POD Sent'].map(stage => `
+                                <button type="button" class="checkcall-pill ${item.checkStage === stage ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${stage}')">${stage}</button>
+                            `).join('')}
+                        </div>
+                        <div class="checkcall-note-row">
+                            <input type="text" class="checkcall-note-input" placeholder="Shared check-call note (e.g. door 4, 30 min wait)..." value="${escapeHtml(item.checkNote || '')}" onkeydown="if(event.key==='Enter'){this.blur();}" onblur="saveLoadCheckCallNote('${escapeJsArg(item.id)}', this.value)">
+                        </div>
                     </div>
 
                     <div class="active-card-actions">
@@ -10437,7 +10892,63 @@ RATE: $${rawRate || "0"}`;
         if (!item) return;
         const nextStage = item.checkStage === stage ? '' : stage;
         saveLoadPatch(id, { checkStage: nextStage, checkUpdatedAt: Date.now() });
+        if (item.trackingToken) {
+            setDoc(doc(db, 'tracking', item.trackingToken), {
+                checkStage: nextStage || 'Dispatched',
+                checkStageUpdatedAt: Date.now()
+            }, { merge: true }).catch(() => {});
+        }
     }
+
+    const activeTrackingUnsubs = new Map();
+    const livePodCache = new Map();
+
+    function syncActiveTrackingListeners(liveLoads = []) {
+        const activeTokens = new Set();
+        liveLoads.forEach(item => {
+            const token = item?.trackingToken;
+            if (!token) return;
+            activeTokens.add(token);
+            if (activeTrackingUnsubs.has(token)) return;
+            try {
+                const unsub = onSnapshot(doc(db, 'tracking', token), (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data() || {};
+                    const rec = dispatchRecords.find(x => x.trackingToken === token);
+                    if (!rec) return;
+                    let needsRender = false;
+                    if (data.checkStage && rec.checkStage !== data.checkStage) {
+                        rec.checkStage = data.checkStage;
+                        rec.checkUpdatedAt = data.checkStageUpdatedAt || Date.now();
+                        writeLocalCache(dispatchRecords);
+                        needsRender = true;
+                    }
+                    if (data.podDataUrl && livePodCache.get(token) !== data.podDataUrl) {
+                        livePodCache.set(token, data.podDataUrl);
+                        needsRender = true;
+                    }
+                    if (needsRender && document.getElementById('viewActiveLoads')?.classList.contains('active')) {
+                        renderActiveLoads();
+                    }
+                }, () => {});
+                activeTrackingUnsubs.set(token, unsub);
+            } catch (_) {}
+        });
+
+        for (const [tok, unsub] of activeTrackingUnsubs.entries()) {
+            if (!activeTokens.has(tok)) {
+                try { unsub(); } catch (_) {}
+                activeTrackingUnsubs.delete(tok);
+            }
+        }
+    }
+
+    function viewLiveLoadPod(token, label) {
+        const podUrl = livePodCache.get(token);
+        if (!podUrl) return;
+        openDocPreview([podUrl], label || 'POD');
+    }
+    window.viewLiveLoadPod = viewLiveLoadPod;
 
     function saveLoadCheckCallNote(id, rawNote) {
         const item = dispatchRecords.find(x => x.id === id);
@@ -10981,6 +11492,10 @@ RATE: $${rawRate || "0"}`;
     window.removeDriverDocFile = removeDriverDocFile;
     window.viewStoredDriverDoc = viewStoredDriverDoc;
     window.openDocPreview = openDocPreview;
+    window.previewDriverModalDoc = previewDriverModalDoc;
+    window.changeDocPreviewPage = changeDocPreviewPage;
+    window.saveCurrentDocAsPdf = saveCurrentDocAsPdf;
+    window.formatPhoneNumberUS = formatPhoneNumberUS;
     window.closeDocPreview = closeDocPreview;
     window.saveCurrentDocPreview = saveCurrentDocPreview;
     window.shareCurrentDocPreview = shareCurrentDocPreview;
