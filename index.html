@@ -524,9 +524,7 @@
 
         [data-theme="dark"] .header-logo,
         [data-theme="dark"] .auth-logo {
-            filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.6))
-                    drop-shadow(0 0 4px rgba(255, 255, 255, 0.2))
-                    brightness(1.08);
+            filter: url(#logoOutlineDark);
         }
 
                 [data-theme="dark"] .top-bar {
@@ -1718,9 +1716,7 @@
         }
 
         [data-theme="dark"] .ls-card .ls-header-logo {
-            filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.6))
-                    drop-shadow(0 0 4px rgba(255, 255, 255, 0.2))
-                    brightness(1.08);
+            filter: url(#logoOutlineDark);
         }
 
         .ls-header {
@@ -3995,7 +3991,7 @@
 
         .driver-table-row {
             display: grid;
-            grid-template-columns: minmax(255px, 1.25fr) repeat(3, minmax(195px, 1fr)) 130px;
+            grid-template-columns: minmax(360px, 1.55fr) repeat(3, minmax(180px, 1fr)) 130px;
             gap: 0;
             align-items: center;
             padding: 14px 16px 14px 14px;
@@ -4105,9 +4101,20 @@
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            white-space: nowrap;
             gap: 4px 6px;
             margin-left: -4px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .driver-card-sub > .driver-contact-copy:first-child {
+            flex-shrink: 0;
+        }
+
+        .driver-card-sub > .driver-contact-copy:last-child {
+            min-width: 0;
         }
 
         .driver-contact-sep {
@@ -4917,6 +4924,19 @@
 
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;" aria-hidden="true">
+    <defs>
+        <filter id="logoOutlineDark" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="1.15"/>
+            <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE"/>
+            <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE"/>
+            <feMerge>
+                <feMergeNode in="OUTLINE"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+</svg>
 
 <!-- ==================== AUTHENTICATION / PIN LOGIN SCREEN ==================== -->
 <div id="authScreen" class="auth-screen">
@@ -6150,6 +6170,7 @@
         getDocs,
         setDoc,
         deleteDoc,
+        deleteField,
         onSnapshot,
         query,
         orderBy,
@@ -10835,6 +10856,17 @@ RATE: $${rawRate || "0"}`;
             completedBy: currentUsername || 'admin'
         };
         await persistLoadStatusUpdate(updated, 'Completing Load...');
+        if (item.trackingToken) {
+            livePodCache.delete(item.trackingToken);
+            setDoc(doc(db, 'tracking', item.trackingToken), {
+                active: false,
+                endedAt: Date.now(),
+                podDataUrl: deleteField(),
+                podName: deleteField(),
+                podUploadedAt: deleteField(),
+                podDeletedAt: Date.now()
+            }, { merge: true }).catch(() => {});
+        }
     }
 
     async function markLoadActive(id) {
@@ -11563,6 +11595,9 @@ RATE: $${rawRate || "0"}`;
                     if (data.podDataUrl && livePodCache.get(token) !== data.podDataUrl) {
                         livePodCache.set(token, data.podDataUrl);
                         needsRender = true;
+                    } else if (!data.podDataUrl && livePodCache.has(token)) {
+                        livePodCache.delete(token);
+                        needsRender = true;
                     }
                     if (needsRender && document.getElementById('viewActiveLoads')?.classList.contains('active')) {
                         renderActiveLoads();
@@ -11576,6 +11611,7 @@ RATE: $${rawRate || "0"}`;
             if (!activeTokens.has(tok)) {
                 try { unsub(); } catch (_) {}
                 activeTrackingUnsubs.delete(tok);
+                livePodCache.delete(tok);
             }
         }
     }
