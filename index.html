@@ -261,11 +261,11 @@
         }
 
         .auth-logo {
-            max-height: 54px;
-            max-width: 260px;
+            max-height: 74px;
+            max-width: 340px;
             width: auto;
             object-fit: contain;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .auth-title {
@@ -4069,18 +4069,19 @@
         .driver-card-sub {
             font-size: 11.5px;
             color: var(--text-muted);
-            margin-top: 5px;
+            margin-top: 4px;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 4px 6px;
+            gap: 2px 4px;
+            margin-left: -5px;
         }
 
         .driver-contact-copy {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 1px 6px;
+            padding: 1px 5px;
             margin: 0;
             border-radius: 5px;
             border: 1px solid transparent;
@@ -4125,18 +4126,21 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            justify-content: center;
+            gap: 5px;
+            padding: 2px 0 2px 14px;
+            border-left: 1px solid var(--border);
         }
 
         .driver-doc-cell-top {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
         .driver-doc-date {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             color: var(--text-main);
             white-space: nowrap;
@@ -4368,11 +4372,6 @@
 <div id="authScreen" class="auth-screen">
     <div class="auth-shell">
         <div class="auth-showcase">
-            <div class="auth-status-pill">
-                <span class="auth-status-dot"></span>
-                <span>Dispatch System Online</span>
-            </div>
-
             <div class="auth-showcase-body">
                 <h1 class="auth-showcase-title">Driver Dispatch &amp; Fleet Compliance</h1>
                 <p class="auth-showcase-desc">Manage active loads, driver paperwork, mileage estimates, and weekly pay history in one place.</p>
@@ -4392,7 +4391,10 @@
                 </div>
             </div>
 
-            <div class="auth-showcase-foot">Conti Trans LLC &middot; Internal Dispatch Portal</div>
+            <div class="auth-showcase-foot">
+                <div>Conti Trans LLC &middot; Internal Dispatch Portal</div>
+                <div id="authSystemStatus" style="margin-top:4px;">Dispatch System: Online</div>
+            </div>
         </div>
 
         <div class="auth-card">
@@ -5204,7 +5206,7 @@
 
                     <div id="multiPieceRowsContainer" class="multi-piece-panel" style="display:none;"></div>
 
-                    <div class="grid-3">
+                    <div class="grid-2">
                         <div class="field">
                             <div class="label-row">
                                 <label for="miles">Total Miles <span id="milesStatusBadge" style="font-weight:500; color:var(--primary); margin-left:4px;"></span></label>
@@ -5213,12 +5215,6 @@
                                 </div>
                             </div>
                             <input type="text" id="miles" placeholder="0" oninput="onManualMilesInput()">
-                        </div>
-                        <div class="field">
-                            <div class="label-row">
-                                <label for="deadheadMiles">Deadhead Mi</label>
-                            </div>
-                            <input type="text" id="deadheadMiles" placeholder="0" oninput="updateDisplay()">
                         </div>
                         <div class="field">
                             <div class="label-row">
@@ -10112,8 +10108,14 @@ RATE: $${rawRate || "0"}`;
                             </div>
                         ` : ''}
                         <div class="checkcall-strip">
-                            ${['Dispatched', 'At PU', 'Loaded', 'At DEL', 'POD Sent'].map(stage => `
-                                <button type="button" class="checkcall-pill ${item.checkStage === stage ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${stage}')">${stage}</button>
+                            ${[
+                                { val: 'Dispatched', label: 'Dispatched' },
+                                { val: 'At PU', label: 'At Pick Up' },
+                                { val: 'Loaded', label: 'Loaded' },
+                                { val: 'At DEL', label: 'At Delivery' },
+                                { val: 'POD Sent', label: 'POD Sent' }
+                            ].map(({ val, label }) => `
+                                <button type="button" class="checkcall-pill ${item.checkStage === val ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${val}')">${label}</button>
                             `).join('')}
                         </div>
                         <div class="checkcall-note-row">
@@ -10729,14 +10731,13 @@ RATE: $${rawRate || "0"}`;
                 const brokerCell = item.broker
                     ? `<span class="broker-pill">${escapeHtml(item.broker)}</span>`
                     : `<span style="color:var(--text-muted); font-size:12px;">---</span>`;
-                const invState = String(item.invoiceStatus || 'unbilled').toLowerCase();
-                const invLabel = invState === 'paid' ? 'Paid' : (invState === 'invoiced' ? 'Invoiced' : 'Needs Invoice');
-                const invoicePill = (!isCanceled || effRate > 0)
-                    ? ` <button type="button" class="invoice-pill ${invState}" onclick="cycleInvoiceStatus('${escapeJsArg(item.id)}')" title="Click to cycle: Needs Invoice → Invoiced → Paid">${invLabel}</button>`
-                    : '';
+                const isPaid = String(item.invoiceStatus || '').toLowerCase() === 'paid';
+                const paidCell = (!isCanceled || effRate > 0)
+                    ? `<button type="button" class="invoice-pill ${isPaid ? 'paid' : 'unbilled'}" onclick="cycleInvoiceStatus('${escapeJsArg(item.id)}')" title="Click to toggle Paid: Yes / No">${isPaid ? 'Yes' : 'No'}</button>`
+                    : `<span style="color:var(--text-muted); font-size:12px;">---</span>`;
                 const statusBadge = isCanceled
-                    ? `<span class="load-status-pill canceled" title="${escapeHtml(item.cancelReason || 'Canceled load')}">Canceled</span>${invoicePill}`
-                    : `<span class="load-status-pill completed">Completed</span>${invoicePill}`;
+                    ? `<span class="load-status-pill canceled" title="${escapeHtml(item.cancelReason || 'Canceled load')}">Canceled</span>`
+                    : `<span class="load-status-pill completed">Completed</span>`;
 
                 return `
                     <tr style="${isCanceled ? 'opacity: 0.78;' : ''}">
@@ -10745,6 +10746,7 @@ RATE: $${rawRate || "0"}`;
                         <td style="white-space:nowrap;">${brokerCell}</td>
                         <td style="font-family:'JetBrains Mono', monospace; font-size:12px; white-space:nowrap;">${refText}</td>
                         <td style="white-space:nowrap;">${statusBadge}</td>
+                        <td style="white-space:nowrap;">${paidCell}</td>
                         <td class="route-cell">${escapeHtml(summarizeStop(item.puAddr))}<span class="route-arrow">→</span>${escapeHtml(summarizeStop(item.delAddr))}</td>
                         <td class="num">${effMiles.toLocaleString('en-US')}</td>
                         <td class="num ${isCanceled && effRate === 0 ? '' : 'rate-text'}">${formatCurrency(effRate)}${isCanceled && effRate > 0 ? ' <span style="font-size:10px; color:var(--text-muted);">(TONU)</span>' : ''}</td>
@@ -10789,6 +10791,7 @@ RATE: $${rawRate || "0"}`;
                                         <th>Broker</th>
                                         <th>Order #</th>
                                         <th>Status</th>
+                                        <th>Paid</th>
                                         <th>Route (PU → DEL)</th>
                                         <th class="num">Miles</th>
                                         <th class="num">Rate</th>
@@ -10961,13 +10964,22 @@ RATE: $${rawRate || "0"}`;
     function cycleInvoiceStatus(id) {
         const item = dispatchRecords.find(x => x.id === id);
         if (!item) return;
-        const current = String(item.invoiceStatus || 'unbilled').toLowerCase();
-        const next = current === 'unbilled' ? 'invoiced' : (current === 'invoiced' ? 'paid' : 'unbilled');
+        const isPaid = String(item.invoiceStatus || '').toLowerCase() === 'paid';
+        const next = isPaid ? 'unbilled' : 'paid';
         saveLoadPatch(id, {
             invoiceStatus: next,
-            paidAt: next === 'paid' ? Date.now() : (item.paidAt || null)
+            paidAt: next === 'paid' ? Date.now() : null
         });
     }
+
+    function updateAuthSystemStatusLabel() {
+        const el = document.getElementById('authSystemStatus');
+        if (!el) return;
+        el.textContent = navigator.onLine ? 'Dispatch System: Online' : 'Dispatch System: Offline';
+    }
+    updateAuthSystemStatusLabel();
+    window.addEventListener('online', updateAuthSystemStatusLabel);
+    window.addEventListener('offline', updateAuthSystemStatusLabel);
 
     function editEntryInBuilder(id) {
         const item = dispatchRecords.find(x => x.id === id);
