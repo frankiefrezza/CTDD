@@ -4363,6 +4363,415 @@
                 flex-wrap: wrap;
             }
         }
+        /* ===== ACTIVE LOAD CARD v2 (Compact Clean Design) ===== */
+        .active-load-card.alc-v2 {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+            border-radius: 14px;
+            padding: 15px 16px 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            animation: none;
+        }
+        .active-load-card.alc-v2.is-pending { border-left-color: var(--purple); }
+        .active-load-card.alc-v2.is-rescheduled { border-left-color: var(--amber); }
+        .active-load-card.alc-v2:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        .alc-head-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .alc-unit-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.25px;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+        .alc-status-age {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .alc-status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.45px;
+            text-transform: uppercase;
+        }
+        .alc-status-badge.active { background: #dcfce7; color: #15803d; }
+        .alc-status-badge.pending { background: var(--purple-soft); color: var(--purple); }
+        .alc-status-badge.rescheduled { background: var(--amber-soft); color: #b45309; }
+        [data-theme="dark"] .alc-status-badge.active { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+        [data-theme="dark"] .alc-status-badge.rescheduled { color: #fbbf24; }
+        .alc-age {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        .alc-rate-col {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .alc-rate-amt {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 17px;
+            font-weight: 800;
+            color: #059669;
+            line-height: 1.15;
+            cursor: pointer;
+            border-radius: 6px;
+            padding: 1px 4px;
+            margin: -1px -4px 0 0;
+            display: inline-block;
+            transition: background 0.14s ease;
+        }
+        .alc-rate-amt:hover { background: var(--success-soft); }
+        .alc-rate-amt.is-zero { color: var(--text-muted); }
+        [data-theme="dark"] .alc-rate-amt { color: #34d399; }
+        .alc-rate-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .alc-refs-row {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr;
+            align-items: start;
+            gap: 12px 18px;
+            margin-top: 12px;
+        }
+        .alc-broker-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            margin-top: 1px;
+        }
+        .alc-kv-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            border-radius: 5px;
+            transition: opacity 0.14s ease;
+        }
+        .alc-kv-btn:hover { opacity: 0.72; }
+        .alc-kv-btn.copied-flash .alc-kv-val { color: #059669; }
+        .alc-kv-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.45px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .alc-kv-val {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .alc-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 0;
+        }
+
+        .alc-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .alc-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+        .alc-section-meta {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .alc-route-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .alc-stop-row {
+            display: grid;
+            grid-template-columns: 18px 1fr auto;
+            gap: 10px;
+            align-items: start;
+        }
+        .alc-stop-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding-top: 2px;
+            height: 100%;
+        }
+        .alc-stop-line {
+            position: absolute;
+            top: 20px;
+            bottom: -14px;
+            left: 50%;
+            width: 1.5px;
+            background: var(--border-strong);
+            transform: translateX(-50%);
+        }
+        .alc-stop-content {
+            min-width: 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: opacity 0.14s ease;
+        }
+        .alc-stop-content:hover { opacity: 0.78; }
+        .alc-stop-content.copied-flash .stop-facility-line { color: #059669; }
+        .alc-stop-content .stop-facility-line {
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 0.1px;
+            color: var(--text-main);
+        }
+        .alc-stop-content .stop-street-lines {
+            font-size: 11.5px;
+            line-height: 1.38;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .alc-stop-sep {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 0 10px 28px;
+        }
+        .alc-time-pill {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            background: var(--surface-sub);
+            color: var(--text-main);
+        }
+        .alc-time-pill.pu {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        [data-theme="dark"] .alc-time-pill.pu {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+        }
+
+        .alc-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .alc-spec-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .alc-tracking-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .alc-track-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: #15803d;
+        }
+        [data-theme="dark"] .alc-track-live { color: #34d399; }
+        .alc-pod-link {
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            margin: -2px -4px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-main);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+        .alc-pod-link:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .alc-stepper {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .alc-step-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: center;
+            transition: opacity 0.14s ease;
+        }
+        .alc-step-btn:first-child { text-align: left; }
+        .alc-step-btn:last-child { text-align: right; }
+        .alc-step-btn:hover { opacity: 0.8; }
+        .alc-step-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .alc-step-btn.current .alc-step-label {
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .alc-step-bar {
+            height: 4px;
+            border-radius: 999px;
+            background: var(--border);
+            width: 100%;
+            transition: background 0.18s ease;
+        }
+        .alc-step-btn.done .alc-step-bar,
+        .alc-step-btn.current .alc-step-bar {
+            background: var(--primary);
+        }
+
+        .alc-note-input {
+            width: 100%;
+            margin-top: 12px;
+            padding: 8px 11px;
+            font-size: 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            transition: border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+        .alc-note-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .alc-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .alc-btn-complete {
+            flex: 1;
+            height: 36px;
+            border: none;
+            border-radius: 9px;
+            background: #10b981;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background 0.14s ease;
+        }
+        .alc-btn-complete:hover { background: #059669; }
+        .alc-btn-complete.disabled-guard { opacity: 0.55; }
+        .alc-btn-secondary {
+            flex: 1;
+            height: 36px;
+            border: 1px solid var(--border-strong);
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .alc-btn-secondary:hover { background: var(--surface-hover); }
+        .alc-icon-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .alc-icon-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+        .alc-icon-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
+        .alc-icon-btn.copied-flash {
+            background: var(--success-soft);
+            color: #059669;
+        }
     </style>
 
 </head>
@@ -10040,105 +10449,166 @@ RATE: $${rawRate || "0"}`;
                    </div>`
                 : '';
 
+            const weightDisplay = item.weight
+                ? (() => {
+                    const num = parseNumber(String(item.weight).replace(/,/g, ''));
+                    return num > 0 ? `${num.toLocaleString('en-US')} LBS` : `${escapeHtml(item.weight)} LBS`;
+                })()
+                : '—';
+            const dimsDisplay = (item.sameDimsWeight === false && item.dims)
+                ? `<span title="${escapeHtml(item.dims)}">Mixed Dims</span>`
+                : (item.dims ? escapeHtml(String(item.dims).replace(/[xX]/g, '×')) : '—');
+            const qtyDisplay = item.pcs ? `${escapeHtml(item.pcs)} PCS` : '—';
+            const rpmTextV2 = [
+                milesNum > 0 ? `${milesNum.toLocaleString('en-US')} ${milesNum === 1 ? 'mile' : 'miles'}` : '',
+                (milesNum > 0 && rateNum > 0) ? `$${(rateNum / milesNum).toFixed(2)}/mi` : ''
+            ].filter(Boolean).join(' · ');
+
+            const puTargetIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3" fill="#15803d"></circle></svg>`;
+            const delPinIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+            const signalIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2" fill="currentColor"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>`;
+            const editPencilIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+            const copyActionIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+
+            const checkStages = [
+                { val: 'Dispatched', label: 'Dispatch' },
+                { val: 'At PU', label: 'Pickup' },
+                { val: 'Loaded', label: 'Loaded' },
+                { val: 'At DEL', label: 'Delivery' },
+                { val: 'POD Sent', label: 'POD' }
+            ];
+            const currentStageIdx = checkStages.findIndex(s => s.val === item.checkStage);
+
+            const hasRefRow = item.broker || item.orderNum || item.puNum || (isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit));
+
             return `
-                <div class="active-load-card ${cardClass}">
-                    <div class="active-card-top">
-                        <div class="active-header-left">
-                            <div class="active-unit-title">
-                                <span>${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</span>
-                                <span class="load-status-pill ${pillClass}">
-                                    <span class="status-pulse-dot"></span>
-                                    ${pillLabel}
-                                </span>
-                                <span class="meta-age-text ${isPending ? 'pending-age' : ''}">${ageText}</span>
+                <div class="active-load-card alc-v2 ${cardClass}">
+                    <div class="alc-head-row">
+                        <div style="min-width:0; flex:1;">
+                            <div class="alc-unit-name">${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</div>
+                            <div class="alc-status-age">
+                                <span class="alc-status-badge ${pillClass}">${pillLabel}</span>
+                                <span class="alc-age">${ageText}</span>
                             </div>
-                            ${refChips.length ? `<div class="active-meta-line">${refChips.join('')}</div>` : ''}
                         </div>
-                        <div class="active-rate-box">
-                            <div class="active-rate-value ${rateNum > 0 ? '' : 'is-zero'}" onclick="startInlineRateEdit('${escapeJsArg(item.id)}', this)" title="Click to edit rate">${formatCurrency(rateNum)}</div>
-                            ${rpmText ? `<div class="active-rpm-sub">${rpmText}</div>` : ''}
+                        <div class="alc-rate-col">
+                            <div class="alc-rate-amt ${rateNum > 0 ? '' : 'is-zero'}" onclick="startInlineRateEdit('${escapeJsArg(item.id)}', this)" title="Click to edit rate">${formatCurrency(rateNum)}</div>
+                            ${rpmTextV2 ? `<div class="alc-rate-sub">${rpmTextV2}</div>` : ''}
                         </div>
                     </div>
 
-                    <div class="active-route-panel">
-                        <div class="active-route-timeline">
-                            <div class="route-stop-row">
-                                <div class="route-marker-col" aria-hidden="true">
-                                    <span class="stop-dot pu"></span>
-                                    <span class="route-connector-line"></span>
-                                </div>
-                                <div class="route-stop-main">${formatStructuredStopHtml(item.puAddr)}</div>
-                                <div class="route-stop-aside">
-                                    <span class="active-stop-time">${escapeHtml(item.puTime || 'ASAP')}</span>
-                                    ${item.puAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Copy Pick Up address">${copyMiniIcon}</button>` : ''}
-                                </div>
-                            </div>
-
-                            <div class="route-stop-row">
-                                <div class="route-marker-col" aria-hidden="true">
-                                    <span class="stop-dot del"></span>
-                                </div>
-                                <div class="route-stop-main">${formatStructuredStopHtml(item.delAddr)}</div>
-                                <div class="route-stop-aside">
-                                    <span class="active-stop-time">${escapeHtml(item.delTime || 'ASAP')}</span>
-                                    ${item.delAddr ? `<button type="button" class="stop-copy-btn" onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Copy Delivery address">${copyMiniIcon}</button>` : ''}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="active-specs-line">
-                            <span class="specs-items">${specParts.length ? specParts.join('') : '<span class="spec-chip">Standard Freight</span>'}</span>
-                        </div>
-                    </div>
-
-                    ${reschedNoteHtml}
-
-                    ${quickAssignBarHtml}
-
-                    <div class="active-status-block">
-                        ${item.trackingToken ? `
-                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; color:var(--text-muted); padding:0 2px;">
-                                <span style="display:inline-flex; align-items:center; gap:5px; font-weight:600; color:var(--success);">
-                                    <span style="width:6px; height:6px; border-radius:50%; background:var(--success); display:inline-block;"></span>
-                                    Synced with Live Tracking
-                                </span>
-                                ${livePodCache.has(item.trackingToken)
-                                    ? `<button type="button" class="driver-thumb-chip" onclick="viewLiveLoadPod('${escapeJsArg(item.trackingToken)}', '${escapeJsArg((item.unit || 'Load') + (item.orderNum ? ' · ORD ' + item.orderNum : '') + ' · POD')}')">View POD</button>`
-                                    : `<span style="font-size:10.5px;">Waiting for POD</span>`}
-                            </div>
-                        ` : ''}
-                        <div class="checkcall-strip">
-                            ${[
-                                { val: 'Dispatched', label: 'Dispatched' },
-                                { val: 'At PU', label: 'At Pick Up' },
-                                { val: 'Loaded', label: 'Loaded' },
-                                { val: 'At DEL', label: 'At Delivery' },
-                                { val: 'POD Sent', label: 'POD Sent' }
-                            ].map(({ val, label }) => `
-                                <button type="button" class="checkcall-pill ${item.checkStage === val ? 'active' : ''}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${val}')">${label}</button>
-                            `).join('')}
-                        </div>
-                        <div class="checkcall-note-row">
-                            <input type="text" class="checkcall-note-input" placeholder="Shared check-call note (e.g. door 4, 30 min wait)..." value="${escapeHtml(item.checkNote || '')}" onkeydown="if(event.key==='Enter'){this.blur();}" onblur="saveLoadCheckCallNote('${escapeJsArg(item.id)}', this.value)">
-                        </div>
-                    </div>
-
-                    <div class="active-card-actions">
-                        <div class="status-action-group">
-                            <button type="button" class="btn-status-complete ${isPending ? 'disabled-guard' : ''}" onclick="markLoadComplete('${escapeJsArg(item.id)}')" title="${isPending ? 'Assign a driver first before marking Completed' : 'Mark load Completed and move to Driver History'}">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                Complete
+                    ${hasRefRow ? `
+                        <div class="alc-refs-row">
+                            ${item.broker ? `<span class="alc-broker-chip">${escapeHtml(item.broker)}</span>` : '<span></span>'}
+                            <button type="button" class="alc-kv-btn" ${item.orderNum ? `onclick="copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #"` : 'disabled style="cursor:default;"'}>
+                                <span class="alc-kv-label">ORDER NUMBER</span>
+                                <span class="alc-kv-val">${item.orderNum ? escapeHtml(item.orderNum) : '—'}</span>
                             </button>
-                            ${isResched
-                                ? `<button type="button" class="btn-status-active" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">Make Active</button>`
-                                : `<button type="button" class="btn-status-resched" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">Reschedule</button>`}
+                            <button type="button" class="alc-kv-btn" ${item.puNum ? `onclick="copyChipText('${escapeJsArg(item.puNum)}', this)" title="Click to copy Pickup #"` : 'disabled style="cursor:default;"'}>
+                                <span class="alc-kv-label">PICKUP NUMBER</span>
+                                <span class="alc-kv-val">${item.puNum ? escapeHtml(item.puNum) : '—'}</span>
+                            </button>
+                        </div>
+                        ${(isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit))
+                            ? `<div style="margin-top:7px;"><span class="meta-prev-chip">Prev: ${escapeHtml(item.previousUnit)}</span></div>`
+                            : ''}
+                    ` : ''}
+
+                    <div class="alc-divider"></div>
+
+                    <div class="alc-section-head">
+                        <span class="alc-section-title">SHIPMENT ROUTE</span>
+                        <span class="alc-section-meta">1 STOP &middot; 1 DESTINATION</span>
+                    </div>
+
+                    <div class="alc-route-list">
+                        <div class="alc-stop-row">
+                            <div class="alc-stop-marker" aria-hidden="true">
+                                ${puTargetIcon}
+                                <span class="alc-stop-line"></span>
+                            </div>
+                            <div class="alc-stop-content" ${item.puAddr ? `onclick="copyChipText('${escapeJsArg(item.puAddr)}', this)" title="Click to copy Pick Up address"` : ''}>
+                                ${formatStructuredStopHtml(item.puAddr)}
+                            </div>
+                            <span class="alc-time-pill pu">${escapeHtml(item.puTime || 'ASAP')}</span>
                         </div>
 
-                        <div class="card-right-actions">
-                            <button type="button" class="card-ghost-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy full driver dispatch text">Copy</button>
-                            <button type="button" class="card-ghost-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details">Edit</button>
+                        <div class="alc-stop-sep"></div>
+
+                        <div class="alc-stop-row">
+                            <div class="alc-stop-marker" aria-hidden="true">
+                                ${delPinIcon}
+                            </div>
+                            <div class="alc-stop-content" ${item.delAddr ? `onclick="copyChipText('${escapeJsArg(item.delAddr)}', this)" title="Click to copy Delivery address"` : ''}>
+                                ${formatStructuredStopHtml(item.delAddr)}
+                            </div>
+                            <span class="alc-time-pill">${escapeHtml(item.delTime || 'ASAP')}</span>
+                        </div>
+                    </div>
+
+                    <div class="alc-divider"></div>
+
+                    <div class="alc-specs-grid">
+                        <div class="alc-spec-col">
+                            <span class="alc-kv-label">QUANTITY</span>
+                            <span class="alc-kv-val">${qtyDisplay}</span>
+                        </div>
+                        <div class="alc-spec-col">
+                            <span class="alc-kv-label">WEIGHT</span>
+                            <span class="alc-kv-val">${weightDisplay}</span>
+                        </div>
+                        <div class="alc-spec-col">
+                            <span class="alc-kv-label">DIMENSIONS</span>
+                            <span class="alc-kv-val">${dimsDisplay}</span>
+                        </div>
+                    </div>
+
+                    ${reschedNoteHtml ? `<div style="margin-top:10px;">${reschedNoteHtml}</div>` : ''}
+
+                    ${quickAssignBarHtml ? `<div style="margin-top:10px;">${quickAssignBarHtml}</div>` : ''}
+
+                    <div class="alc-divider"></div>
+
+                    ${item.trackingToken ? `
+                        <div class="alc-tracking-row">
+                            <span class="alc-track-live">${signalIcon}<span>Live Tracking Synced</span></span>
+                            ${livePodCache.has(item.trackingToken)
+                                ? `<button type="button" class="alc-pod-link" onclick="viewLiveLoadPod('${escapeJsArg(item.trackingToken)}', '${escapeJsArg((item.unit || 'Load') + (item.orderNum ? ' · ORD ' + item.orderNum : '') + ' · POD')}')">View POD &rarr;</button>`
+                                : `<span style="font-size:11px; color:var(--text-muted); font-weight:500;">Waiting for POD</span>`}
+                        </div>
+                    ` : ''}
+
+                    <div class="alc-stepper">
+                        ${checkStages.map(({ val, label }, idx) => {
+                            const cls = idx === currentStageIdx ? 'current' : (idx < currentStageIdx ? 'done' : '');
+                            return `
+                                <button type="button" class="alc-step-btn ${cls}" onclick="setLoadCheckCallStage('${escapeJsArg(item.id)}', '${val}')">
+                                    <span class="alc-step-label">${label}</span>
+                                    <span class="alc-step-bar"></span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <input type="text" class="alc-note-input" placeholder="Add check-call note..." value="${escapeHtml(item.checkNote || '')}" onkeydown="if(event.key==='Enter'){this.blur();}" onblur="saveLoadCheckCallNote('${escapeJsArg(item.id)}', this.value)">
+
+                    <div class="alc-footer">
+                        <button type="button" class="alc-btn-complete ${isPending ? 'disabled-guard' : ''}" onclick="markLoadComplete('${escapeJsArg(item.id)}')" title="${isPending ? 'Assign a driver first before marking Completed' : 'Mark load Completed and move to Driver History'}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Complete
+                        </button>
+                        ${isResched
+                            ? `<button type="button" class="alc-btn-secondary" onclick="markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active">Make Active</button>`
+                            : `<button type="button" class="alc-btn-secondary" onclick="openRescheduleModal('${escapeJsArg(item.id)}')">Reschedule</button>`}
+                        <div class="alc-icon-actions">
+                            <button type="button" class="alc-icon-btn" onclick="copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy full driver dispatch text" aria-label="Copy dispatch">
+                                ${copyActionIcon}
+                            </button>
+                            <button type="button" class="alc-icon-btn" onclick="editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details" aria-label="Edit load">
+                                ${editPencilIcon}
+                            </button>
                             <div class="card-menu-wrap">
-                                <button type="button" class="card-menu-trigger" onclick="toggleCardMenu(event, this)" aria-label="More load actions" aria-haspopup="menu">
+                                <button type="button" class="alc-icon-btn" onclick="toggleCardMenu(event, this)" aria-label="More load actions" aria-haspopup="menu">
                                     ${moreDotsIcon}
                                 </button>
                                 <div class="card-dropdown" role="menu">
@@ -10146,9 +10616,9 @@ RATE: $${rawRate || "0"}`;
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); openAssignDriverModal('${escapeJsArg(item.id)}', false);" role="menuitem">Reassign Driver</button>
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); unassignDriverFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Unassign Driver</button>
                                     <div class="menu-divider"></div>`}
-                                                                        <button type="button" class="menu-item" onclick="closeAllCardMenus(); loadEntryIntoBuilder('${escapeJsArg(item.id)}');" role="menuitem">Clone / Duplicate Load</button>
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); loadEntryIntoBuilder('${escapeJsArg(item.id)}');" role="menuitem">Clone / Duplicate Load</button>
                                     <div class="menu-divider"></div>
-                                                                        <button type="button" class="menu-item" onclick="closeAllCardMenus(); copyLoadTrackingLink('${escapeJsArg(item.id)}');" role="menuitem">Copy Tracking Link</button>
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); copyLoadTrackingLink('${escapeJsArg(item.id)}');" role="menuitem">Copy Tracking Link</button>
                                     ${item.trackingToken ? `<button type="button" class="menu-item" onclick="closeAllCardMenus(); openLoadTrackingMap('${escapeJsArg(item.id)}');" role="menuitem">View Live Map ↗</button>` : ''}
                                     <div class="menu-divider"></div>
                                     <button type="button" class="menu-item danger" onclick="closeAllCardMenus(); openCancelLoadModal('${escapeJsArg(item.id)}');" role="menuitem">Cancel Load</button>
