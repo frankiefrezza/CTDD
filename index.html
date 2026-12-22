@@ -5536,6 +5536,81 @@
     </div>
 </div>
 
+<!-- ==================== CNW RATE CONFIRMATION MODAL ==================== -->
+<div id="cnwRcModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeCnwRcModal()">
+    <div class="modal-card" style="max-width: 560px;">
+        <div class="modal-header">
+            <div class="modal-title">CNW Rate Confirmation</div>
+            <button type="button" class="modal-close" onclick="closeCnwRcModal()" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
+            <form id="cnwRcForm" onsubmit="submitCnwRcModal(event)" autocomplete="off">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div class="field">
+                        <label for="rcOrderNum">ORDER#</label>
+                        <input type="text" id="rcOrderNum" placeholder="e.g. 11891091">
+                    </div>
+                    <div class="field">
+                        <label for="rcRate">Rate ($)</label>
+                        <input type="text" id="rcRate" placeholder="e.g. 550">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div class="field">
+                        <label for="rcPuAddr">PICKUP Address</label>
+                        <textarea id="rcPuAddr" rows="3" style="width:100%; resize:vertical; font-family:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--surface); color:var(--text-main);"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="rcDelAddr">DELIVER TO Address</label>
+                        <textarea id="rcDelAddr" rows="3" style="width:100%; resize:vertical; font-family:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--surface); color:var(--text-main);"></textarea>
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div class="field">
+                        <label for="rcPuBy">PU BY</label>
+                        <input type="text" id="rcPuBy" placeholder="e.g. Dec-16-2026 00:01">
+                    </div>
+                    <div class="field">
+                        <label for="rcPcsWt">PCS/WT</label>
+                        <input type="text" id="rcPcsWt" placeholder="e.g. 3/69 lbs">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                    <div class="field">
+                        <label for="rcDims">DIMS</label>
+                        <input type="text" id="rcDims" placeholder="e.g. 3@19x12x24in">
+                    </div>
+                    <div class="field">
+                        <label for="rcCnwSigner">CNW Signature Name</label>
+                        <input type="text" id="rcCnwSigner" value="Thomas Funkhauser" placeholder="Thomas Funkhauser">
+                    </div>
+                </div>
+                <div class="field" style="margin-bottom:12px;">
+                    <label for="rcOrigin">Origin Address <span style="font-weight:500; font-size:10px; color:var(--text-muted);">(Paste raw — auto-cleans)</span></label>
+                    <textarea id="rcOrigin" rows="4" onpaste="handleRcOriginPaste(event)" placeholder="Paste raw origin / shipper address block..." style="width:100%; resize:vertical; font-family:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--surface); color:var(--text-main);"></textarea>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; align-items:end;">
+                    <div class="field">
+                        <label for="rcCarrierName">Carrier Printed Name <span style="font-weight:500; font-size:10px; color:var(--text-muted);">(Saved)</span></label>
+                        <input type="text" id="rcCarrierName" placeholder="e.g. Danijel Krajisnik">
+                    </div>
+                    <div class="field">
+                        <label for="rcSigFile">Carrier Signature <span style="font-weight:500; font-size:10px; color:var(--text-muted);">(Optional PNG/JPG)</span></label>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <input type="file" id="rcSigFile" accept="image/*" style="font-size:11px; max-width:170px;" onchange="handleCnwSigUpload(event)">
+                            <button type="button" id="rcClearSigBtn" class="mini-btn del" style="display:none;" onclick="clearCnwSavedSig()" title="Remove saved signature">✕</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirm-actions">
+                    <button type="button" class="btn-confirm-cancel" onclick="closeCnwRcModal()">Cancel</button>
+                    <button type="submit" class="auth-submit-btn" style="width:auto; padding:9px 18px; font-size:13px;">Generate RC (Print / PDF)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <!-- ==================== ASSIGN / REASSIGN DRIVER MODAL ==================== -->
 <div id="assignDriverModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeAssignDriverModal()">
     <div class="modal-card" style="max-width: 440px;">
@@ -5699,7 +5774,7 @@
                             <div class="label-row">
                                 <label for="brokerName">Broker / Company <span style="font-weight:500; font-size:10px; color:var(--primary);">(Internal)</span></label>
                             </div>
-                            <input type="text" id="brokerName" list="brokerDatalist" placeholder="e.g. CNW" oninput="this.value = this.value.toUpperCase()">
+                            <input type="text" id="brokerName" list="brokerDatalist" placeholder="e.g. CNW" oninput="this.value = this.value.toUpperCase(); updateCnwRcButtonVisibility();">
                             <datalist id="brokerDatalist"></datalist>
                         </div>
                         <div class="field">
@@ -5926,7 +6001,12 @@
                         Copy &amp; Log Load
                     </button>
                 </div>
-                                                    <div class="shortcut-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy only</a> · <a href="#" onclick="saveAsPendingLoad(); return false;" style="color:var(--purple); text-decoration:none; font-weight:600;">Save as pending (no copy)</a></div>
+                <div id="cnwRcBuilderBtnWrap" style="display:none; margin-top:8px;">
+                    <button type="button" class="action-btn clear-btn" style="width:100%; border-color:rgba(22,119,255,0.35); color:var(--primary); background:var(--primary-soft);" onclick="openCnwRcFromBuilder()">
+                        Generate CNW Rate Confirmation (PDF)
+                    </button>
+                </div>
+                <div class="shortcut-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy only</a> · <a href="#" onclick="saveAsPendingLoad(); return false;" style="color:var(--purple); text-decoration:none; font-weight:600;">Save as pending (no copy)</a></div>
             </div>
         </div>
     </div>
@@ -10907,6 +10987,7 @@ RATE: $${rawRate || "0"}`;
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); unassignDriverFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Unassign Driver</button>
                                     <div class="menu-divider"></div>`}
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); loadEntryIntoBuilder('${escapeJsArg(item.id)}');" role="menuitem">Clone / Duplicate Load</button>
+                                    ${isCnwBroker(item.broker) ? `<button type="button" class="menu-item" onclick="closeAllCardMenus(); openCnwRcFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Generate CNW RC</button>` : ''}
                                     <div class="menu-divider"></div>
                                     <button type="button" class="menu-item" onclick="closeAllCardMenus(); copyLoadTrackingLink('${escapeJsArg(item.id)}');" role="menuitem">Copy Tracking Link</button>
                                     ${item.trackingToken ? `<button type="button" class="menu-item" onclick="closeAllCardMenus(); openLoadTrackingMap('${escapeJsArg(item.id)}');" role="menuitem">View Live Map ↗</button>` : ''}
@@ -12543,6 +12624,319 @@ RATE: $${rawRate || "0"}`;
     window.lsPasteFromClipboard = lsPasteFromClipboard;
     window.lsCopyAndClear = lsCopyAndClear;
 
+    /* ================= CNW RATE CONFIRMATION GENERATOR ================= */
+    const CNW_RC_NAME_KEY = 'ctfs_cnw_rc_printed_name';
+    const CNW_RC_SIG_KEY = 'ctfs_cnw_rc_sig_data';
+    const CNW_DEFAULT_SIGNER = 'Thomas Funkhauser';
+
+    function formatRcPuBy(raw) {
+        const str = String(raw || '').trim();
+        if (!str) return '';
+        const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        const curYear = new Date().getFullYear();
+
+        // Already formatted like DEC-21-2026 1445
+        const already = str.match(/^([A-Za-z]{3})-(\d{1,2})-(\d{4})\s+(\d{1,2}):?(\d{2})$/);
+        if (already) {
+            return `${already[1].toUpperCase()}-${already[2].padStart(2,'0')}-${already[3]} ${already[4].padStart(2,'0')}${already[5]}`;
+        }
+
+        // Numeric date: 12/22 1445, 12/22/2026 14:45, 12-22-26 1445
+        const num = str.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?(?:\s+(\d{1,2}):?(\d{2}))?/);
+        if (num) {
+            const mo = parseInt(num[1], 10);
+            const dy = parseInt(num[2], 10);
+            if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31) {
+                let yr = num[3] ? parseInt(num[3], 10) : curYear;
+                if (yr < 100) yr += 2000;
+                const time = (num[4] && num[5]) ? ` ${num[4].padStart(2,'0')}${num[5]}` : '';
+                return `${MONTHS[mo - 1]}-${String(dy).padStart(2,'0')}-${yr}${time}`;
+            }
+        }
+
+        // Month-name date: Dec 22 2026 14:45, Dec-22 1445
+        const mon = str.match(/^([A-Za-z]{3,9})[\s\-]+(\d{1,2})(?:[,\s\-]+(\d{2,4}))?(?:\s+(\d{1,2}):?(\d{2}))?/);
+        if (mon) {
+            const mIdx = MONTHS.indexOf(mon[1].slice(0, 3).toUpperCase());
+            if (mIdx >= 0) {
+                const dy = parseInt(mon[2], 10);
+                let yr = mon[3] ? parseInt(mon[3], 10) : curYear;
+                if (yr < 100) yr += 2000;
+                const time = (mon[4] && mon[5]) ? ` ${mon[4].padStart(2,'0')}${mon[5]}` : '';
+                return `${MONTHS[mIdx]}-${String(dy).padStart(2,'0')}-${yr}${time}`;
+            }
+        }
+
+        return str.toUpperCase();
+    }
+
+    function cleanRawOriginAddress(raw) {
+        const text = String(raw || '').replace(/\r/g, '');
+        if (!text.trim()) return '';
+
+        // Strip multi-word boilerplates across line breaks first
+        const cleaned = [];
+        for (let line of text.split('\n')) {
+            let s = line.trim();
+            if (!s) continue;
+
+            // Drop full boilerplate lines
+            if (/^(NON[\-\s]?DOCUMENT\s+SHIPMENTS?|PIECES\s+WEIGHT|DIMENSIONS?|USA\s+EXPORT|ITEMS\s+VALUED|OVER\s*\$[\d,]+|REQUIRE\s+FILING|WITH\s+CBP|DECLARED|VALUE\s+FOR|CUSTOMS|SPECIAL\s+INSTRUCTIONS|PHONE\s*:|TEL\s*:|FAX\s*:|SEE\s*:)/i.test(s)) {
+                continue;
+            }
+            // Drop pure weight / dimension / piece-count lines (e.g. "12.0 kg", "3 30.0", "30.0 LB")
+            if (/^[\d.,\s]+(?:kg|kgs|lb|lbs|cm|in|pcs)?$/i.test(s)) {
+                continue;
+            }
+
+            // Strip inline customs/waybill noise from mixed lines
+            s = s
+                .replace(/\bCUSTOMS\s+REQUIRE\s+A\s+PRO[\-\s]?FORMA\s+INVOICE\s+FOR\s+ALL\b.*$/i, '')
+                .replace(/\bNON[\-\s]?DOCUMENT\s+SHIPMENTS?\b/gi, '')
+                .replace(/\bPIECES\s+WEIGHT(?:\s+(?:LB|LBS|KG|KGS))?\b/gi, '')
+                .replace(/\bPLUG\s+(?:KG|KGS|LB|LBS)\b/gi, '')
+                .replace(/\bSPECIAL\s+INSTRUCTIONS\b.*$/i, '')
+                .replace(/\bPHONE\s*:\s*[\d\s\-\+\(\)]+/gi, '')
+                .replace(/\bUSA\s+EXPORT\b.*$/i, '')
+                // Strip leading piece/weight numbers right before a street name (e.g. "3 30.0 TALSTRASSE 19")
+                .replace(/^\s*\d+\s+\d+(?:\.\d+)?\s+(?=[A-Za-z])/g, '')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+
+            if (!s) continue;
+            // Re-check after inline stripping
+            if (/^(CUSTOMS|DECLARED|VALUE\s+FOR|DIMENSIONS?|USA\s+EXPORT|ITEMS\s+VALUED|REQUIRE\s+FILING|WITH\s+CBP)/i.test(s)) {
+                continue;
+            }
+            cleaned.push(s);
+        }
+        return cleaned.join('\n');
+    }
+
+    function handleRcOriginPaste(e) {
+        const pasted = (e.clipboardData || window.clipboardData)?.getData('text');
+        if (!pasted) return;
+        e.preventDefault();
+        const cleaned = cleanRawOriginAddress(pasted);
+        const ta = document.getElementById('rcOrigin');
+        if (ta) ta.value = cleaned;
+    }
+
+    function isCnwBroker(brokerVal) {
+        return /^CNW\b/i.test(String(brokerVal || '').trim());
+    }
+
+    function updateCnwRcButtonVisibility() {
+        const wrap = document.getElementById('cnwRcBuilderBtnWrap');
+        if (!wrap) return;
+        const brokerVal = document.getElementById('brokerName')?.value || '';
+        wrap.style.display = isCnwBroker(brokerVal) ? 'block' : 'none';
+    }
+
+    function formatRcPcsWt(pcs, weight) {
+        const p = String(pcs || '').trim();
+        const w = String(weight || '').trim().replace(/\s*lbs?$/i, '');
+        if (p && w) return `${p}/${w} lbs`;
+        if (p) return `${p} pcs`;
+        if (w) return `${w} lbs`;
+        return '';
+    }
+
+    function formatRcDims(pcs, dims) {
+        const d = String(dims || '').trim();
+        if (!d) return '';
+        const p = String(pcs || '').trim();
+        if (d.includes('@') || d.includes('\n')) return d;
+        const cleanD = d.replace(/[×X]/g, 'x').replace(/\s+/g, '');
+        const withUnit = /in$/i.test(cleanD) ? cleanD : `${cleanD}in`;
+        return p ? `${p}@${withUnit}` : withUnit;
+    }
+
+    function openCnwRcModalWithData(data) {
+        document.getElementById('rcOrderNum').value = data.orderNum || '';
+        document.getElementById('rcRate').value = String(data.rate ?? '').replace(/^\$/, '').trim();
+        document.getElementById('rcPuAddr').value = data.puAddr || '';
+        document.getElementById('rcPuBy').value = formatRcPuBy(data.puTime || '');
+        document.getElementById('rcDelAddr').value = data.delAddr || '';
+        document.getElementById('rcPcsWt').value = data.pcsWt || '';
+        document.getElementById('rcDims').value = data.dims || '';
+        document.getElementById('rcOrigin').value = cleanRawOriginAddress(data.origin || '');
+        document.getElementById('rcCnwSigner').value = CNW_DEFAULT_SIGNER;
+        document.getElementById('rcCarrierName').value = localStorage.getItem(CNW_RC_NAME_KEY) || '';
+        const sigFile = document.getElementById('rcSigFile');
+        if (sigFile) sigFile.value = '';
+        const hasSig = !!localStorage.getItem(CNW_RC_SIG_KEY);
+        const clearBtn = document.getElementById('rcClearSigBtn');
+        if (clearBtn) clearBtn.style.display = hasSig ? 'inline-flex' : 'none';
+        document.getElementById('cnwRcModalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('rcOrigin')?.focus(), 20);
+    }
+
+    function openCnwRcFromBuilder() {
+        const pcs = document.getElementById('pcs')?.value || '';
+        const weight = document.getElementById('weight')?.value || '';
+        const dims = document.getElementById('dims')?.value || '';
+        openCnwRcModalWithData({
+            orderNum: document.getElementById('orderNum')?.value.trim() || '',
+            rate: document.getElementById('rate')?.value.trim() || '',
+            puAddr: cleanAddressText(document.getElementById('manualPU')?.value || ''),
+            puTime: document.getElementById('puTime')?.value.trim() || '',
+            delAddr: cleanAddressText(document.getElementById('manualDel')?.value || ''),
+            pcsWt: formatRcPcsWt(pcs, weight),
+            dims: formatRcDims(pcs, dims)
+        });
+    }
+
+    function openCnwRcFromLoad(id) {
+        const item = dispatchRecords.find(x => x.id === id);
+        if (!item) return;
+        openCnwRcModalWithData({
+            orderNum: item.orderNum || '',
+            rate: item.rate ?? '',
+            puAddr: item.puAddr || '',
+            puTime: item.puTime || '',
+            delAddr: item.delAddr || '',
+            pcsWt: formatRcPcsWt(item.pcs, item.weight),
+            dims: formatRcDims(item.pcs, item.dims)
+        });
+    }
+
+    function closeCnwRcModal() {
+        document.getElementById('cnwRcModalBackdrop')?.classList.remove('open');
+    }
+
+    function handleCnwSigUpload(e) {
+        const file = e.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (typeof reader.result === 'string') {
+                localStorage.setItem(CNW_RC_SIG_KEY, reader.result);
+                const clearBtn = document.getElementById('rcClearSigBtn');
+                if (clearBtn) clearBtn.style.display = 'inline-flex';
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearCnwSavedSig() {
+        localStorage.removeItem(CNW_RC_SIG_KEY);
+        const sigFile = document.getElementById('rcSigFile');
+        if (sigFile) sigFile.value = '';
+        const clearBtn = document.getElementById('rcClearSigBtn');
+        if (clearBtn) clearBtn.style.display = 'none';
+    }
+
+    function nlToBrSafe(str) {
+        return escapeHtml(String(str || '').trim()).replace(/\r?\n/g, '<br>');
+    }
+
+    function submitCnwRcModal(e) {
+        e.preventDefault();
+        const orderNum = document.getElementById('rcOrderNum').value.trim();
+        const rateRaw = document.getElementById('rcRate').value.trim().replace(/^\$/, '');
+        const puAddr = document.getElementById('rcPuAddr').value.trim();
+        const puBy = formatRcPuBy(document.getElementById('rcPuBy').value.trim());
+        const delAddr = document.getElementById('rcDelAddr').value.trim();
+        const pcsWt = document.getElementById('rcPcsWt').value.trim();
+        const dims = document.getElementById('rcDims').value.trim();
+        const origin = cleanRawOriginAddress(document.getElementById('rcOrigin').value.trim());
+        const cnwSigner = document.getElementById('rcCnwSigner').value.trim() || CNW_DEFAULT_SIGNER;
+        const carrierName = document.getElementById('rcCarrierName').value.trim();
+
+        if (carrierName) localStorage.setItem(CNW_RC_NAME_KEY, carrierName);
+        else localStorage.removeItem(CNW_RC_NAME_KEY);
+
+        const sigData = localStorage.getItem(CNW_RC_SIG_KEY) || '';
+        const rateDisplay = rateRaw ? `$${rateRaw}` : '$';
+        const sigImgHtml = sigData
+            ? `<img src="${sigData}" alt="Carrier Signature" style="max-height:38px; max-width:170px; object-fit:contain; vertical-align:bottom; margin-bottom:-6px;">`
+            : '';
+
+        const win = window.open('', '_blank', 'width=850,height=980');
+        if (!win) {
+            alert('Please allow pop-ups in your browser to open the CNW Rate Confirmation PDF.');
+            return;
+        }
+
+        win.document.write(`<!DOCTYPE html><html><head><title>CNW RC ${escapeHtml(orderNum || 'DRAFT')}<\/title>
+        <style>
+            @page { size: letter; margin: 0.7in 0.8in; }
+            body { font-family: Arial, Helvetica, sans-serif; color: #000; margin: 0; padding: 36px 48px; max-width: 780px; margin-left: auto; margin-right: auto; font-size: 14px; line-height: 1.38; }
+            .toolbar { display:flex; justify-content:flex-end; gap:10px; margin-bottom:24px; padding-bottom:12px; border-bottom:1px solid #e2e8f0; }
+            .btn-print { padding:8px 16px; background:#1677ff; color:#fff; border:none; border-radius:6px; font-weight:600; font-size:13px; cursor:pointer; }
+            .title { text-align:center; font-size:21px; font-weight:700; text-decoration:underline; margin-bottom:34px; }
+            .order-line { text-align:center; font-size:19px; font-weight:700; text-decoration:underline; margin-bottom:26px; }
+            .cnw-block { text-align:right; font-size:13.5px; font-weight:700; margin-bottom:26px; line-height:1.32; }
+            .cnw-block .uline { text-decoration:underline; }
+            .cnw-block .site { font-weight:400; text-decoration:underline; }
+            .section { margin-bottom:24px; }
+            .bold-block { font-weight:700; font-size:14px; }
+            .two-col { display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:start; margin-bottom:24px; }
+            .origin-box { font-size:12.5px; line-height:1.35; padding-top:2px; }
+            .cargo { font-size:14px; margin-bottom:34px; }
+            .rate { font-size:15px; font-weight:700; margin-bottom:58px; }
+            .sig-left { font-size:14px; font-weight:700; margin-bottom:34px; }
+            .sig-right { text-align:right; font-size:14px; font-weight:700; }
+            .sig-line { display:inline-block; min-width:190px; border-bottom:1.5px dotted #000; text-align:center; padding:0 8px 2px; font-weight:400; }
+            .sig-row { margin-top:42px; }
+            .carrier-name { margin-bottom:12px; }
+            @media print { .toolbar { display:none; } body { padding:0; max-width:none; } }
+        <\/style><\/head><body>
+        <div class="toolbar">
+            <button class="btn-print" onclick="window.print()">Print / Save PDF<\/button>
+        <\/div>
+        <div class="title">Rate Confirmation<\/div>
+        <div class="order-line">ORDER#:&nbsp;&nbsp;${escapeHtml(orderNum || '________')}<\/div>
+        <div class="cnw-block">
+            <div class="uline">CNW - Courier NetWork Inc.<\/div>
+            <div class="uline">Tel: +1.718.656.7777 Fax: +1.718.656.7161<\/div>
+            <div>Cell: +1.332.237.0861<\/div>
+            <div>Hotline: +1.800.852.2282; +1.718.656.7778<\/div>
+            <div class="site">www.cnwglobal.com<\/div>
+        <\/div>
+        <div class="section bold-block">
+            <div>PICKUP:<\/div>
+            <div>${nlToBrSafe(puAddr) || '&nbsp;'}<\/div>
+            ${puBy ? `<div style="margin-top:4px;">PU BY: ${escapeHtml(puBy)}<\/div>` : ''}
+        <\/div>
+        <div class="two-col">
+            <div class="bold-block">
+                <div>DELIVER TO:<\/div>
+                <div>${nlToBrSafe(delAddr) || '&nbsp;'}<\/div>
+            <\/div>
+            <div class="origin-box">
+                ${origin ? `<div>Origin:<\/div><div>${nlToBrSafe(origin)}<\/div>` : ''}
+            <\/div>
+        <\/div>
+        <div class="cargo">
+            <div>PCS/WT: ${escapeHtml(pcsWt || '—')}<\/div>
+            <div>DIMS: ${nlToBrSafe(dims) || '—'}<\/div>
+        <\/div>
+        <div class="rate">Rate&nbsp;&nbsp;${escapeHtml(rateDisplay)}<\/div>
+        <div class="sig-left">
+            Signature<span class="sig-line" style="min-width:260px;">${escapeHtml(cnwSigner)}<\/span>
+        <\/div>
+        <div class="sig-right">
+            <div class="carrier-name">Carrier: CONTI TRANS<\/div>
+            <div class="sig-row">Signature<span class="sig-line" style="min-width:200px;">${sigImgHtml}<\/span><\/div>
+            <div class="sig-row">Printed name<span class="sig-line" style="min-width:200px;">${escapeHtml(carrierName)}<\/span><\/div>
+        <\/div>
+        <\/body><\/html>`);
+        win.document.close();
+        closeCnwRcModal();
+    }
+
+    window.isCnwBroker = isCnwBroker;
+    window.updateCnwRcButtonVisibility = updateCnwRcButtonVisibility;
+    window.openCnwRcFromBuilder = openCnwRcFromBuilder;
+    window.openCnwRcFromLoad = openCnwRcFromLoad;
+    window.closeCnwRcModal = closeCnwRcModal;
+    window.handleCnwSigUpload = handleCnwSigUpload;
+    window.clearCnwSavedSig = clearCnwSavedSig;
+    window.handleRcOriginPaste = handleRcOriginPaste;
+    window.submitCnwRcModal = submitCnwRcModal;
+
     document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             if (currentUser) {
@@ -12557,6 +12951,8 @@ RATE: $${rawRate || "0"}`;
         } else if (e.key === 'Escape') {
             if (document.getElementById('confirmModalBackdrop').classList.contains('open')) {
                 closeConfirmModal();
+            } else if (document.getElementById('cnwRcModalBackdrop')?.classList.contains('open')) {
+                closeCnwRcModal();
             } else if (document.getElementById('rescheduleModalBackdrop').classList.contains('open')) {
                 closeRescheduleModal();
                         } else if (document.getElementById('assignDriverModalBackdrop').classList.contains('open')) {
