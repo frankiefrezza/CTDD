@@ -2246,8 +2246,8 @@
 
         .active-load-card:not(.is-pending):not(.is-rescheduled) {
             border-color: var(--border);
-            border-left-color: var(--primary);
-            animation: activeCardBarPulse 2.8s ease-in-out infinite;
+            border-left-color: #16a34a;
+            animation: none;
         }
 
         .active-load-card:not(.is-pending):not(.is-rescheduled):hover {
@@ -2256,10 +2256,10 @@
 
         @keyframes activeCardBarPulse {
             0%, 100% {
-                border-left-color: var(--primary);
+                border-left-color: #16a34a;
             }
             50% {
-                border-left-color: color-mix(in srgb, var(--primary) 58%, #ffffff);
+                border-left-color: #4ade80;
             }
         }
 
@@ -4628,7 +4628,7 @@
             border-radius: 50%;
             flex-shrink: 0;
         }
-        .alc-col-dot.active { background: var(--primary); }
+        .alc-col-dot.active { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
         .alc-col-dot.pending { background: var(--purple); }
         .alc-col-count {
             display: inline-flex;
@@ -4656,7 +4656,7 @@
         .active-load-card.alc-v2 {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-left: 3px solid var(--primary);
+            border-left: 4px solid #16a34a;
             border-radius: 14px;
             padding: 15px 16px 14px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -4785,7 +4785,8 @@
             background: #22c55e;
         }
         .alc-mini-seg.current {
-            background: var(--primary);
+            background: #16a34a;
+            animation: alcBarPulse 2.2s ease-in-out infinite;
         }
         .alc-expand-body {
             display: flex;
@@ -4833,11 +4834,34 @@
             letter-spacing: 0.45px;
             text-transform: uppercase;
         }
-        .alc-status-badge.active { background: #dcfce7; color: #15803d; }
+        @keyframes alcActiveBadgePulse {
+            0%, 100% { background: #dcfce7; color: #166534; box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.28); }
+            50% { background: #16a34a; color: #ffffff; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0); }
+        }
+        @keyframes alcActiveBadgePulseDark {
+            0%, 100% { background: rgba(16, 185, 129, 0.2); color: #4ade80; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35); }
+            50% { background: #15803d; color: #ecfdf5; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0); }
+        }
+        @keyframes alcBarPulse {
+            0%, 100% { background: #16a34a; opacity: 1; }
+            50% { background: #4ade80; opacity: 0.72; }
+        }
+        .alc-status-badge.active {
+            background: #dcfce7;
+            color: #166534;
+            animation: alcActiveBadgePulse 2.2s ease-in-out infinite;
+        }
         .alc-status-badge.pending { background: var(--purple-soft); color: var(--purple); }
         .alc-status-badge.rescheduled { background: var(--amber-soft); color: #b45309; }
-        [data-theme="dark"] .alc-status-badge.active { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+        [data-theme="dark"] .alc-status-badge.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #4ade80;
+            animation: alcActiveBadgePulseDark 2.2s ease-in-out infinite;
+        }
         [data-theme="dark"] .alc-status-badge.rescheduled { color: #fbbf24; }
+        @media (prefers-reduced-motion: reduce) {
+            .alc-status-badge.active, .alc-mini-seg.current { animation: none; }
+        }
         .alc-age {
             font-size: 11.5px;
             font-weight: 500;
@@ -5103,9 +5127,12 @@
             width: 100%;
             transition: background 0.18s ease;
         }
-        .alc-step-btn.done .alc-step-bar,
+        .alc-step-btn.done .alc-step-bar {
+            background: #22c55e;
+        }
         .alc-step-btn.current .alc-step-bar {
-            background: var(--primary);
+            background: #16a34a;
+            animation: alcBarPulse 2.2s ease-in-out infinite;
         }
 
         .alc-note-input {
