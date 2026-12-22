@@ -5467,7 +5467,10 @@
             <form onsubmit="handleAssignDriverSubmit(event)" autocomplete="off">
                 <div class="field" style="margin-bottom: 16px;">
                     <label for="assignDriverSelect">Select Active Driver &amp; Unit</label>
-                    <select id="assignDriverSelect" required></select>
+                    <select id="assignDriverSelect" onchange="toggleModalAssignEtl()" required></select>
+                    <div id="assignEtlDriverNameWrap" style="display:none; margin-top:6px;">
+                        <input type="text" id="assignEtlDriverName" placeholder="ETL Driver Name" oninput="this.value = this.value.toUpperCase();">
+                    </div>
                 </div>
                 <div class="confirm-actions">
                     <button type="button" class="btn-confirm-cancel" onclick="closeAssignDriverModal()">Cancel</button>
@@ -10623,11 +10626,12 @@ RATE: $${rawRate || "0"}`;
                 : '';
 
             const quickAssignBarHtml = isPending
-                ? `<div class="assign-driver-bar">
-                        <select id="quickAssign_${escapeHtml(item.id)}" aria-label="Select driver to assign">
+                ? `<div class="assign-driver-bar" style="flex-wrap:wrap;">
+                        <select id="quickAssign_${escapeHtml(item.id)}" aria-label="Select driver to assign" onchange="toggleQuickAssignEtl('${escapeJsArg(item.id)}')">
                             <option value="">Choose driver to assign...</option>
                             ${activeDriverOptionsHtml}
                         </select>
+                        <input type="text" id="quickAssignEtl_${escapeHtml(item.id)}" placeholder="ETL Driver Name" aria-label="ETL driver name" style="display:none; flex:1 1 140px; min-width:120px; padding:7px 10px; font-size:12.5px; font-weight:600; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--surface); color:var(--text-main);" oninput="this.value = this.value.toUpperCase();">
                         <button type="button" class="btn-status-assign" onclick="quickAssignDriverFromCard('${escapeJsArg(item.id)}')">
                             Assign
                         </button>
@@ -10908,16 +10912,62 @@ RATE: $${rawRate || "0"}`;
         select.innerHTML = `<option value="">-- Choose active driver --</option>` +
             activeDrivers.map(d => `<option value="${escapeHtml(d.label)}">${escapeHtml(d.label)}</option>`).join('');
 
-        if (!isPending && activeDrivers.some(d => d.label === item.unit)) {
-            select.value = item.unit;
+        const etlWrap = document.getElementById('assignEtlDriverNameWrap');
+        const etlInput = document.getElementById('assignEtlDriverName');
+        if (etlInput) etlInput.value = '';
+        if (etlWrap) etlWrap.style.display = 'none';
+
+        const currentUnitStr = String(item.unit || '').trim();
+        const etlMatch = currentUnitStr.match(/^(247\s*-\s*ETL)\s*-\s*(.+)$/i);
+
+        if (!isPending && activeDrivers.some(d => d.label === currentUnitStr)) {
+            select.value = currentUnitStr;
+        } else if (!isPending && etlMatch && activeDrivers.some(d => /^247\s*-\s*ETL$/i.test(d.label))) {
+            select.value = activeDrivers.find(d => /^247\s*-\s*ETL$/i.test(d.label)).label;
+            if (etlWrap) etlWrap.style.display = 'block';
+            if (etlInput) etlInput.value = etlMatch[2].trim().toUpperCase();
+        } else if (!isPending && /^247\s*-\s*ETL$/i.test(currentUnitStr)) {
+            select.value = activeDrivers.find(d => /^247\s*-\s*ETL$/i.test(d.label))?.label || '';
+            if (etlWrap) etlWrap.style.display = 'block';
         }
 
         document.getElementById('assignDriverModalBackdrop').classList.add('open');
         setTimeout(() => select.focus(), 20);
     }
 
+    function toggleModalAssignEtl() {
+        const val = (document.getElementById('assignDriverSelect')?.value || '').trim();
+        const wrap = document.getElementById('assignEtlDriverNameWrap');
+        const input = document.getElementById('assignEtlDriverName');
+        const isEtl = /^247\s*-\s*ETL$/i.test(val);
+        if (wrap) wrap.style.display = isEtl ? 'block' : 'none';
+        if (isEtl && input) {
+            setTimeout(() => input.focus(), 10);
+        } else if (input) {
+            input.value = '';
+        }
+    }
+
+    function toggleQuickAssignEtl(id) {
+        const sel = document.getElementById('quickAssign_' + id);
+        const input = document.getElementById('quickAssignEtl_' + id);
+        const isEtl = /^247\s*-\s*ETL$/i.test((sel?.value || '').trim());
+        if (input) {
+            input.style.display = isEtl ? 'block' : 'none';
+            if (isEtl) {
+                setTimeout(() => input.focus(), 10);
+            } else {
+                input.value = '';
+            }
+        }
+    }
+
     function closeAssignDriverModal() {
         document.getElementById('assignDriverModalBackdrop').classList.remove('open');
+        const etlWrap = document.getElementById('assignEtlDriverNameWrap');
+        const etlInput = document.getElementById('assignEtlDriverName');
+        if (etlWrap) etlWrap.style.display = 'none';
+        if (etlInput) etlInput.value = '';
         pendingAssignLoadId = null;
         pendingAssignFromGuardrail = false;
     }
@@ -10946,8 +10996,13 @@ RATE: $${rawRate || "0"}`;
         e.preventDefault();
         if (!pendingAssignLoadId) return;
 
-        const newUnit = document.getElementById('assignDriverSelect').value;
+        let newUnit = (document.getElementById('assignDriverSelect').value || '').trim();
         if (!newUnit || isUnassignedUnit(newUnit)) return;
+
+        if (/^247\s*-\s*ETL$/i.test(newUnit)) {
+            const extra = (document.getElementById('assignEtlDriverName')?.value || '').trim().toUpperCase();
+            if (extra) newUnit = `${newUnit} - ${extra}`;
+        }
 
         const targetId = pendingAssignLoadId;
         closeAssignDriverModal();
@@ -10956,10 +11011,14 @@ RATE: $${rawRate || "0"}`;
 
     async function quickAssignDriverFromCard(id) {
         const select = document.getElementById('quickAssign_' + id);
-        const chosenUnit = select ? select.value : '';
+        let chosenUnit = select ? select.value.trim() : '';
         if (!chosenUnit || isUnassignedUnit(chosenUnit)) {
             openAssignDriverModal(id, false);
             return;
+        }
+        if (/^247\s*-\s*ETL$/i.test(chosenUnit)) {
+            const extra = (document.getElementById('quickAssignEtl_' + id)?.value || '').trim().toUpperCase();
+            if (extra) chosenUnit = `${chosenUnit} - ${extra}`;
         }
         await assignDriverToLoad(id, chosenUnit);
     }
@@ -12232,6 +12291,8 @@ RATE: $${rawRate || "0"}`;
     window.closeAssignDriverModal = closeAssignDriverModal;
     window.handleAssignDriverSubmit = handleAssignDriverSubmit;
     window.quickAssignDriverFromCard = quickAssignDriverFromCard;
+    window.toggleQuickAssignEtl = toggleQuickAssignEtl;
+    window.toggleModalAssignEtl = toggleModalAssignEtl;
     window.unassignDriverFromLoad = unassignDriverFromLoad;
     window.openRescheduleModal = openRescheduleModal;
     window.closeRescheduleModal = closeRescheduleModal;
