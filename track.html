@@ -502,8 +502,12 @@
                             dispPodBtn.onclick = () => {
                                 const w = window.open('', '_blank');
                                 if (w) {
-                                    w.document.write(`<title>POD - ${d.orderNum || d.unit || 'Load'}</title><body style="margin:0;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${d.podDataUrl}" style="max-width:100%;height:auto;"></body>`);
-                                    w.document.close();
+                                    w.document.title = `POD - ${d.orderNum || d.unit || 'Load'}`;
+                                    w.document.body.style.cssText = 'margin:0;background:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;';
+                                    const img = w.document.createElement('img');
+                                    img.src = d.podDataUrl;
+                                    img.style.cssText = 'max-width:100%;height:auto;';
+                                    w.document.body.appendChild(img);
                                 }
                             };
                         } else {
