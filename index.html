@@ -5276,6 +5276,170 @@
             background: var(--success-soft);
             color: #059669;
         }
+
+        /* Load Completion Animation & Toast */
+        .active-load-card.alc-v2.is-completing {
+            position: relative;
+            pointer-events: none;
+            overflow: hidden;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), 0 8px 24px -6px rgba(16, 185, 129, 0.25);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .alc-complete-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(236, 253, 245, 0.92);
+            backdrop-filter: blur(2px);
+            z-index: 25;
+            border-radius: inherit;
+            animation: alcCompleteFadeIn 0.2s ease forwards;
+        }
+        [data-theme="dark"] .alc-complete-overlay {
+            background: rgba(6, 78, 59, 0.88);
+        }
+        .alc-complete-badge {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            background: #10b981;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            animation: alcCompletePop 0.34s cubic-bezier(0.22, 1.36, 0.36, 1) forwards;
+        }
+        .alc-complete-badge::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            border: 2px solid #10b981;
+            animation: alcCompleteRipple 0.55s ease-out forwards;
+        }
+        .alc-complete-check {
+            width: 20px;
+            height: 20px;
+        }
+        .alc-complete-check polyline {
+            stroke-dasharray: 28;
+            stroke-dashoffset: 28;
+            animation: alcCompleteDraw 0.34s 0.08s ease-out forwards;
+        }
+        .alc-complete-label {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #047857;
+            letter-spacing: 0.01em;
+            animation: alcCompleteSlideUp 0.28s 0.06s ease-out both;
+        }
+        [data-theme="dark"] .alc-complete-label {
+            color: #d1fae5;
+        }
+        .active-load-card.alc-v2.is-completing-exit {
+            opacity: 0;
+            transform: translateX(18px) scale(0.98);
+            max-height: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            border-top-width: 0 !important;
+            border-bottom-width: 0 !important;
+            transition: opacity 0.26s ease, transform 0.26s ease, max-height 0.28s ease, padding 0.28s ease, margin 0.28s ease, border-width 0.2s ease;
+        }
+        @keyframes alcCompleteFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes alcCompletePop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes alcCompleteRipple {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes alcCompleteDraw {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes alcCompleteSlideUp {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ctdd-complete-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(16px);
+            opacity: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px 10px 12px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            z-index: 9999;
+            pointer-events: auto;
+            max-width: calc(100vw - 32px);
+            transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.22s ease;
+        }
+        [data-theme="dark"] .ctdd-complete-toast {
+            background: #1e293b;
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .ctdd-complete-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        .ctdd-toast-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: #10b981;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ctdd-toast-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ctdd-toast-sub {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        .ctdd-toast-undo {
+            margin-left: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #6ee7b7;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .ctdd-toast-undo:hover {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(52, 211, 153, 0.5);
+        }
     </style>
 
 </head>
@@ -11187,7 +11351,7 @@ RATE: $${rawRate || "0"}`;
             const chevronIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
             return `
-                <div class="active-load-card alc-v2 ${cardClass} ${isExpanded ? '' : 'is-collapsed'}">
+                <div class="active-load-card alc-v2 ${cardClass} ${isExpanded ? '' : 'is-collapsed'}" data-load-id="${escapeHtml(item.id)}">
                     <div class="alc-head-row" onclick="toggleActiveLoadCard('${escapeJsArg(item.id)}')" title="${isExpanded ? 'Click to collapse load details' : 'Click to expand full load details'}">
                         <div style="min-width:0; flex:1;">
                             <div class="alc-unit-name">${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</div>
@@ -11444,7 +11608,64 @@ RATE: $${rawRate || "0"}`;
         }
     }
 
-            async function markLoadComplete(id) {
+    let ctddCompleteToastTimer = null;
+    function showLoadCompleteToast(item, previousStatus) {
+        const existing = document.getElementById('ctddCompleteToast');
+        if (existing) existing.remove();
+        if (ctddCompleteToastTimer) {
+            clearTimeout(ctddCompleteToastTimer);
+            ctddCompleteToastTimer = null;
+        }
+
+        const labelParts = [];
+        if (item.unit) labelParts.push(item.unit);
+        if (item.orderNum) labelParts.push(`Load ${item.orderNum}`);
+        const mainLabel = labelParts.length ? labelParts.join(' · ') : 'Load';
+
+        const toast = document.createElement('div');
+        toast.id = 'ctddCompleteToast';
+        toast.className = 'ctdd-complete-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.innerHTML = `
+            <span class="ctdd-toast-check" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span class="ctdd-toast-text">${escapeHtml(mainLabel)} completed <span class="ctdd-toast-sub">· Moved to History</span></span>
+            <button type="button" class="ctdd-toast-undo">Undo</button>
+        `;
+        document.body.appendChild(toast);
+
+        const undoBtn = toast.querySelector('.ctdd-toast-undo');
+        if (undoBtn) {
+            undoBtn.addEventListener('click', async () => {
+                if (ctddCompleteToastTimer) {
+                    clearTimeout(ctddCompleteToastTimer);
+                    ctddCompleteToastTimer = null;
+                }
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 220);
+                const current = dispatchRecords.find(x => x.id === item.id);
+                if (!current) return;
+                const restored = { ...current, status: previousStatus || 'active' };
+                delete restored.completedAt;
+                delete restored.completedBy;
+                await persistLoadStatusUpdate(restored, 'Restoring Load...');
+            });
+        }
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => toast.classList.add('show'));
+        });
+
+        ctddCompleteToastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 240);
+            ctddCompleteToastTimer = null;
+        }, 4200);
+    }
+
+    async function markLoadComplete(id) {
         const item = dispatchRecords.find(x => x.id === id);
         if (!item) return;
 
@@ -11454,6 +11675,32 @@ RATE: $${rawRate || "0"}`;
             return;
         }
 
+        const previousStatus = item.status || 'active';
+        closeAllCardMenus();
+
+        // Play satisfying completion overlay + slide-out strictly for completed loads
+        const cardEl = Array.from(document.querySelectorAll('.active-load-card.alc-v2')).find(el => el.dataset.loadId === String(id));
+        if (cardEl) {
+            if (cardEl.dataset.completing === '1') return;
+            cardEl.dataset.completing = '1';
+            cardEl.style.maxHeight = `${cardEl.offsetHeight}px`;
+            cardEl.classList.add('is-completing');
+
+            const overlay = document.createElement('div');
+            overlay.className = 'alc-complete-overlay';
+            overlay.innerHTML = `
+                <span class="alc-complete-badge" aria-hidden="true">
+                    <svg class="alc-complete-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="alc-complete-label">Completed</span>
+            `;
+            cardEl.appendChild(overlay);
+
+            await new Promise(r => setTimeout(r, 480));
+            cardEl.classList.add('is-completing-exit');
+            await new Promise(r => setTimeout(r, 270));
+        }
+
         const updated = {
             ...item,
             status: 'completed',
@@ -11461,6 +11708,7 @@ RATE: $${rawRate || "0"}`;
             completedBy: currentUsername || 'admin'
         };
         await persistLoadStatusUpdate(updated, 'Completing Load...');
+        showLoadCompleteToast(item, previousStatus);
         if (item.trackingToken) {
             livePodCache.delete(item.trackingToken);
             setDoc(doc(db, 'tracking', item.trackingToken), {
