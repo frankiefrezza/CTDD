@@ -5343,8 +5343,20 @@
             color: #d1fae5;
         }
         .active-load-card.alc-v2.is-completing-exit {
+            transform-origin: center center;
+            animation: alcCrtCollapse 0.36s cubic-bezier(0.55, 0.04, 0.72, 0.25) forwards;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.55), 0 0 6px rgba(255, 255, 255, 0.85);
+            border-color: #34d399;
+        }
+        .active-load-card.alc-v2.is-completing-exit .alc-complete-overlay {
+            background: rgba(236, 253, 245, 0.96);
+            transition: background 0.14s ease;
+        }
+        [data-theme="dark"] .active-load-card.alc-v2.is-completing-exit .alc-complete-overlay {
+            background: rgba(167, 243, 208, 0.9);
+        }
+        .active-load-card.alc-v2.is-completing-gap {
             opacity: 0;
-            transform: translateX(18px) scale(0.98);
             max-height: 0 !important;
             padding-top: 0 !important;
             padding-bottom: 0 !important;
@@ -5352,7 +5364,29 @@
             margin-bottom: 0 !important;
             border-top-width: 0 !important;
             border-bottom-width: 0 !important;
-            transition: opacity 0.26s ease, transform 0.26s ease, max-height 0.28s ease, padding 0.28s ease, margin 0.28s ease, border-width 0.2s ease;
+            transition: max-height 0.18s ease-out, padding 0.18s ease-out, margin 0.18s ease-out, border-width 0.14s ease-out;
+        }
+        @keyframes alcCrtCollapse {
+            0% {
+                transform: scale(1, 1);
+                opacity: 1;
+                filter: brightness(1);
+            }
+            38% {
+                transform: scale(1.015, 0.038);
+                opacity: 1;
+                filter: brightness(1.45);
+            }
+            74% {
+                transform: scale(0.06, 0.025);
+                opacity: 1;
+                filter: brightness(1.75);
+            }
+            100% {
+                transform: scale(0, 0);
+                opacity: 0;
+                filter: brightness(2);
+            }
         }
         @keyframes alcCompleteFadeIn {
             from { opacity: 0; }
@@ -11696,9 +11730,11 @@ RATE: $${rawRate || "0"}`;
             `;
             cardEl.appendChild(overlay);
 
-            await new Promise(r => setTimeout(r, 480));
+            await new Promise(r => setTimeout(r, 460));
             cardEl.classList.add('is-completing-exit');
-            await new Promise(r => setTimeout(r, 270));
+            await new Promise(r => setTimeout(r, 360));
+            cardEl.classList.add('is-completing-gap');
+            await new Promise(r => setTimeout(r, 180));
         }
 
         const updated = {
