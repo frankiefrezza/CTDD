@@ -4770,6 +4770,19 @@
             margin: 0 3px;
             font-weight: 500;
         }
+        .alc-summary-times {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .alc-time-sep {
+            width: 8px;
+            height: 1.5px;
+            border-radius: 999px;
+            background: var(--border-strong);
+            flex-shrink: 0;
+        }
         .alc-mini-progress-row {
             display: none;
             align-items: center;
@@ -11411,7 +11424,11 @@ RATE: $${rawRate || "0"}`;
                             ${item.orderNum ? `<span class="alc-summary-ord" onclick="event.stopPropagation(); copyChipText('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #">${escapeHtml(item.orderNum)}</span>` : ''}
                             <span class="alc-summary-route" title="${escapeHtml(puShort + ' → ' + delShort)}">${escapeHtml(puShort)}<span class="alc-summary-arrow">&rarr;</span>${escapeHtml(delShort)}</span>
                         </div>
-                        <span class="alc-time-pill pu" style="flex-shrink:0;">${escapeHtml(item.puTime || 'ASAP')}</span>
+                        <div class="alc-summary-times">
+                            <span class="alc-time-pill pu" title="Pick Up">${escapeHtml(item.puTime || 'ASAP')}</span>
+                            <span class="alc-time-sep" aria-hidden="true"></span>
+                            <span class="alc-time-pill" title="Delivery">${escapeHtml(item.delTime || 'ASAP')}</span>
+                        </div>
                     </div>
 
                     <div class="alc-mini-progress-row">
