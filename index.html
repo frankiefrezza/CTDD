@@ -4770,14 +4770,21 @@
             margin: 0 3px;
             font-weight: 500;
         }
-        .alc-mini-progress {
+        .alc-mini-progress-row {
             display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .active-load-card.alc-v2.is-collapsed .alc-mini-progress-row {
+            display: flex;
+        }
+        .alc-mini-progress {
+            display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 4px;
-            margin-top: 9px;
-        }
-        .active-load-card.alc-v2.is-collapsed .alc-mini-progress {
-            display: grid;
+            flex: 1;
+            min-width: 0;
         }
         .alc-mini-seg {
             height: 4px;
@@ -4791,6 +4798,52 @@
         .alc-mini-seg.current {
             background: #16a34a;
             animation: alcBarPulse 2.2s ease-in-out infinite;
+        }
+        .alc-compact-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .alc-compact-divider {
+            width: 1px;
+            height: 14px;
+            background: var(--border-strong);
+            margin: 0 3px;
+            flex-shrink: 0;
+        }
+        .alc-compact-btn {
+            width: 26px;
+            height: 26px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+        .alc-compact-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+        .alc-compact-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
+        .alc-compact-btn.complete.disabled-guard {
+            opacity: 0.45;
+        }
+        .alc-compact-btn.copied-flash {
+            background: var(--success-soft);
+            color: #059669;
+        }
+        .active-load-card.alc-v2:has(.card-menu-wrap.open) {
+            position: relative;
+            z-index: 30;
         }
         .alc-expand-body {
             display: flex;
@@ -11163,11 +11216,50 @@ RATE: $${rawRate || "0"}`;
                         <span class="alc-time-pill pu" style="flex-shrink:0;">${escapeHtml(item.puTime || 'ASAP')}</span>
                     </div>
 
-                    <div class="alc-mini-progress" aria-hidden="true">
-                        ${checkStages.map((_, idx) => {
-                            const cls = idx === currentStageIdx ? 'current' : (idx < currentStageIdx ? 'done' : '');
-                            return `<span class="alc-mini-seg ${cls}"></span>`;
-                        }).join('')}
+                    <div class="alc-mini-progress-row">
+                        <div class="alc-mini-progress" aria-hidden="true">
+                            ${checkStages.map((_, idx) => {
+                                const cls = idx === currentStageIdx ? 'current' : (idx < currentStageIdx ? 'done' : '');
+                                return `<span class="alc-mini-seg ${cls}"></span>`;
+                            }).join('')}
+                        </div>
+                        <div class="alc-compact-actions" onclick="event.stopPropagation()">
+                            <button type="button" class="alc-compact-btn complete ${isPending ? 'disabled-guard' : ''}" onclick="event.stopPropagation(); markLoadComplete('${escapeJsArg(item.id)}')" title="${isPending ? 'Assign a driver first before marking Completed' : 'Mark load Completed'}" aria-label="Complete load">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                            ${isResched
+                                ? `<button type="button" class="alc-compact-btn make-active" onclick="event.stopPropagation(); markLoadActive('${escapeJsArg(item.id)}')" title="Return load status to Active" aria-label="Make Active">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+                                </button>`
+                                : `<button type="button" class="alc-compact-btn resched" onclick="event.stopPropagation(); openRescheduleModal('${escapeJsArg(item.id)}')" title="Reschedule load" aria-label="Reschedule load">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M3 21v-5h5"></path></svg>
+                                </button>`}
+                            <span class="alc-compact-divider" aria-hidden="true"></span>
+                            <button type="button" class="alc-compact-btn" onclick="event.stopPropagation(); copySavedEntry('${escapeJsArg(item.id)}', this)" title="Copy full driver dispatch text" aria-label="Copy dispatch">
+                                ${copyActionIcon}
+                            </button>
+                            <button type="button" class="alc-compact-btn" onclick="event.stopPropagation(); editEntryInBuilder('${escapeJsArg(item.id)}')" title="Edit load details" aria-label="Edit load">
+                                ${editPencilIcon}
+                            </button>
+                            <div class="card-menu-wrap">
+                                <button type="button" class="alc-compact-btn" onclick="toggleCardMenu(event, this)" title="More load actions" aria-label="More load actions" aria-haspopup="menu">
+                                    ${moreDotsIcon}
+                                </button>
+                                <div class="card-dropdown" role="menu">
+                                    ${isPending ? '' : `
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); openAssignDriverModal('${escapeJsArg(item.id)}', false);" role="menuitem">Reassign Driver</button>
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); unassignDriverFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Unassign Driver</button>
+                                    <div class="menu-divider"></div>`}
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); loadEntryIntoBuilder('${escapeJsArg(item.id)}');" role="menuitem">Clone / Duplicate Load</button>
+                                    ${isCnwBroker(item.broker) ? `<button type="button" class="menu-item" onclick="closeAllCardMenus(); openCnwRcFromLoad('${escapeJsArg(item.id)}');" role="menuitem">Generate CNW RC</button>` : ''}
+                                    <div class="menu-divider"></div>
+                                    <button type="button" class="menu-item" onclick="closeAllCardMenus(); copyLoadTrackingLink('${escapeJsArg(item.id)}');" role="menuitem">Copy Tracking Link</button>
+                                    ${item.trackingToken ? `<button type="button" class="menu-item" onclick="closeAllCardMenus(); openLoadTrackingMap('${escapeJsArg(item.id)}');" role="menuitem">View Live Map ↗</button>` : ''}
+                                    <div class="menu-divider"></div>
+                                    <button type="button" class="menu-item danger" onclick="closeAllCardMenus(); openCancelLoadModal('${escapeJsArg(item.id)}');" role="menuitem">Cancel Load</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="alc-expand-body">
