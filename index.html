@@ -4057,21 +4057,234 @@
             color: #fcd34d;
         }
 
-                .drivers-kpi-click {
+        .drivers-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .drivers-kpi-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
             cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.16s ease, border-color 0.16s ease;
         }
 
-        .drivers-kpi-click:hover {
+        .drivers-kpi-card:hover {
             transform: translateY(-2px);
             border-color: var(--border-strong);
-            box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+        }
+
+        .drivers-kpi-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .drivers-kpi-icon.is-blue { background: #eff6ff; color: #2563eb; }
+        .drivers-kpi-icon.is-green { background: #ecfdf5; color: #16a34a; }
+        .drivers-kpi-icon.is-amber { background: #f59e0b; color: #ffffff; box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.45); }
+        .drivers-kpi-icon.is-red { background: #ef4444; color: #ffffff; box-shadow: 0 6px 14px -4px rgba(239, 68, 68, 0.42); }
+
+        [data-theme="dark"] .drivers-kpi-icon.is-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+        [data-theme="dark"] .drivers-kpi-icon.is-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+        [data-theme="dark"] .drivers-kpi-icon.is-amber { background: rgba(245, 158, 11, 0.24); color: #fbbf24; box-shadow: none; }
+        [data-theme="dark"] .drivers-kpi-icon.is-red { background: rgba(239, 68, 68, 0.24); color: #f87171; box-shadow: none; }
+
+        .drivers-kpi-meta {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .drivers-kpi-value {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.4px;
+            color: var(--text-main);
+        }
+
+        .drivers-kpi-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .drivers-kpi-chevron {
+            color: var(--text-muted);
+            opacity: 0.75;
+            flex-shrink: 0;
+        }
+
+        .drivers-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: nowrap;
+        }
+
+        .drivers-toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1 1 auto;
+            min-width: 0;
+            flex-wrap: nowrap;
+        }
+
+        .drivers-toolbar-left select {
+            width: auto;
+            flex: 0 0 auto;
+            min-width: 138px;
+            height: 40px;
+            padding: 0 34px 0 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+            white-space: nowrap;
+        }
+
+        #driversViewFilter {
+            min-width: 132px;
+        }
+
+        #complianceWindowSelect {
+            min-width: 152px;
+        }
+
+        .drivers-search-wrap {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 180px;
+        }
+
+        .drivers-search-wrap svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        #driversViewSearch {
+            width: 100%;
+            height: 40px;
+            padding: 0 14px 0 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 13px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        }
+
+        #driversViewSearch:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .btn-drivers-add {
+            flex: 0 0 auto;
+            height: 40px;
+            padding: 0 18px;
+            border-radius: 11px;
+            border: none;
+            background: #1d63e5;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px -4px rgba(29, 99, 229, 0.45);
+            transition: background 0.14s ease, transform 0.14s ease;
+        }
+
+        @media (max-width: 860px) {
+            .drivers-toolbar,
+            .drivers-toolbar-left {
+                flex-wrap: wrap;
+            }
+            .drivers-toolbar-left select {
+                flex: 1 1 140px;
+            }
+            .drivers-search-wrap {
+                flex: 1 1 100%;
+            }
+        }
+
+        .btn-drivers-add:hover {
+            background: #1552c4;
+            transform: translateY(-1px);
+        }
+
+        .drivers-table-shell {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.07);
+            overflow: visible;
+        }
+
+        .drivers-table-header {
+            display: grid;
+            grid-template-columns: 78px minmax(220px, 1.45fr) repeat(3, minmax(175px, 1fr)) 128px 118px;
+            gap: 0;
+            align-items: center;
+            padding: 13px 20px;
+            background: var(--surface-sub);
+            border-bottom: 1px solid var(--border);
+            border-radius: 16px 16px 0 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.1px;
+        }
+
+        .drivers-table-header > div:nth-child(3),
+        .drivers-table-header > div:nth-child(4),
+        .drivers-table-header > div:nth-child(5),
+        .drivers-table-header > div:nth-child(6) {
+            padding-left: 16px;
+        }
+
+        [data-theme="dark"] .drivers-table-header {
+            background: rgba(15, 23, 42, 0.45);
         }
 
         .drivers-roster-grid {
             display: flex;
             flex-direction: column;
-            gap: 11px;
+            gap: 0;
             background: transparent;
             border: none;
             box-shadow: none;
@@ -4079,50 +4292,42 @@
         }
 
         .driver-table-row {
+            position: relative;
             display: grid;
-            grid-template-columns: minmax(360px, 1.55fr) repeat(3, minmax(180px, 1fr)) 130px;
+            grid-template-columns: 78px minmax(220px, 1.45fr) repeat(3, minmax(175px, 1fr)) 128px 118px;
             gap: 0;
             align-items: center;
-            padding: 14px 16px 14px 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--danger);
-            border-radius: 14px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-            transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.14s ease;
+            padding: 13px 20px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            border-radius: 0;
+            box-shadow: none;
+            transition: background 0.14s ease;
         }
 
-        .driver-table-row.is-empty-row {
-            padding: 11px 16px 11px 14px;
+        .driver-table-row:last-child {
+            border-bottom: none;
+            border-radius: 0 0 16px 16px;
         }
 
         .driver-table-row:hover {
-            transform: translateY(-1px);
-            border-top-color: var(--border-strong);
-            border-right-color: var(--border-strong);
-            border-bottom-color: var(--border-strong);
-            box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.14);
+            background: var(--surface-hover);
         }
 
-        .driver-table-row.is-ok { border-left-color: #10b981; }
-        .driver-table-row.is-warn { border-left-color: var(--amber); }
-        .driver-table-row.is-expired { border-left-color: var(--danger); }
         .driver-table-row.is-inactive {
-            border-left-color: var(--border-strong);
-            opacity: 0.68;
+            opacity: 0.65;
         }
 
-        .driver-cell-main {
+        .driver-unit-col {
             display: flex;
             align-items: center;
-            gap: 14px;
-            min-width: 0;
-            padding-right: 16px;
         }
 
         .driver-unit-badge {
-            width: 58px;
-            height: 40px;
+            min-width: 56px;
+            height: 36px;
+            padding: 0 10px;
             border-radius: 10px;
             display: inline-flex;
             align-items: center;
@@ -4131,42 +4336,21 @@
             font-size: 14px;
             font-weight: 800;
             letter-spacing: -0.2px;
-            color: #0f172a;
-            background: var(--surface-sub);
-            border: 1px solid var(--border);
+            color: #1e3a8a;
+            background: #e3ecfc;
+            border: none;
             flex-shrink: 0;
             line-height: 1;
             text-align: center;
         }
-        .driver-table-row.is-ok .driver-unit-badge {
-            background: #e9f8f0;
-            border-color: #d1fae5;
-            color: #064e3b;
-        }
-        .driver-table-row.is-warn .driver-unit-badge {
-            background: var(--amber-soft);
-            border-color: color-mix(in srgb, var(--amber) 35%, transparent);
-            color: #78350f;
-        }
+
         [data-theme="dark"] .driver-unit-badge {
-            color: var(--text-main);
-            background: var(--surface-sub);
-            border-color: var(--border);
-        }
-        [data-theme="dark"] .driver-table-row.is-ok .driver-unit-badge {
-            background: rgba(16, 185, 129, 0.16);
-            border-color: rgba(16, 185, 129, 0.35);
-            color: #6ee7b7;
-        }
-        [data-theme="dark"] .driver-table-row.is-warn .driver-unit-badge {
-            background: rgba(245, 158, 11, 0.16);
-            border-color: rgba(245, 158, 11, 0.35);
-            color: #fcd34d;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.2);
         }
 
         .driver-name-wrap {
             min-width: 0;
-            flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -4174,7 +4358,7 @@
         }
 
         .driver-card-title {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 800;
             letter-spacing: -0.15px;
             color: var(--text-main);
@@ -4190,12 +4374,10 @@
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            flex-wrap: nowrap;
-            white-space: nowrap;
-            gap: 4px 6px;
+            flex-wrap: wrap;
+            gap: 2px 6px;
             margin-left: -4px;
             min-width: 0;
-            overflow: hidden;
         }
 
         .driver-card-sub > .driver-contact-copy:first-child {
@@ -4265,65 +4447,30 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             padding: 2px 16px;
             border-left: 1px solid var(--border);
-            min-height: 60px;
+            min-height: 44px;
         }
 
-        .driver-doc-cell.is-empty-span {
-            grid-column: 2 / 5;
-            min-height: 28px;
-            padding: 2px 16px;
-        }
-
-        .driver-doc-heading {
+        .driver-doc-top {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.2;
-            white-space: nowrap;
+            gap: 7px;
             min-width: 0;
+            flex-wrap: nowrap;
         }
 
-        .driver-doc-title-group {
+        .driver-doc-type-icon {
+            color: #2563eb;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            min-width: 0;
-        }
-
-        .driver-doc-title-group > span {
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .driver-doc-heading svg {
-            color: #2563eb;
+            justify-content: center;
             flex-shrink: 0;
         }
-        [data-theme="dark"] .driver-doc-heading svg {
+
+        [data-theme="dark"] .driver-doc-type-icon {
             color: #60a5fa;
-        }
-
-        .driver-doc-status-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .driver-doc-date {
-            font-size: 11.5px;
-            font-weight: 500;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .driver-doc-meta {
@@ -4333,68 +4480,63 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            padding-left: 23px;
         }
 
         .driver-doc-empty {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-muted);
             opacity: 0.65;
         }
 
-        .driver-doc-seg {
+        .driver-doc-icon-group {
             display: inline-flex;
             align-items: center;
+            gap: 4px;
+            margin-left: auto;
             flex-shrink: 0;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: var(--surface-sub);
-            overflow: hidden;
         }
 
-        .driver-doc-seg-btn {
+        .driver-doc-icon-btn {
             appearance: none;
-            border: none;
-            background: transparent;
-            color: var(--primary);
-            font-family: 'Inter', -apple-system, sans-serif;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.1px;
-            line-height: 1;
-            padding: 4px 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            color: #2563eb;
             cursor: pointer;
-            transition: background 0.14s ease, color 0.14s ease;
-            white-space: nowrap;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
         }
 
-        .driver-doc-seg-btn + .driver-doc-seg-btn {
-            border-left: 1px solid var(--border);
-        }
-
-        .driver-doc-seg-btn:hover {
+        .driver-doc-icon-btn:hover {
             background: var(--primary-soft);
+            border-color: rgba(37, 99, 235, 0.35);
             color: var(--primary-hover);
+            transform: translateY(-1px);
         }
 
-        [data-theme="dark"] .driver-doc-seg {
+        [data-theme="dark"] .driver-doc-icon-btn {
             background: rgba(15, 23, 42, 0.55);
             border-color: var(--border);
-        }
-
-        [data-theme="dark"] .driver-doc-seg-btn {
             color: #60a5fa;
         }
 
-        [data-theme="dark"] .driver-doc-seg-btn:hover {
+        [data-theme="dark"] .driver-doc-icon-btn:hover {
             background: rgba(59, 130, 246, 0.22);
+            border-color: rgba(96, 165, 250, 0.4);
             color: #93c5fd;
         }
 
         .doc-status-pill {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.1px;
@@ -4429,70 +4571,179 @@
         [data-theme="dark"] .doc-status-pill.warn { color: #fbbf24; }
         [data-theme="dark"] .doc-status-pill.expired { color: #f87171; }
 
-        .driver-actions-cell {
+        .driver-status-col {
             display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 5px;
+            align-items: center;
+            gap: 7px;
             padding-left: 16px;
             border-left: 1px solid var(--border);
             min-height: 44px;
+        }
+
+        .driver-status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .driver-status-dot.is-active { background: #16a34a; }
+        .driver-status-dot.is-pending { background: #f59e0b; }
+        .driver-status-dot.is-inactive { background: #94a3b8; }
+
+        .driver-status-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+            line-height: 1.15;
+        }
+
+        .driver-status-pill.is-active { background: #dcfce7; color: #15803d; }
+        .driver-status-pill.is-pending { background: #fef3c7; color: #b45309; }
+        .driver-status-pill.is-inactive { background: var(--surface-sub); color: var(--text-muted); }
+
+        [data-theme="dark"] .driver-status-pill.is-active { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+        [data-theme="dark"] .driver-status-pill.is-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+
+        .driver-actions-cell {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            padding-left: 0;
+            border-left: none;
+            min-height: 36px;
             white-space: nowrap;
         }
 
-        .driver-action-btn {
+        .driver-view-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 98px;
-            height: 36px;
-            padding: 0 14px;
-            border-radius: 9px;
-            border: 1px solid rgba(37, 99, 235, 0.3);
-            background: var(--primary-soft);
-            color: var(--primary);
+            height: 34px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text-main);
             font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.14s ease, border-color 0.14s ease;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
         }
 
-        .driver-action-btn:hover {
-            background: rgba(37, 99, 235, 0.16);
+        .driver-view-btn:hover {
             border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
         }
 
-        .driver-status-link {
-            background: transparent;
-            border: none;
-            padding: 2px 6px;
-            font-size: 11px;
-            font-weight: 600;
+        .driver-more-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .driver-more-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
             color: var(--text-muted);
             cursor: pointer;
-            border-radius: 5px;
-            transition: color 0.14s ease, background 0.14s ease;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
         }
 
-        .driver-status-link:hover {
+        .driver-more-btn:hover,
+        .driver-more-btn.is-open {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .driver-row-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            min-width: 195px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.22);
+            padding: 6px;
+            z-index: 40;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .driver-row-menu.is-open {
+            display: flex;
+        }
+
+        .driver-row-menu-item {
+            appearance: none;
+            border: none;
+            background: transparent;
             color: var(--text-main);
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: background 0.12s ease, color 0.12s ease;
+        }
+
+        .driver-row-menu-item:hover {
             background: var(--surface-hover);
+            color: var(--primary);
         }
 
-        #driversViewSearch {
-            min-width: 260px;
-            flex: 1 1 260px;
+        .driver-row-menu-item.is-danger {
+            color: #dc2626;
         }
 
-        @media (max-width: 980px) {
+        .driver-row-menu-item.is-danger:hover {
+            background: var(--danger-soft);
+            color: #b91c1c;
+        }
+
+        [data-theme="dark"] .driver-row-menu-item.is-danger {
+            color: #f87171;
+        }
+
+        .driver-row-menu-sep {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 2px;
+        }
+
+        @media (max-width: 1120px) {
+            .drivers-kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .drivers-table-header {
+                display: none;
+            }
             .driver-table-row {
                 grid-template-columns: 1fr;
                 gap: 10px;
-                padding: 14px 16px;
-            }
-            .driver-cell-main {
-                padding-right: 0;
+                padding: 16px;
             }
             .driver-doc-cell {
                 border-left: none;
@@ -4500,16 +4751,33 @@
                 padding: 10px 0 0;
                 min-height: 0;
             }
-            .driver-doc-cell.is-empty-span {
-                grid-column: 1;
+            .driver-doc-cell::before {
+                content: attr(data-label);
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                color: var(--text-muted);
             }
-            .driver-actions-cell {
-                flex-direction: row;
-                justify-content: flex-end;
+            .driver-doc-meta {
+                padding-left: 0;
+            }
+            .driver-status-col {
                 border-left: none;
                 border-top: 1px solid var(--border);
                 padding: 10px 0 0;
                 min-height: 0;
+            }
+            .driver-actions-cell {
+                justify-content: flex-end;
+                border-top: 1px solid var(--border);
+                padding-top: 10px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .drivers-kpi-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -6867,29 +7135,51 @@
     <div id="viewDrivers" class="view-panel">
         <div id="driversComplianceAlertBanner" class="compliance-alert-banner"></div>
 
-                <div class="kpi-grid">
-            <div class="kpi-card drivers-kpi-click" onclick="setDriversQuickFilter('ALL')" title="Show all active drivers">
-                <div class="kpi-label">Active Drivers</div>
-                <div id="drvKpiActive" class="kpi-value blue">0</div>
+        <div class="drivers-kpi-grid">
+            <div class="drivers-kpi-card" onclick="setDriversQuickFilter('ALL')" title="Show all active drivers">
+                <span class="drivers-kpi-icon is-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                </span>
+                <div class="drivers-kpi-meta">
+                    <div id="drvKpiActive" class="drivers-kpi-value">0</div>
+                    <div class="drivers-kpi-label">Active Drivers</div>
+                </div>
             </div>
-            <div class="kpi-card drivers-kpi-click" onclick="setDriversQuickFilter('ok')" title="Show fully compliant drivers">
-                <div class="kpi-label">All Docs Current</div>
-                <div id="drvKpiCompliant" class="kpi-value green">0</div>
+            <div class="drivers-kpi-card" onclick="setDriversQuickFilter('ok')" title="Show fully compliant drivers">
+                <span class="drivers-kpi-icon is-green">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.2 13.7L7.3 12.2l1.4-1.4 2.1 2.1 4.5-4.5 1.4 1.4-5.9 5.9z"/></svg>
+                </span>
+                <div class="drivers-kpi-meta">
+                    <div id="drvKpiCompliant" class="drivers-kpi-value">0%</div>
+                    <div class="drivers-kpi-label">Compliance Rate</div>
+                </div>
             </div>
-            <div class="kpi-card drivers-kpi-click" onclick="setDriversQuickFilter('warn')" title="Show drivers with expiring docs">
-                <div class="kpi-label">Expiring Soon</div>
-                <div id="drvKpiExpiring" class="kpi-value" style="color:var(--amber);">0</div>
+            <div class="drivers-kpi-card" onclick="setDriversQuickFilter('warn')" title="Show drivers with expiring docs">
+                <span class="drivers-kpi-icon is-amber">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+                </span>
+                <div class="drivers-kpi-meta">
+                    <div id="drvKpiExpiring" class="drivers-kpi-value">0</div>
+                    <div class="drivers-kpi-label">Expiring Soon</div>
+                </div>
+                <svg class="drivers-kpi-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </div>
-            <div class="kpi-card drivers-kpi-click" onclick="setDriversQuickFilter('missing')" title="Show drivers with missing or expired docs">
-                <div class="kpi-label">Expired / Missing</div>
-                <div id="drvKpiAttention" class="kpi-value" style="color:var(--danger);">0</div>
+            <div class="drivers-kpi-card" onclick="setDriversQuickFilter('missing')" title="Show drivers with missing or expired docs">
+                <span class="drivers-kpi-icon is-red">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="7" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </span>
+                <div class="drivers-kpi-meta">
+                    <div id="drvKpiAttention" class="drivers-kpi-value">0</div>
+                    <div class="drivers-kpi-label">Expired / Missing</div>
+                </div>
+                <svg class="drivers-kpi-chevron" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </div>
         </div>
 
-        <div class="active-loads-toolbar">
-            <div class="active-loads-filters">
+        <div class="drivers-toolbar">
+            <div class="drivers-toolbar-left">
                 <select id="driversViewFilter" onchange="renderDriversView()" title="Filter Drivers by Compliance Status">
-                    <option value="ALL">All Active Drivers</option>
+                    <option value="ALL">All Drivers</option>
                     <option value="expired">Expired Documents</option>
                     <option value="warn">Expiring Soon</option>
                     <option value="missing">Missing Expiration Dates</option>
@@ -6898,18 +7188,33 @@
                     <option value="EVERYONE">All (Active &amp; Inactive)</option>
                 </select>
                 <select id="complianceWindowSelect" onchange="setComplianceThresholdDays(this.value)" title="Alert me before expiration">
-                    <option value="30">Alert: 30 days before</option>
-                    <option value="60">Alert: 60 days before</option>
-                    <option value="90">Alert: 90 days before</option>
+                    <option value="30">Alert: 30 days</option>
+                    <option value="60">Alert: 60 days</option>
+                    <option value="90">Alert: 90 days</option>
                 </select>
-                <input type="search" id="driversViewSearch" placeholder="Search unit, name, license, or policy #..." oninput="renderDriversView()">
+                <div class="drivers-search-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="search" id="driversViewSearch" placeholder="Search by unit, name, or license..." oninput="renderDriversView()">
+                </div>
             </div>
-            <button type="button" class="btn-sm primary-tint" onclick="openDriverProfileModal(null)">
-                + Add Driver Record
+            <button type="button" class="btn-drivers-add" onclick="openDriverProfileModal(null)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Add Driver</span>
             </button>
         </div>
 
-        <div id="driversRosterGrid" class="drivers-roster-grid"></div>
+        <div class="drivers-table-shell">
+            <div class="drivers-table-header">
+                <div>Unit #</div>
+                <div>Driver</div>
+                <div>Driver License</div>
+                <div>TWIC Card</div>
+                <div>COI</div>
+                <div>Status</div>
+                <div style="text-align:right; padding-right:42px;">Actions</div>
+            </div>
+            <div id="driversRosterGrid" class="drivers-roster-grid"></div>
+        </div>
     </div>
 
     <!-- ==================== VIEW 3: LOGISTRIP v3.1 ==================== -->
@@ -8333,6 +8638,30 @@
         return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    function closeAllDriverRowMenus() {
+        document.querySelectorAll('.driver-row-menu.is-open').forEach(m => m.classList.remove('is-open'));
+        document.querySelectorAll('.driver-more-btn.is-open').forEach(b => b.classList.remove('is-open'));
+    }
+
+    function toggleDriverRowMenu(ev, menuId) {
+        ev.stopPropagation();
+        const menu = document.getElementById(menuId);
+        const btn = ev.currentTarget;
+        if (!menu) return;
+        const wasOpen = menu.classList.contains('is-open');
+        closeAllDriverRowMenus();
+        if (!wasOpen) {
+            menu.classList.add('is-open');
+            if (btn) btn.classList.add('is-open');
+        }
+    }
+
+    if (!window._driverMenuDismissBound) {
+        document.addEventListener('click', () => closeAllDriverRowMenus());
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllDriverRowMenus(); });
+        window._driverMenuDismissBound = true;
+    }
+
     function renderDriversView() {
         const gridEl = document.getElementById('driversRosterGrid');
         const bannerEl = document.getElementById('driversComplianceAlertBanner');
@@ -8362,8 +8691,9 @@
             });
         });
 
+        const complianceRate = activeDrivers.length > 0 ? Math.round((compliantCount / activeDrivers.length) * 100) : 0;
         document.getElementById('drvKpiActive').textContent = activeDrivers.length;
-        document.getElementById('drvKpiCompliant').textContent = compliantCount;
+        document.getElementById('drvKpiCompliant').textContent = activeDrivers.length > 0 ? `${complianceRate}%` : '—';
         document.getElementById('drvKpiExpiring').textContent = expiringCount;
         document.getElementById('drvKpiAttention').textContent = attentionCount;
 
@@ -8394,7 +8724,7 @@
             if (filterMode === 'ok' && (!isActive || sum.overall !== 'ok')) return false;
 
             if (q) {
-                const hay = `${d.label || ''} ${d.phone || ''} ${d.licenseNum || ''} ${d.twicNum || ''} ${d.insuranceProvider || ''} ${d.insurancePolicy || ''}`.toUpperCase();
+                const hay = `${d.label || ''} ${d.phone || ''} ${d.email || ''} ${d.licenseNum || ''} ${d.twicNum || ''} ${d.insuranceProvider || ''} ${d.insurancePolicy || ''}`.toUpperCase();
                 if (!hay.includes(q)) return false;
             }
             return true;
@@ -8404,85 +8734,79 @@
 
         if (filtered.length === 0) {
             gridEl.innerHTML = `
-                <div class="form-section" style="grid-column: 1 / -1; margin-bottom: 0;">
+                <div style="padding: 28px 20px;">
                     <div class="empty-state">
                         <strong>No drivers match this filter</strong>
-                        Click "+ Add Driver Record" or switch your filter above to manage licenses, TWIC cards, and insurance.
+                        Click "+ Add Driver" or switch your filter above to manage licenses, TWIC cards, and insurance.
                     </div>
                 </div>
             `;
             return;
         }
 
-        const licDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><circle cx="8.5" cy="11" r="2"></circle><path d="M5.5 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8"></path><line x1="14" y1="10" x2="19" y2="10"></line><line x1="14" y1="14" x2="18" y2="14"></line></svg>`;
-        const twicDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
-        const coiDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`;
+        const licDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><circle cx="8.5" cy="11" r="2"></circle><path d="M5.5 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8"></path><line x1="14" y1="10" x2="19" y2="10"></line><line x1="14" y1="14" x2="18" y2="14"></line></svg>`;
+        const twicDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
+        const coiDocIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`;
         const phoneMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
         const mailMiniIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`;
-
-        const statusBadgeIcon = (st) => {
-            if (st === 'ok') return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.3-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg>`;
-            if (st === 'warn') return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>`;
-            if (st === 'expired') return `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.3 12.9-1.4 1.4L12 13.4l-2.9 2.9-1.4-1.4L10.6 12 7.7 9.1l1.4-1.4L12 10.6l2.9-2.9 1.4 1.4L13.4 12l2.9 2.9z"/></svg>`;
-            return '';
-        };
+        const cardFrontIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><circle cx="8" cy="11" r="2"></circle><path d="M5.5 15.5c.6-1 1.5-1.5 2.5-1.5s1.9.5 2.5 1.5"></path><line x1="13.5" y1="10" x2="19" y2="10"></line><line x1="13.5" y1="14" x2="17.5" y2="14"></line></svg>`;
+        const cardBackIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10" stroke-width="3"></line><line x1="6" y1="15" x2="13" y2="15"></line><line x1="16" y1="15" x2="18" y2="15"></line></svg>`;
+        const docEyeIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+        const moreDotsIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>`;
 
         const rowsHtml = filtered.map(d => {
             const isActive = d.active !== false;
             const sum = getDriverComplianceSummary(d, threshold);
-            const hasAnyCompliantDoc = [sum.lic, sum.twic, sum.ins].some(item => item.status === 'ok');
-            const rowClass = !isActive
-                ? 'is-inactive'
-                : (sum.expiredDocs.length > 0
-                    ? 'is-expired'
-                    : (sum.overall === 'ok'
-                        ? 'is-ok'
-                        : ((sum.warnDocs.length > 0 || hasAnyCompliantDoc) ? 'is-warn' : 'is-expired')));
-
             const docMeta = d.docMeta || {};
-            const slotChip = (key, shortLabel) => {
+
+            const slotIconBtn = (key, iconSvg, titleLabel) => {
                 if (!docMeta[key]?.hasFile) return '';
                 const slotDef = DOC_SLOTS.find(s => s.key === key);
-                const fullLabel = slotDef ? slotDef.label : shortLabel;
+                const fullLabel = slotDef ? slotDef.label : titleLabel;
                 const pc = Number(docMeta[key]?.pageCount || 1);
-                const chipLabel = pc > 1 ? `PDF ${pc}p` : shortLabel;
-                return `<button type="button" class="driver-doc-seg-btn" title="Open ${escapeHtml(fullLabel)}" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}', ${pc})">${escapeHtml(chipLabel)}</button>`;
+                const tip = pc > 1 ? `View ${fullLabel} (${pc} pages)` : `View ${fullLabel}`;
+                return `<button type="button" class="driver-doc-icon-btn" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" onclick="viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}', ${pc})">${iconSvg}</button>`;
             };
 
-            const renderDocCell = (iconHtml, label, statusObj, subLine, chipsHtml) => {
-                const hasData = Boolean(statusObj.status !== 'missing' || subLine || chipsHtml);
-                const segHtml = chipsHtml ? `<div class="driver-doc-seg">${chipsHtml}</div>` : '';
+            const slotMenuBtn = (key, label) => {
+                if (!docMeta[key]?.hasFile) return '';
+                const slotDef = DOC_SLOTS.find(s => s.key === key);
+                const fullLabel = slotDef ? slotDef.label : label;
+                const pc = Number(docMeta[key]?.pageCount || 1);
+                return `<button type="button" class="driver-row-menu-item" onclick="closeAllDriverRowMenus(); viewStoredDriverDoc('${escapeJsArg(d.id)}', '${key}', '${escapeJsArg(d.label + ' · ' + fullLabel)}', ${pc})">${escapeHtml(label)}${pc > 1 ? ` (${pc}p)` : ''}</button>`;
+            };
+
+            const licIcons = slotIconBtn('licenseFront', cardFrontIcon, 'License Front') + slotIconBtn('licenseBack', cardBackIcon, 'License Back');
+            const twicIcons = slotIconBtn('twicFront', cardFrontIcon, 'TWIC Front') + slotIconBtn('twicBack', cardBackIcon, 'TWIC Back');
+            const insIcons = slotIconBtn('insuranceDoc', docEyeIcon, 'COI');
+
+            const renderDocCell = (iconHtml, label, statusObj, subLine, iconBtnsHtml) => {
+                const hasData = Boolean(statusObj.status !== 'missing' || subLine || iconBtnsHtml);
                 if (!hasData) {
                     return `
                         <div class="driver-doc-cell" data-label="${escapeHtml(label)}">
-                            <div class="driver-doc-heading"><span class="driver-doc-title-group">${iconHtml}<span>${escapeHtml(label)}</span></span></div>
                             <span class="driver-doc-empty">—</span>
                         </div>
                     `;
                 }
+                const pillLabel = statusObj.status === 'ok' ? 'Valid' : statusObj.label;
                 return `
                     <div class="driver-doc-cell" data-label="${escapeHtml(label)}">
-                        <div class="driver-doc-heading">
-                            <span class="driver-doc-title-group">${iconHtml}<span>${escapeHtml(label)}</span></span>
-                            ${segHtml}
-                        </div>
-                        <div class="driver-doc-status-row">
-                            <span class="doc-status-pill ${statusObj.status}">${statusBadgeIcon(statusObj.status)}<span>${escapeHtml(statusObj.label)}</span></span>
+                        <div class="driver-doc-top">
+                            <span class="driver-doc-type-icon">${iconHtml}</span>
+                            <span class="doc-status-pill ${statusObj.status}">${escapeHtml(pillLabel)}</span>
+                            ${iconBtnsHtml ? `<div class="driver-doc-icon-group">${iconBtnsHtml}</div>` : ''}
                         </div>
                         ${subLine ? `<div class="driver-doc-meta" title="${escapeHtml(subLine)}">${escapeHtml(subLine)}</div>` : ''}
                     </div>
                 `;
             };
 
-            const licChips = slotChip('licenseFront', 'Front') + slotChip('licenseBack', 'Back');
-            const twicChips = slotChip('twicFront', 'Front') + slotChip('twicBack', 'Back');
-            const insChips = slotChip('insuranceDoc', 'View');
-
             const hasAnyDocData = Boolean(
                 d.licenseNum || d.licenseExp || d.licenseState ||
                 d.twicNum || d.twicExp ||
                 d.insuranceProvider || d.insurancePolicy || d.insuranceExp ||
-                licChips || twicChips || insChips
+                licIcons || twicIcons || insIcons
             );
 
             const parts = String(d.label || '').split(/\s*-\s*/);
@@ -8510,30 +8834,49 @@
                 (!d.insuranceProvider && !d.insurancePolicy && d.insuranceExp) ? `Exp: ${formatDisplayIsoDate(d.insuranceExp)}` : ''
             ].filter(Boolean).join(' · ');
 
+            const statusState = !isActive ? 'is-inactive' : (hasAnyDocData ? 'is-active' : 'is-pending');
+            const statusText = !isActive ? 'Inactive' : (hasAnyDocData ? 'Active' : 'Pending');
+            const menuId = `drvMenu_${String(d.id || '').replace(/[^a-zA-Z0-9_-]/g, '')}`;
+            const quickDocItems = [
+                slotMenuBtn('licenseFront', 'View License Front'),
+                slotMenuBtn('licenseBack', 'View License Back'),
+                slotMenuBtn('twicFront', 'View TWIC Front'),
+                slotMenuBtn('twicBack', 'View TWIC Back'),
+                slotMenuBtn('insuranceDoc', 'View COI')
+            ].filter(Boolean).join('');
+
             return `
-                <div class="driver-table-row ${rowClass} ${!hasAnyDocData ? 'is-empty-row' : ''}">
-                    <div class="driver-cell-main">
+                <div class="driver-table-row ${!isActive ? 'is-inactive' : ''}">
+                    <div class="driver-unit-col">
                         <div class="driver-unit-badge">${escapeHtml(unitText || '—')}</div>
-                        <div class="driver-name-wrap">
-                            <div class="driver-card-title">
-                                <span>${escapeHtml(nameText)}</span>
-                                ${!isActive ? '<span class="status-badge inactive">Inactive</span>' : ''}
-                            </div>
-                            ${metaParts.length ? `<div class="driver-card-sub">${metaParts.join('<span class="driver-contact-sep"></span>')}</div>` : ''}
+                    </div>
+                    <div class="driver-name-wrap">
+                        <div class="driver-card-title">
+                            <span>${escapeHtml(nameText)}</span>
                         </div>
+                        ${metaParts.length ? `<div class="driver-card-sub">${metaParts.join('<span class="driver-contact-sep"></span>')}</div>` : ''}
                     </div>
 
-                    ${hasAnyDocData ? `
-                        ${renderDocCell(licDocIcon, 'Driver License', sum.lic, licSub, licChips)}
-                        ${renderDocCell(twicDocIcon, 'TWIC Card', sum.twic, twicSub, twicChips)}
-                        ${renderDocCell(coiDocIcon, 'COI', sum.ins, coiSub, insChips)}
-                    ` : `
-                        <div class="driver-doc-cell is-empty-span"><span class="driver-doc-empty">—</span></div>
-                    `}
+                    ${renderDocCell(licDocIcon, 'Driver License', sum.lic, licSub, licIcons)}
+                    ${renderDocCell(twicDocIcon, 'TWIC Card', sum.twic, twicSub, twicIcons)}
+                    ${renderDocCell(coiDocIcon, 'COI', sum.ins, coiSub, insIcons)}
+
+                    <div class="driver-status-col">
+                        <span class="driver-status-dot ${statusState}"></span>
+                        <span class="driver-status-pill ${statusState}">${statusText}</span>
+                    </div>
 
                     <div class="driver-actions-cell">
-                        <button type="button" class="driver-action-btn" onclick="openDriverProfileModal('${escapeJsArg(d.id)}')">${hasAnyDocData ? 'Edit / Docs' : 'Add Docs'}</button>
-                        ${!isActive ? `<button type="button" class="driver-status-link" onclick="toggleDriverActiveStatus('${escapeJsArg(d.id)}')">Set Active</button>` : ''}
+                        <button type="button" class="driver-view-btn" onclick="openDriverProfileModal('${escapeJsArg(d.id)}')">View</button>
+                        <div class="driver-more-wrap">
+                            <button type="button" class="driver-more-btn" title="More actions" aria-label="More actions" onclick="toggleDriverRowMenu(event, '${menuId}')">${moreDotsIcon}</button>
+                            <div id="${menuId}" class="driver-row-menu" onclick="event.stopPropagation()">
+                                <button type="button" class="driver-row-menu-item" onclick="closeAllDriverRowMenus(); openDriverProfileModal('${escapeJsArg(d.id)}')">Edit / Manage Docs</button>
+                                ${quickDocItems ? `<div class="driver-row-menu-sep"></div>${quickDocItems}` : ''}
+                                <div class="driver-row-menu-sep"></div>
+                                <button type="button" class="driver-row-menu-item ${isActive ? 'is-danger' : ''}" onclick="closeAllDriverRowMenus(); toggleDriverActiveStatus('${escapeJsArg(d.id)}')">${isActive ? 'Set Inactive' : 'Set Active'}</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
@@ -13287,6 +13630,8 @@ RATE: $${rawRate || "0"}`;
     window.setComplianceThresholdDays = setComplianceThresholdDays;
     window.renderDriversView = renderDriversView;
     window.setDriversQuickFilter = setDriversQuickFilter;
+    window.toggleDriverRowMenu = toggleDriverRowMenu;
+    window.closeAllDriverRowMenus = closeAllDriverRowMenus;
     window.openDriverProfileModal = openDriverProfileModal;
     window.closeDriverProfileModal = closeDriverProfileModal;
     window.toggleActiveFromProfileModal = toggleActiveFromProfileModal;
