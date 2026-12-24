@@ -5487,6 +5487,111 @@
             background: rgba(16, 185, 129, 0.2);
             border-color: rgba(52, 211, 153, 0.5);
         }
+
+        /* ================= MOBILE BOTTOM NAV BAR (DESKTOP UNTOUCHED) ================= */
+        @media (max-width: 740px) {
+            body {
+                padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            }
+            .top-bar {
+                min-height: 54px;
+                padding: 8px 14px;
+                margin-bottom: 14px;
+                row-gap: 0;
+            }
+            .top-bar-right::before {
+                display: none;
+            }
+            .nav-tabs {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 400;
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 2px;
+                padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+                border-radius: 0;
+                border: none;
+                border-top: 1px solid rgba(203, 213, 225, 0.78);
+                background: rgba(255, 255, 255, 0.92);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                box-shadow: 0 -8px 24px -12px rgba(15, 23, 42, 0.16);
+                overflow: visible;
+                transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+            }
+            [data-theme="dark"] .nav-tabs {
+                background: rgba(15, 23, 42, 0.92);
+                border-top-color: rgba(71, 85, 105, 0.6);
+                box-shadow: 0 -10px 26px -12px rgba(0, 0, 0, 0.6);
+            }
+            body.mobile-kb-open .nav-tabs {
+                transform: translateY(115%);
+                opacity: 0;
+                pointer-events: none;
+            }
+            .nav-tab {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                height: 50px;
+                padding: 4px 2px;
+                border-radius: 10px;
+                font-size: 10.5px;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                color: var(--text-muted);
+                background: transparent;
+                box-shadow: none;
+            }
+            .nav-tab + .nav-tab::before {
+                display: none !important;
+            }
+            .nav-tab svg {
+                width: 19px;
+                height: 19px;
+                opacity: 0.85;
+            }
+            .nav-tab .nav-tab-label {
+                display: none;
+            }
+            .nav-tab::after {
+                content: attr(data-mobile-label);
+                line-height: 1.1;
+                white-space: nowrap;
+            }
+            .nav-tab.active {
+                background: var(--primary-soft);
+                color: var(--primary);
+                box-shadow: none;
+            }
+            .nav-tab.active svg {
+                opacity: 1;
+            }
+            .nav-tab .tab-count {
+                position: absolute;
+                top: 3px;
+                right: calc(50% - 20px);
+                min-width: 17px;
+                height: 16px;
+                padding: 0 4px;
+                font-size: 9.5px;
+                line-height: 1;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+            }
+            .ctdd-complete-toast {
+                bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+            }
+            body.mobile-kb-open .ctdd-complete-toast {
+                bottom: 16px;
+            }
+        }
     </style>
 
 </head>
@@ -6136,28 +6241,28 @@
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Views">
-        <button type="button" id="tabBuilder" class="nav-tab active" onclick="switchTab('builder')">
+        <button type="button" id="tabBuilder" class="nav-tab active" data-mobile-label="Dispatch" onclick="switchTab('builder')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-            Driver Dispatch
+            <span class="nav-tab-label">Driver Dispatch</span>
         </button>
-        <button type="button" id="tabActiveLoads" class="nav-tab" onclick="switchTab('active')">
+        <button type="button" id="tabActiveLoads" class="nav-tab" data-mobile-label="Active" onclick="switchTab('active')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            Active Loads
+            <span class="nav-tab-label">Active Loads</span>
             <span id="activeLoadsTabBadge" class="tab-count">0</span>
         </button>
-                <button type="button" id="tabHistory" class="nav-tab" onclick="switchTab('history')">
+        <button type="button" id="tabHistory" class="nav-tab" data-mobile-label="History" onclick="switchTab('history')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-            Driver History
+            <span class="nav-tab-label">Driver History</span>
             <span id="historyTabBadge" class="tab-count">0</span>
         </button>
-        <button type="button" id="tabDrivers" class="nav-tab" onclick="switchTab('drivers')">
+        <button type="button" id="tabDrivers" class="nav-tab" data-mobile-label="Drivers" onclick="switchTab('drivers')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2.2"></circle><path d="M5.5 16c.8-1.6 2-2.4 3.5-2.4s2.7.8 3.5 2.4"></path><line x1="14.5" y1="9.5" x2="18.5" y2="9.5"></line><line x1="14.5" y1="13.5" x2="18.5" y2="13.5"></line></svg>
-            Drivers
+            <span class="nav-tab-label">Drivers</span>
             <span id="driversTabBadge" class="tab-count">0</span>
         </button>
-        <button type="button" id="tabLogiStrip" class="nav-tab" onclick="switchTab('logistrip')">
+        <button type="button" id="tabLogiStrip" class="nav-tab" data-mobile-label="Data" onclick="switchTab('logistrip')">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-            Load Data
+            <span class="nav-tab-label">Load Data</span>
         </button>
     </nav>
 
@@ -14014,5 +14119,54 @@ RATE: $${rawRate || "0"}`;
     });
 </script>
 
+<script>
+(function() {
+    const EDITABLE_TYPES = new Set(['text', 'search', 'email', 'url', 'tel', 'number', 'password']);
+    let maxViewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+    function isEditableEl(el) {
+        if (!el) return false;
+        const tag = el.tagName;
+        if (tag === 'TEXTAREA') return !el.readOnly && !el.disabled;
+        if (tag === 'INPUT') {
+            const type = (el.type || 'text').toLowerCase();
+            return EDITABLE_TYPES.has(type) && !el.readOnly && !el.disabled;
+        }
+        return !!el.isContentEditable;
+    }
+
+    function updateMobileKbState() {
+        if (window.innerWidth > 740) {
+            document.body.classList.remove('mobile-kb-open');
+            maxViewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            return;
+        }
+        const activeEditable = isEditableEl(document.activeElement);
+        const curH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        if (!activeEditable && curH > maxViewportH) {
+            maxViewportH = curH;
+        }
+        const shrunk = (maxViewportH - curH) > 120;
+        document.body.classList.toggle('mobile-kb-open', activeEditable || shrunk);
+    }
+
+    document.addEventListener('focusin', function() {
+        setTimeout(updateMobileKbState, 60);
+    }, true);
+    document.addEventListener('focusout', function() {
+        setTimeout(updateMobileKbState, 120);
+    }, true);
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateMobileKbState);
+    }
+    window.addEventListener('resize', updateMobileKbState);
+    window.addEventListener('orientationchange', function() {
+        setTimeout(function() {
+            maxViewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            updateMobileKbState();
+        }, 250);
+    });
+})();
+</script>
 </body>
 </html>
