@@ -13434,7 +13434,7 @@ RATE: $${rawRate || "0"}`;
             if (/^[\d.,\s]+(?:kg|kgs|lb|lbs|cm|mm|in|pcs)?$/i.test(s)) continue;
             if (/^\d+(?:\.\d+)?\s*[x×X]\s*\d+(?:\.\d+)?\s*[x×X]\s*\d+(?:\.\d+)?\s*(?:cm|mm|in)?$/i.test(s)) continue;
 
-            // Strip inline customs, waybill header, and contact noise from mixed lines (any country)
+            // Strip inline customs, waybill header, dims, weights, and contact noise from mixed lines (any country)
             s = s
                 .replace(/\bCUSTOMS\s+REQUIRE\s+A\s+PRO[\-\s]?FORMA\s+INVOICE\b.*$/i, '')
                 .replace(/\bNON[\-\s]?DOCUMENT\s+SHIPMENTS?\b/gi, '')
@@ -13443,6 +13443,14 @@ RATE: $${rawRate || "0"}`;
                 .replace(/\bPICKUP\s+FROM\b/gi, '')
                 .replace(/\bPIECES\s+WEIGHT(?:\s+(?:LB|LBS|KG|KGS))?\b/gi, '')
                 .replace(/\bPLUG\s+(?:KG|KGS|LB|LBS)\b/gi, '')
+                // Strip inline dimensions (e.g. "69×69×82", "24x24x8 in")
+                .replace(/\b\d+(?:\.\d+)?\s*[x×X]\s*\d+(?:\.\d+)?\s*[x×X]\s*\d+(?:\.\d+)?(?:\s*(?:cm|mm|in))?\b/gi, '')
+                // Strip inline weights (e.g. "66.0 kg", "30.0 lb")
+                .replace(/\b\d+(?:\.\d+)?\s*(?:kg|kgs|lb|lbs)\b/gi, '')
+                // Strip trailing CNW commodity description + unit bleed-through after street number
+                // (e.g. "BLK 5002 ANG MO KIO AVE 5 BoNDING WIRE KG" -> "BLK 5002 ANG MO KIO AVE 5")
+                // Preserves German "GMBH & CO.KG" because it checks for whitespace and a preceding digit.
+                .replace(/(\d)\s+[A-Za-z][A-Za-z\-]*(?:\s+[A-Za-z][A-Za-z\-]*){0,2}\s+(?:KG|KGS|LB|LBS)$/i, '$1')
                 .replace(/\bDIMENSIONS?\b/gi, '')
                 .replace(/\bSPECIAL\s+INSTRUCTIONS\b.*$/i, '')
                 .replace(/\b(?:PHONE|TEL|FAX|MOB|MOBILE|CELL)\s*:\s*[\d\s\-\+\(\)\/\.]+/gi, '')
