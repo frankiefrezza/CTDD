@@ -7110,6 +7110,329 @@
                 transform: none !important;
             }
         }
+
+        /* ================= DRIVER DISPATCH v9.7 VISUAL & DYNAMIC UPGRADES ================= */
+        .builder-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(0, 133, 255, 0.055) 0%, transparent 46%),
+                var(--surface);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        [data-theme="dark"] .builder-card {
+            background:
+                radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.075) 0%, transparent 48%),
+                var(--surface);
+        }
+        .builder-card:focus-within {
+            border-color: rgba(0, 133, 255, 0.30);
+            box-shadow: 0 10px 26px -14px rgba(0, 133, 255, 0.22), 0 0 0 3px rgba(0, 133, 255, 0.055);
+        }
+        .builder-card .section-icon {
+            transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .builder-card.is-complete .section-icon {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.08);
+        }
+        [data-theme="dark"] .builder-card.is-complete .section-icon {
+            background: rgba(16, 185, 129, 0.20);
+            color: #34d399;
+        }
+
+        /* Focus-within glow for Pick Up & Delivery stop cards */
+        .stop-card.pu-card:focus-within {
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow:
+                0 12px 26px -14px rgba(16, 185, 129, 0.28),
+                0 0 0 3px rgba(16, 185, 129, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        .stop-card.del-card:focus-within {
+            border-color: rgba(239, 68, 68, 0.42);
+            box-shadow:
+                0 12px 26px -14px rgba(239, 68, 68, 0.26),
+                0 0 0 3px rgba(239, 68, 68, 0.09),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        .stop-card.pu-card textarea:focus,
+        .stop-card.pu-card input:focus {
+            border-color: rgba(16, 185, 129, 0.65);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+        }
+        .stop-card.del-card textarea:focus,
+        .stop-card.del-card input:focus {
+            border-color: rgba(239, 68, 68, 0.58);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+        }
+
+        /* Floating Route Swap Button between PU & DEL */
+        .grid-stops-connected {
+            position: relative;
+            gap: 20px;
+        }
+        .stop-swap-float {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.22), 0 0 0 4px var(--surface);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.18s ease;
+        }
+        .stop-swap-float:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--surface);
+            transform: translate(-50%, -50%) scale(1.08) rotate(180deg);
+            box-shadow: 0 8px 20px -6px rgba(0, 133, 255, 0.34), 0 0 0 4px var(--surface);
+        }
+        .stop-swap-float:active {
+            transform: translate(-50%, -50%) scale(0.95) rotate(180deg);
+        }
+        [data-theme="dark"] .stop-swap-float {
+            box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.55), 0 0 0 4px var(--surface);
+        }
+
+        /* Route header live miles pill */
+        .route-miles-pill {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1px solid rgba(0, 133, 255, 0.20);
+        }
+        .route-miles-pill.visible {
+            display: inline-flex;
+        }
+
+        /* Active toggle state for ASAP / TODAY / DIRECT quick pills */
+        .pill-btn.is-active {
+            background: rgba(0, 133, 255, 0.12);
+            border-color: rgba(0, 133, 255, 0.42);
+            color: var(--primary);
+        }
+        .pu-card .pill-btn.is-active {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #059669;
+        }
+        .del-card .pill-btn.is-active {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.40);
+            color: #dc2626;
+        }
+        [data-theme="dark"] .pu-card .pill-btn.is-active { color: #34d399; }
+        [data-theme="dark"] .del-card .pill-btn.is-active { color: #f87171; }
+
+        /* Freight Miles / Rate / Live $/mi Row */
+        .grid-freight-rate {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+        .rpm-live-tile {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            font-family: 'Inter', sans-serif;
+            line-height: normal;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-sub);
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .rpm-live-tile.has-value {
+            border-color: rgba(16, 185, 129, 0.34);
+            background:
+                radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 70%),
+                var(--surface-sub);
+        }
+        .rpm-live-value {
+            font-family: 'Inter', sans-serif;
+            font-variant-numeric: tabular-nums;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: normal;
+        }
+        .rpm-live-tile.has-value .rpm-live-value {
+            color: #059669;
+        }
+        [data-theme="dark"] .rpm-live-tile.has-value .rpm-live-value {
+            color: #34d399;
+        }
+        .recalc-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 20px;
+            padding: 0;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+        .recalc-icon-btn svg {
+            width: 12px;
+            height: 12px;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .recalc-icon-btn:hover svg {
+            transform: rotate(180deg);
+        }
+        @keyframes recalcSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .recalc-icon-btn.is-spinning svg {
+            animation: recalcSpin 0.65s linear infinite;
+        }
+
+        /* Enhanced Live Dispatch Preview Card */
+        .preview-container {
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .preview-container.is-ready {
+            border-color: rgba(16, 185, 129, 0.32);
+            box-shadow: 0 10px 28px -16px rgba(16, 185, 129, 0.28), var(--shadow-card);
+        }
+        .preview-header-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .preview-ready-pill {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--success-soft);
+            color: #059669;
+        }
+        [data-theme="dark"] .preview-ready-pill {
+            color: #34d399;
+        }
+        .preview-ready-pill.visible {
+            display: inline-flex;
+        }
+        .preview-copy-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .preview-copy-icon-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .preview-copy-icon-btn:active {
+            transform: scale(0.94);
+        }
+        .dispatch-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .dispatch-preview-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding-top: 13px;
+            margin-top: auto;
+            border-top: 1px dashed var(--border-strong);
+        }
+        .dispatch-box.copied-banner .dispatch-preview-stats {
+            display: none;
+        }
+        .preview-stat-cell {
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .preview-stat-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: var(--text-muted);
+        }
+        .preview-stat-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .preview-stat-val.is-green {
+            color: #059669;
+        }
+        [data-theme="dark"] .preview-stat-val.is-green {
+            color: #34d399;
+        }
+
+        @media (max-width: 740px) {
+            .grid-stops-connected {
+                gap: 14px;
+            }
+            .stop-swap-float {
+                position: static;
+                transform: none;
+                margin: -4px auto;
+                box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.2);
+            }
+            .stop-swap-float:hover {
+                transform: scale(1.06) rotate(180deg);
+            }
+            .grid-freight-rate {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid-freight-rate .rpm-tile-wrap {
+                grid-column: 1 / -1;
+            }
+        }
     </style>
 
 </head>
@@ -7927,7 +8250,7 @@
             <div class="side-panel">
                 
                                 <!-- CARD 1: ASSIGNMENT & REFERENCE -->
-                <div class="form-section">
+                <div id="builderCardAssignment" class="form-section builder-card">
                     <div class="section-header">
                         <div class="section-header-left">
                             <div class="section-icon">
@@ -7979,7 +8302,7 @@
                 </div>
 
                 <!-- CARD 2: ROUTE & SCHEDULE (STOP-BY-STOP) -->
-                <div class="form-section">
+                <div id="builderCardRoute" class="form-section builder-card">
                     <div class="section-header">
                         <div class="section-header-left">
                             <div class="section-icon">
@@ -7987,13 +8310,12 @@
                             </div>
                             <div class="section-title">Route &amp; Schedule</div>
                         </div>
-                        <button type="button" class="swap-btn" onclick="swapLocations()" title="Swap Pick Up and Delivery">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-                            Swap PU / DEL
-                        </button>
+                        <div class="section-header-right">
+                            <span id="routeMilesHeaderPill" class="route-miles-pill">0 mi</span>
+                        </div>
                     </div>
 
-                    <div class="grid-stops">
+                    <div class="grid-stops grid-stops-connected">
                         <!-- STOP 1: PICK UP -->
                         <div class="stop-card pu-card">
                             <div class="stop-badge-row">
@@ -8033,13 +8355,17 @@
                                 <div class="label-row">
                                     <label for="puTime">Pick Up Date / Time</label>
                                     <div class="quick-pills">
-                                        <button type="button" class="pill-btn" onclick="setQuickTime('puTime', 'ASAP')">ASAP</button>
-                                        <button type="button" class="pill-btn" onclick="setQuickTime('puTime', 'TODAY')">TODAY</button>
+                                        <button type="button" class="pill-btn" data-quick-target="puTime" data-quick-val="ASAP" onclick="setQuickTime('puTime', 'ASAP')">ASAP</button>
+                                        <button type="button" class="pill-btn" data-quick-target="puTime" data-quick-val="TODAY" onclick="setQuickTime('puTime', 'TODAY')">TODAY</button>
                                     </div>
                                 </div>
                                 <input type="text" id="puTime" placeholder="ASAP" oninput="updateDisplay()">
                             </div>
                         </div>
+
+                        <button type="button" class="stop-swap-float" onclick="swapLocations()" title="Swap Pick Up &amp; Delivery" aria-label="Swap Pick Up and Delivery">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                        </button>
 
                         <!-- STOP 2: DELIVERY -->
                         <div class="stop-card del-card">
@@ -8080,8 +8406,8 @@
                                 <div class="label-row">
                                     <label for="delTime">Delivery Date / Time</label>
                                     <div class="quick-pills">
-                                        <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'ASAP')">ASAP</button>
-                                        <button type="button" class="pill-btn" onclick="setQuickTime('delTime', 'DIRECT')">DIRECT</button>
+                                        <button type="button" class="pill-btn" data-quick-target="delTime" data-quick-val="ASAP" onclick="setQuickTime('delTime', 'ASAP')">ASAP</button>
+                                        <button type="button" class="pill-btn" data-quick-target="delTime" data-quick-val="DIRECT" onclick="setQuickTime('delTime', 'DIRECT')">DIRECT</button>
                                     </div>
                                 </div>
                                 <input type="text" id="delTime" placeholder="ASAP" oninput="updateDisplay()">
@@ -8091,7 +8417,7 @@
                 </div>
 
                                 <!-- CARD 3: FREIGHT SPECS & RATE -->
-                <div class="form-section" style="margin-bottom: 0;">
+                <div id="builderCardFreight" class="form-section builder-card" style="margin-bottom: 0;">
                     <div class="section-header">
                         <div class="section-header-left">
                             <div class="section-icon">
@@ -8125,12 +8451,12 @@
 
                     <div id="multiPieceRowsContainer" class="multi-piece-panel" style="display:none;"></div>
 
-                    <div class="grid-2">
+                    <div class="grid-freight-rate">
                         <div class="field">
                             <div class="label-row">
                                 <label for="miles">Total Miles <span id="milesStatusBadge" style="font-weight:500; color:var(--primary); margin-left:4px;"></span></label>
                                 <div class="quick-pills">
-                                    <button type="button" class="pill-btn" onclick="autoCalculateMiles(true)" title="Recalculate driving miles from Pick Up and Delivery addresses">Recalc</button>
+                                    <button type="button" id="recalcMilesBtn" class="pill-btn recalc-icon-btn" onclick="autoCalculateMiles(true)" title="Recalculate driving miles from Pick Up and Delivery addresses" aria-label="Recalculate driving miles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
                                 </div>
                             </div>
                             <input type="text" id="miles" placeholder="0" oninput="onManualMilesInput()">
@@ -8140,6 +8466,14 @@
                                 <label for="rate">Rate ($)</label>
                             </div>
                             <input type="text" id="rate" placeholder="0" oninput="updateDisplay()">
+                        </div>
+                        <div class="field rpm-tile-wrap">
+                            <div class="label-row">
+                                <label>Rate / Mile</label>
+                            </div>
+                            <div id="freightRpmTile" class="rpm-live-tile">
+                                <span id="freightRpmValue" class="rpm-live-value">— / mi</span>
+                            </div>
                         </div>
                     </div>
 
@@ -8161,19 +8495,39 @@
             </div>
 
             <!-- RIGHT COLUMN: LIVE DISPATCH PREVIEW -->
-            <div class="preview-container">
+            <div id="dispatchPreviewCard" class="preview-container">
                 <div class="preview-header">
                     <div class="preview-header-left">
                         <div class="status-dot"></div>
                         <div class="preview-title">Live Dispatch Preview</div>
                     </div>
-                    <div id="rpmBadge" class="rpm-badge">$0.00/mi</div>
+                    <div class="preview-header-right">
+                        <span id="dispatchReadyPill" class="preview-ready-pill">Ready</span>
+                        <div id="rpmBadge" class="rpm-badge">$0.00/mi</div>
+                        <button type="button" class="preview-copy-icon-btn" onclick="copyDispatch(false)" title="Copy dispatch text only" aria-label="Copy dispatch text only">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
                 </div>
                 
-                    <div class="dispatch-pane">
+                <div class="dispatch-pane">
                     <div id="dispatchBox" class="dispatch-box">
                         <div id="dispatchOutput" class="dispatch-content"></div>
                         <div id="dispatchCopiedBanner" class="dispatch-copied-banner" aria-live="polite"></div>
+                        <div id="dispatchPreviewStats" class="dispatch-preview-stats">
+                            <div class="preview-stat-cell">
+                                <span class="preview-stat-label">Miles</span>
+                                <span id="previewStatMiles" class="preview-stat-val">0</span>
+                            </div>
+                            <div class="preview-stat-cell">
+                                <span class="preview-stat-label">Rate</span>
+                                <span id="previewStatRate" class="preview-stat-val">$0</span>
+                            </div>
+                            <div class="preview-stat-cell">
+                                <span class="preview-stat-label">$/Mile</span>
+                                <span id="previewStatRpm" class="preview-stat-val">—</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -8187,7 +8541,7 @@
                         Copy &amp; Log Load
                     </button>
                 </div>
-                <div class="shortcut-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy only</a> · <a href="#" onclick="saveAsPendingLoad(); return false;" style="color:var(--purple); text-decoration:none; font-weight:600;">Save as pending (no copy)</a></div>
+                <div class="shortcut-hint"><kbd id="shortcutModKey">Ctrl</kbd>+<kbd>Enter</kbd> to log · <a href="#" onclick="copyDispatch(false); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Copy only</a> · <a href="#" onclick="saveAsPendingLoad(); return false;" style="color:var(--purple); text-decoration:none; font-weight:600;">Save as pending (no copy)</a></div>
             </div>
         </div>
     </div>
@@ -8199,7 +8553,7 @@
                 <div class="kpi-card-top">
                     <div class="kpi-label">Active / In-Transit</div>
                     <span class="kpi-icon-badge green is-live" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
                     </span>
                 </div>
                 <div id="activeKpiCount" class="kpi-value green">0</div>
@@ -8208,7 +8562,7 @@
                 <div class="kpi-card-top">
                     <div class="kpi-label">Pending / Unassigned</div>
                     <span class="kpi-icon-badge blue" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
                     </span>
                 </div>
                 <div id="activeKpiPending" class="kpi-value" style="color:var(--purple);">0</div>
@@ -8217,7 +8571,7 @@
                 <div class="kpi-card-top">
                     <div class="kpi-label">Rescheduled</div>
                     <span class="kpi-icon-badge amber" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
                     </span>
                 </div>
                 <div id="activeKpiRescheduled" class="kpi-value" style="color:var(--amber);">0</div>
@@ -8226,7 +8580,7 @@
                 <div class="kpi-card-top">
                     <div class="kpi-label">Live Miles</div>
                     <span class="kpi-icon-badge" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="15" viewBox="0 0 24 16" fill="none" stroke-linecap="round"><line x1="6.5" y1="8" x2="17.5" y2="8" stroke="currentColor" stroke-width="2.2"></line><circle cx="4.5" cy="8" r="3.4" fill="#10b981"></circle><circle cx="19.5" cy="8" r="3.4" fill="#ef4444"></circle></svg>
                     </span>
                 </div>
                 <div id="activeKpiMiles" class="kpi-value">0</div>
@@ -8235,7 +8589,7 @@
                 <div class="kpi-card-top">
                     <div class="kpi-label">Live Gross Rate</div>
                     <span class="kpi-icon-badge green" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
                     </span>
                 </div>
                 <div id="activeKpiRate" class="kpi-value green">$0.00</div>
@@ -8564,7 +8918,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.6 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.9 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -11936,6 +12290,8 @@
         }
 
         const reqId = ++activeMilesRequestId;
+        const recalcBtn = document.getElementById('recalcMilesBtn');
+        if (recalcBtn) recalcBtn.classList.add('is-spinning');
         setMilesStatus('Calculating...');
 
         try {
@@ -11961,6 +12317,10 @@
             if (reqId !== activeMilesRequestId) return;
             console.warn('Auto-mileage lookup failed:', err);
             setMilesStatus('Route unavailable', true);
+        } finally {
+            if (reqId === activeMilesRequestId && recalcBtn) {
+                recalcBtn.classList.remove('is-spinning');
+            }
         }
     }
 
@@ -12315,6 +12675,69 @@ MILES: ${rawMiles || "0"}
 RATE: $${rawRate || "0"}`;
 
                         document.getElementById('dispatchOutput').innerText = output;
+
+        // Live preview stats, RPM tile, route miles pill, ready state & section completion checks
+        const hasRpm = numMiles > 0 && numRate > 0;
+        const rpmStr = hasRpm ? `$${(numRate / numMiles).toFixed(2)}` : '—';
+        const statMilesEl = document.getElementById('previewStatMiles');
+        const statRateEl = document.getElementById('previewStatRate');
+        const statRpmEl = document.getElementById('previewStatRpm');
+        if (statMilesEl) statMilesEl.textContent = rawMiles || '0';
+        if (statRateEl) {
+            statRateEl.textContent = numRate > 0 ? `$${numRate.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '$0';
+            statRateEl.classList.toggle('is-green', numRate > 0);
+        }
+        if (statRpmEl) {
+            statRpmEl.textContent = rpmStr;
+            statRpmEl.classList.toggle('is-green', hasRpm);
+        }
+
+        const rpmTile = document.getElementById('freightRpmTile');
+        const rpmVal = document.getElementById('freightRpmValue');
+        if (rpmTile && rpmVal) {
+            rpmTile.classList.toggle('has-value', hasRpm);
+            rpmVal.textContent = hasRpm ? `${rpmStr} / mi` : '— / mi';
+        }
+
+        const routeMilesPill = document.getElementById('routeMilesHeaderPill');
+        if (routeMilesPill) {
+            routeMilesPill.textContent = numMiles > 0 ? `${Math.round(numMiles)} mi` : '0 mi';
+            routeMilesPill.classList.toggle('visible', numMiles > 0);
+        }
+
+        // Highlight active quick-time pills
+        document.querySelectorAll('.pill-btn[data-quick-target]').forEach(btn => {
+            const targetEl = document.getElementById(btn.getAttribute('data-quick-target'));
+            const qVal = (btn.getAttribute('data-quick-val') || '').toUpperCase();
+            const curVal = (targetEl?.value || '').trim().toUpperCase();
+            const isMatch = curVal === qVal || (!curVal && qVal === 'ASAP');
+            btn.classList.toggle('is-active', isMatch);
+        });
+
+        // Subtle section completion indicators
+        const hasPu = Boolean(document.getElementById('manualPU')?.value.trim());
+        const hasDel = Boolean(document.getElementById('manualDel')?.value.trim());
+        const hasUnit = Boolean(unit && unit !== 'TBD');
+        const hasOrder = Boolean(orderNumVal || puNumVal);
+        const cardAssign = document.getElementById('builderCardAssignment');
+        const cardRoute = document.getElementById('builderCardRoute');
+        const cardFreight = document.getElementById('builderCardFreight');
+        if (cardAssign) cardAssign.classList.toggle('is-complete', hasUnit && hasOrder);
+        if (cardRoute) cardRoute.classList.toggle('is-complete', hasPu && hasDel);
+        if (cardFreight) cardFreight.classList.toggle('is-complete', numMiles > 0 && numRate > 0);
+
+        const isReady = hasUnit && hasPu && hasDel && numRate > 0;
+        const previewCard = document.getElementById('dispatchPreviewCard');
+        const readyPill = document.getElementById('dispatchReadyPill');
+        if (previewCard) previewCard.classList.toggle('is-ready', isReady);
+        if (readyPill) readyPill.classList.toggle('visible', isReady);
+
+        // Show ⌘ on macOS for shortcut hint
+        const modKeyEl = document.getElementById('shortcutModKey');
+        if (modKeyEl && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+            modKeyEl.textContent = '⌘';
+        }
+
         if (isDispatchBannerActive) {
             hideDispatchCopiedBanner();
         }
