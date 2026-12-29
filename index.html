@@ -4239,6 +4239,8 @@
         }
 
         .drivers-kpi-card {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             gap: 14px;
@@ -4255,6 +4257,22 @@
             transform: translateY(-2px);
             border-color: var(--border-strong);
             box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+        }
+
+        .drivers-kpi-card:has(.drivers-kpi-icon.is-blue) {
+            background-image: radial-gradient(circle at 100% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 62%);
+        }
+
+        .drivers-kpi-card:has(.drivers-kpi-icon.is-green) {
+            background-image: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 62%);
+        }
+
+        .drivers-kpi-card:has(.drivers-kpi-icon.is-amber) {
+            background-image: radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 62%);
+        }
+
+        .drivers-kpi-card:has(.drivers-kpi-icon.is-red) {
+            background-image: radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.12) 0%, transparent 62%);
         }
 
         .drivers-kpi-icon {
@@ -4628,24 +4646,22 @@
             min-height: 44px;
         }
 
-        .driver-doc-top {
+        .driver-doc-body {
             display: flex;
             align-items: center;
-            gap: 7px;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
             min-width: 0;
-            flex-wrap: nowrap;
         }
 
-        .driver-doc-type-icon {
-            color: #2563eb;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        [data-theme="dark"] .driver-doc-type-icon {
-            color: #60a5fa;
+        .driver-doc-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            min-width: 0;
+            flex: 1;
         }
 
         .driver-doc-meta {
@@ -4655,7 +4671,7 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            padding-left: 23px;
+            max-width: 100%;
         }
 
         .driver-doc-empty {
@@ -4668,8 +4684,7 @@
         .driver-doc-icon-group {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            margin-left: auto;
+            gap: 5px;
             flex-shrink: 0;
         }
 
@@ -4678,10 +4693,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
             padding: 0;
-            border-radius: 6px;
+            border-radius: 7px;
             border: 1px solid var(--border);
             background: var(--surface-sub);
             color: #2563eb;
@@ -10089,12 +10104,13 @@
                 const pillLabel = statusObj.status === 'ok' ? 'Valid' : statusObj.label;
                 return `
                     <div class="driver-doc-cell" data-label="${escapeHtml(label)}">
-                        <div class="driver-doc-top">
-                            <span class="driver-doc-type-icon">${iconHtml}</span>
-                            <span class="doc-status-pill ${statusObj.status}">${escapeHtml(pillLabel)}</span>
+                        <div class="driver-doc-body">
+                            <div class="driver-doc-info">
+                                <span class="doc-status-pill ${statusObj.status}">${escapeHtml(pillLabel)}</span>
+                                ${subLine ? `<div class="driver-doc-meta" title="${escapeHtml(subLine)}">${escapeHtml(subLine)}</div>` : ''}
+                            </div>
                             ${iconBtnsHtml ? `<div class="driver-doc-icon-group">${iconBtnsHtml}</div>` : ''}
                         </div>
-                        ${subLine ? `<div class="driver-doc-meta" title="${escapeHtml(subLine)}">${escapeHtml(subLine)}</div>` : ''}
                     </div>
                 `;
             };
@@ -13332,7 +13348,7 @@ RATE: $${rawRate || "0"}`;
                         <div style="min-width:0; flex:1;">
                             <div class="alc-unit-name">${(!isPending && !isResched) ? '<span class="alc-live-beacon" aria-hidden="true"></span>' : ''}${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</div>
                             <div class="alc-status-age">
-                                <span class="alc-status-badge ${pillClass}">${pillLabel}</span>
+                                ${(isPending || isResched) ? `<span class="alc-status-badge ${pillClass}">${pillLabel}</span>` : ''}
                                 ${isNewLoad ? '<span class="alc-new-badge">New</span>' : ''}
                                 ${(!isExpanded && item.broker) ? `<span class="alc-broker-inline">${escapeHtml(item.broker)}</span>` : ''}
                                 <span class="alc-age ${isNewLoad ? 'is-fresh' : ''}">${ageText}</span>
