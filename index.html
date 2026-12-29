@@ -3227,6 +3227,14 @@
             background-image: radial-gradient(circle at 100% 0%, rgba(239, 68, 68, 0.12) 0%, transparent 62%);
         }
 
+        .kpi-card:has(#activeKpiMiles) {
+            background-image: radial-gradient(circle at 100% 0%, rgba(100, 116, 139, 0.14) 0%, transparent 62%);
+        }
+
+        [data-theme="dark"] .kpi-card:has(#activeKpiMiles) {
+            background-image: radial-gradient(circle at 100% 0%, rgba(148, 163, 184, 0.16) 0%, transparent 62%);
+        }
+
         .kpi-card-top {
             display: flex;
             align-items: center;
@@ -9657,7 +9665,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.20 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.21 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
