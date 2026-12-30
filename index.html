@@ -7930,34 +7930,6 @@
             letter-spacing: 0.2px;
         }
 
-        /* Broker scoreboard mini horizontal bars */
-        .hist-metric-bar-cell {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-            min-width: 82px;
-        }
-        .hist-mini-bar {
-            width: 100%;
-            max-width: 84px;
-            height: 4px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.20);
-            overflow: hidden;
-        }
-        .hist-mini-bar-fill {
-            height: 100%;
-            border-radius: 999px;
-            transition: width 0.25s ease;
-        }
-        .hist-mini-bar-fill.green {
-            background: linear-gradient(90deg, #10b981, #34d399);
-        }
-        .hist-mini-bar-fill.amber {
-            background: linear-gradient(90deg, #f59e0b, #fbbf24);
-        }
-
         /* Period rollup totals pill in week/month/year header */
         .period-rollup-pill {
             display: inline-flex;
@@ -9715,7 +9687,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.21 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.22 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -15625,29 +15597,16 @@ RATE: $${rawRate || "0"}`;
             if (brokerRows.length === 0) {
                 brokerBody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><strong>No broker data yet</strong>Add a Broker / Company when logging loads to track performance here.</div></td></tr>`;
             } else {
-                const maxBrokerRev = Math.max(...brokerRows.map(b => b.rate), 1);
                 brokerBody.innerHTML = brokerRows.map(b => {
                     const rpm = b.miles > 0 ? (b.rate / b.miles) : 0;
-                    const revPct = Math.max(0, Math.min(100, (b.rate / maxBrokerRev) * 100));
-                    const unpaidPct = b.rate > 0 ? Math.max(0, Math.min(100, (b.unpaid / b.rate) * 100)) : 0;
                     return `
                         <tr>
                             <td><span class="broker-pill">${escapeHtml(b.name)}</span></td>
                             <td class="num"><span class="load-count-badge">${b.loads}</span></td>
                             <td class="num">${b.miles.toLocaleString('en-US')}</td>
-                            <td class="num">
-                                <div class="hist-metric-bar-cell">
-                                    <span class="rate-text">${formatCurrency(b.rate)}</span>
-                                    <div class="hist-mini-bar" aria-hidden="true"><div class="hist-mini-bar-fill green" style="width:${revPct.toFixed(1)}%;"></div></div>
-                                </div>
-                            </td>
+                            <td class="num"><span class="rate-text">${formatCurrency(b.rate)}</span></td>
                             <td class="num">${formatCurrency(rpm)}</td>
-                            <td class="num">
-                                <div class="hist-metric-bar-cell">
-                                    <span style="color:${b.unpaid > 0 ? '#b45309' : 'var(--text-muted)'}; font-weight:${b.unpaid > 0 ? '700' : '500'};">${formatCurrency(b.unpaid)}</span>
-                                    ${b.unpaid > 0 ? `<div class="hist-mini-bar" aria-hidden="true"><div class="hist-mini-bar-fill amber" style="width:${unpaidPct.toFixed(1)}%;"></div></div>` : ''}
-                                </div>
-                            </td>
+                            <td class="num"><span style="color:${b.unpaid > 0 ? '#b45309' : 'var(--text-muted)'}; font-weight:${b.unpaid > 0 ? '700' : '500'};">${formatCurrency(b.unpaid)}</span></td>
                         </tr>
                     `;
                 }).join('');
