@@ -3459,6 +3459,47 @@
             background: rgba(37, 99, 235, 0.14);
         }
 
+        .btn-sm.success-tint {
+            color: #059669;
+            background: rgba(16, 185, 129, 0.10);
+            border-color: rgba(16, 185, 129, 0.30);
+        }
+
+        .btn-sm.success-tint:hover {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(16, 185, 129, 0.48);
+        }
+
+        [data-theme="dark"] .btn-sm.success-tint {
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(52, 211, 153, 0.32);
+        }
+
+        [data-theme="dark"] .btn-sm.success-tint:hover {
+            background: rgba(16, 185, 129, 0.24);
+        }
+
+        .period-all-paid-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            color: #059669;
+            background: rgba(16, 185, 129, 0.10);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .period-all-paid-badge {
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(52, 211, 153, 0.26);
+        }
+
         .btn-sm.danger {
             color: var(--danger);
             border-color: rgba(239, 68, 68, 0.25);
@@ -3859,6 +3900,15 @@
 
         .btn-confirm-danger.purple-variant:hover {
             background: #6d28d9;
+        }
+
+        .btn-confirm-danger.green-variant {
+            background: #059669;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);
+        }
+
+        .btn-confirm-danger.green-variant:hover {
+            background: #047857;
         }
 
         .empty-state {
@@ -15633,7 +15683,7 @@ RATE: $${rawRate || "0"}`;
 
             const rowsHtml = group.items.map((item, rowIdx) => {
                 const ordCell = item.orderNum
-                    ? `<button type="button" class="hist-ord-chip" onclick="copyHistoryOrderRef('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #${escapeHtml(item.orderNum)}"><span class="ord-prefix">ORD #</span>${escapeHtml(formatTruncatedRef(item.orderNum))}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>`
+                    ? `<button type="button" class="hist-ord-chip" onclick="copyHistoryOrderRef('${escapeJsArg(item.orderNum)}', this)" title="Click to copy Order #${escapeHtml(item.orderNum)}"><span class="ord-prefix">ORD #</span>${formatTruncatedRef(item.orderNum)}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>`
                     : `<span style="color:var(--text-muted); font-size:12px;">---</span>`;
                 const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
                 const effMiles = getEffectiveMiles(item);
@@ -15698,6 +15748,28 @@ RATE: $${rawRate || "0"}`;
                 `;
             }).join('');
 
+            let payableCount = 0;
+            let unpaidCount = 0;
+            group.items.forEach(item => {
+                const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
+                const effRate = getEffectiveRate(item);
+                if (!isCanceled || effRate > 0) {
+                    payableCount++;
+                    if (String(item.invoiceStatus || '').toLowerCase() !== 'paid') unpaidCount++;
+                }
+            });
+            const bulkPaidControlHtml = unpaidCount > 0
+                ? `<button type="button" class="btn-sm success-tint" onclick="event.stopPropagation(); markPeriodAllPaid('${escapeJsArg(group.key)}', '${escapeJsArg(group.label)}')" title="Mark all ${unpaidCount} unpaid ${unpaidCount === 1 ? 'load' : 'loads'} in this ${modeUnitSingular.toLowerCase()} as Paid: Yes">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Mark All Paid (${unpaidCount})
+                            </button>`
+                : (payableCount > 0
+                    ? `<span class="period-all-paid-badge" title="All payable loads in this ${modeUnitSingular.toLowerCase()} are marked Paid: Yes">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                All Paid
+                            </span>`
+                    : '');
+
             return `
                 <div class="period-group-card ${expanded ? '' : 'collapsed'}">
                     <div class="period-group-header" onclick="togglePeriodGroup('${escapeJsArg(group.key)}')">
@@ -15708,6 +15780,7 @@ RATE: $${rawRate || "0"}`;
                             <span class="period-rollup-pill">${group.miles.toLocaleString('en-US')} mi · <strong>${formatCurrency(group.rate)}</strong> · ${formatCurrency(groupRpm)}/mi</span>
                         </div>
                                                 <div class="period-metrics-cluster" style="display:flex; gap:8px; align-items:center;">
+                            ${bulkPaidControlHtml}
                             <button type="button" class="btn-sm" onclick="event.stopPropagation(); printPeriodSettlement('${escapeJsArg(group.key)}')" title="Open printable settlement statement">
                                 Print Settlement
                             </button>
@@ -15912,6 +15985,39 @@ RATE: $${rawRate || "0"}`;
         });
     }
 
+    function markPeriodAllPaid(groupKey, groupLabel) {
+        const unpaidItems = getFilteredHistory().filter(item => {
+            if (getPeriodInfo(item.timestamp, breakdownMode).key !== groupKey) return false;
+            const isCanceled = String(item.status || 'completed').toLowerCase() === 'canceled';
+            const effRate = getEffectiveRate(item);
+            if (isCanceled && effRate <= 0) return false;
+            return String(item.invoiceStatus || '').toLowerCase() !== 'paid';
+        });
+        if (unpaidItems.length === 0) return;
+
+        const totalUnpaid = unpaidItems.reduce((sum, item) => sum + getEffectiveRate(item), 0);
+        const driverFilter = document.getElementById('historyDriverFilter').value;
+        const scopeNote = driverFilter !== 'ALL' ? `\nDriver filter: ${driverFilter}` : '';
+
+        openConfirmModal({
+            title: 'Mark All Loads as Paid',
+            message: `Mark all ${unpaidItems.length} unpaid ${unpaidItems.length === 1 ? 'load' : 'loads'} in ${groupLabel} as Paid: Yes?`,
+            detail: `Period: ${groupLabel}\nUnpaid loads: ${unpaidItems.length}\nTotal amount: ${formatCurrency(totalUnpaid)}${scopeNote}`,
+            confirmLabel: `Mark ${unpaidItems.length} Paid`,
+            confirmVariant: 'green',
+            onConfirm: () => {
+                const now = Date.now();
+                unpaidItems.forEach(item => {
+                    saveLoadPatch(item.id, {
+                        invoiceStatus: 'paid',
+                        paidAt: now
+                    });
+                });
+                renderHistory();
+            }
+        });
+    }
+
     function updateAuthSystemStatusLabel() {
         const el = document.getElementById('authSystemStatus');
         if (!el) return;
@@ -15960,12 +16066,14 @@ RATE: $${rawRate || "0"}`;
         }
 
         const isPurple = confirmVariant === 'purple';
+        const isGreen = confirmVariant === 'green';
         const iconEl = document.getElementById('confirmModalIcon');
-        if (iconEl) iconEl.setAttribute('stroke', isPurple ? '#7c3aed' : '#ef4444');
+        if (iconEl) iconEl.setAttribute('stroke', isGreen ? '#059669' : (isPurple ? '#7c3aed' : '#ef4444'));
 
         const actionBtn = document.getElementById('confirmModalActionBtn');
         actionBtn.textContent = confirmLabel;
         actionBtn.classList.toggle('purple-variant', isPurple);
+        actionBtn.classList.toggle('green-variant', isGreen);
         pendingConfirmCallback = onConfirm;
 
         document.getElementById('confirmModalBackdrop').classList.add('open');
@@ -16598,6 +16706,7 @@ RATE: $${rawRate || "0"}`;
     window.setLoadCheckCallStage = setLoadCheckCallStage;
     window.saveLoadCheckCallNote = saveLoadCheckCallNote;
     window.cycleInvoiceStatus = cycleInvoiceStatus;
+    window.markPeriodAllPaid = markPeriodAllPaid;
     window.copySavedEntry = copySavedEntry;
     window.deleteHistoryEntry = deleteHistoryEntry;
         function printPeriodSettlement(periodKey) {
