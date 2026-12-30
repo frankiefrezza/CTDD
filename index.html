@@ -5502,26 +5502,32 @@
             80%  { transform: scale(1.6); opacity: 0; }
             100% { transform: scale(1.6); opacity: 0; }
         }
-        .alc-new-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            font-size: 9.5px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-            color: #ffffff;
-            box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.45);
+        .alc-corner-tag {
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 24px;
+            height: 24px;
+            border-top-left-radius: var(--radius-lg);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .alc-corner-tag.is-new-corner {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        .alc-corner-tag.is-active-corner {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        .alc-corner-tag.is-resched-corner {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
         }
         .alc-age.is-fresh {
-            color: #0284c7;
+            color: #dc2626;
             font-weight: 700;
         }
         [data-theme="dark"] .alc-age.is-fresh {
-            color: #38bdf8;
+            color: #f87171;
         }
         .active-load-card.alc-v2.is-new {
             animation: alcNewArrive 1.4s ease-out 1;
@@ -9687,7 +9693,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.22 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.29 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -14506,10 +14512,6 @@ RATE: $${rawRate || "0"}`;
             const pillLabel = isPending ? 'Pending' : (isResched ? 'Rescheduled' : 'Active');
 
             const refTs = isPending ? (item.unassignedAt || item.timestamp) : item.timestamp;
-            const refMs = refTs && typeof refTs === 'object' && typeof refTs.seconds === 'number'
-                ? refTs.seconds * 1000
-                : (typeof refTs === 'number' ? refTs : Date.parse(refTs || ''));
-            const isNewLoad = Number.isFinite(refMs) && (Date.now() - refMs) >= -60000 && (Date.now() - refMs) <= 15 * 60 * 1000;
             const elapsedRaw = formatElapsedBadge(refTs);
             const ageText = isPending
                 ? (elapsedRaw === 'Just now' ? 'Just added' : `Sitting ${elapsedRaw.replace(' ago', '')}`)
@@ -14596,6 +14598,8 @@ RATE: $${rawRate || "0"}`;
                 { val: 'POD Sent', label: 'POD' }
             ];
             const currentStageIdx = checkStages.findIndex(s => s.val === item.checkStage);
+            const isDispatched = currentStageIdx >= 0;
+            const isNewLoad = !isPending && !isResched && !isDispatched;
 
             const hasRefRow = item.broker || item.orderNum || item.puNum || (isPending && item.previousUnit && !isUnassignedUnit(item.previousUnit));
             const isExpanded = expandedActiveLoadIds.has(item.id);
@@ -14605,12 +14609,12 @@ RATE: $${rawRate || "0"}`;
 
             return `
                 <div class="active-load-card alc-v2 ${cardClass} ${isNewLoad ? 'is-new' : ''} ${isExpanded ? '' : 'is-collapsed'}" data-load-id="${escapeHtml(item.id)}">
+                    ${isNewLoad ? '<span class="alc-corner-tag is-new-corner" title="New load (awaiting dispatch)" aria-hidden="true"></span>' : (isResched ? '<span class="alc-corner-tag is-resched-corner" title="Rescheduled" aria-hidden="true"></span>' : (!isPending ? '<span class="alc-corner-tag is-active-corner" title="Active" aria-hidden="true"></span>' : ''))}
                     <div class="alc-head-row" onclick="toggleActiveLoadCard('${escapeJsArg(item.id)}')" title="${isExpanded ? 'Click to collapse load details' : 'Click to expand full load details'}">
                         <div style="min-width:0; flex:1;">
-                            <div class="alc-unit-name">${(!isPending && !isResched) ? '<span class="alc-live-beacon" aria-hidden="true"></span>' : ''}${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</div>
+                            <div class="alc-unit-name">${escapeHtml(isPending ? UNASSIGNED_UNIT : item.unit)}</div>
                             <div class="alc-status-age">
                                 ${(isPending || isResched) ? `<span class="alc-status-badge ${pillClass}">${pillLabel}</span>` : ''}
-                                ${isNewLoad ? '<span class="alc-new-badge">New</span>' : ''}
                                 ${(!isExpanded && item.broker) ? `<span class="alc-broker-inline">${escapeHtml(item.broker)}</span>` : ''}
                                 <span class="alc-age ${isNewLoad ? 'is-fresh' : ''}">${ageText}</span>
                             </div>
