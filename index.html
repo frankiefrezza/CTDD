@@ -8508,6 +8508,52 @@
                     </div>
                 </div>
 
+                <!-- VEHICLE INFORMATION -->
+                <div class="profile-section-box">
+                    <div class="profile-section-title">
+                        <span>Vehicle Information</span>
+                    </div>
+                    <div class="grid-3" style="margin-bottom:10px;">
+                        <div class="field">
+                            <label for="dpVehicleType">Vehicle / Van Type</label>
+                            <input type="text" id="dpVehicleType" list="vehicleTypeDatalist" placeholder="e.g. SPRINTER VAN" oninput="this.value = this.value.toUpperCase()">
+                            <datalist id="vehicleTypeDatalist"></datalist>
+                        </div>
+                        <div class="field">
+                            <label for="dpVehicleMake">Make</label>
+                            <input type="text" id="dpVehicleMake" placeholder="e.g. MERCEDES-BENZ" oninput="this.value = this.value.toUpperCase()">
+                        </div>
+                        <div class="field">
+                            <label for="dpVehicleModel">Model</label>
+                            <input type="text" id="dpVehicleModel" placeholder="e.g. SPRINTER 2500" oninput="this.value = this.value.toUpperCase()">
+                        </div>
+                    </div>
+                    <div class="grid-2" style="margin-bottom:10px;">
+                        <div class="field">
+                            <label for="dpVehicleDims">Cargo Dims (L×W×H)</label>
+                            <input type="text" id="dpVehicleDims" placeholder="e.g. 160x54x72">
+                        </div>
+                        <div class="field">
+                            <label for="dpVehiclePayload">Payload (lbs)</label>
+                            <input type="text" id="dpVehiclePayload" placeholder="e.g. 3,500">
+                        </div>
+                    </div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="dpPlateNum">License Plate #</label>
+                            <input type="text" id="dpPlateNum" placeholder="e.g. ABC-1234" oninput="this.value = this.value.toUpperCase()">
+                        </div>
+                        <div class="field">
+                            <label for="dpPlateState">Plate State</label>
+                            <input type="text" id="dpPlateState" maxlength="2" placeholder="NC" oninput="this.value = this.value.toUpperCase()">
+                        </div>
+                        <div class="field">
+                            <label for="dpVin">VIN</label>
+                            <input type="text" id="dpVin" maxlength="17" placeholder="17-character VIN" oninput="this.value = this.value.toUpperCase()">
+                        </div>
+                    </div>
+                </div>
+
                 <!-- DRIVER'S LICENSE / CDL -->
                 <div class="profile-section-box">
                     <div class="profile-section-title">
@@ -9693,7 +9739,7 @@
 
 </div>
 
-<footer id="appFooter" style="display:none;">VERSION 9.29 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
+<footer id="appFooter" style="display:none;">VERSION 9.31 · CONTI TRANS CORE · CTLD v3.1 INTEGRATED · FIREBASE AUTH &amp; CLOUD SYNC</footer>
 
 <script type="module">
         import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -11523,9 +11569,32 @@
         }
     }
 
+    function renderVehicleTypeDatalist() {
+        const dl = document.getElementById('vehicleTypeDatalist');
+        if (!dl) return;
+        const DEFAULT_VEHICLES = [
+            "SPRINTER VAN",
+            "EXTENDED VAN",
+            "CARGO VAN",
+            "BOX TRUCK",
+            "STRAIGHT TRUCK"
+        ];
+        const vehicles = new Set(DEFAULT_VEHICLES);
+        driversList.forEach(d => {
+            const v = String(d?.vehicleType || '').trim().toUpperCase();
+            if (v) vehicles.add(v);
+        });
+        dl.innerHTML = Array.from(vehicles)
+            .sort((a, b) => a.localeCompare(b))
+            .map(v => `<option value="${escapeHtml(v)}"></option>`)
+            .join('');
+    }
+
     async function openDriverProfileModal(driverId = null) {
         const fb = document.getElementById('driverProfileFeedback');
         if (fb) fb.style.display = 'none';
+
+        renderVehicleTypeDatalist();
 
         editingDriverProfileId = driverId || null;
         const drv = driverId ? driversList.find(d => d.id === driverId) : null;
@@ -11551,6 +11620,14 @@
         }
         document.getElementById('dpPhone').value = formatPhoneNumberUS(drv?.phone || '');
         document.getElementById('dpEmail').value = drv?.email || '';
+        document.getElementById('dpVehicleType').value = drv?.vehicleType || '';
+        document.getElementById('dpVehicleMake').value = drv?.vehicleMake || '';
+        document.getElementById('dpVehicleModel').value = drv?.vehicleModel || '';
+        document.getElementById('dpVehicleDims').value = drv?.vehicleDims || '';
+        document.getElementById('dpVehiclePayload').value = drv?.vehiclePayload || '';
+        document.getElementById('dpPlateNum').value = drv?.plateNum || '';
+        document.getElementById('dpPlateState').value = drv?.plateState || '';
+        document.getElementById('dpVin').value = drv?.vin || '';
         document.getElementById('dpLicenseNum').value = drv?.licenseNum || '';
         document.getElementById('dpLicenseState').value = drv?.licenseState || '';
         document.getElementById('dpLicenseExp').value = drv?.licenseExp || '';
@@ -12018,6 +12095,14 @@
             order: existing ? (existing.order ?? maxOrder + 1) : maxOrder + 1,
             phone: formatPhoneNumberUS(document.getElementById('dpPhone').value),
             email: document.getElementById('dpEmail').value.trim(),
+            vehicleType: document.getElementById('dpVehicleType').value.trim().toUpperCase(),
+            vehicleMake: document.getElementById('dpVehicleMake').value.trim().toUpperCase(),
+            vehicleModel: document.getElementById('dpVehicleModel').value.trim().toUpperCase(),
+            vehicleDims: document.getElementById('dpVehicleDims').value.trim(),
+            vehiclePayload: document.getElementById('dpVehiclePayload').value.trim(),
+            plateNum: document.getElementById('dpPlateNum').value.trim().toUpperCase(),
+            plateState: document.getElementById('dpPlateState').value.trim().toUpperCase(),
+            vin: document.getElementById('dpVin').value.trim().toUpperCase(),
             licenseNum: document.getElementById('dpLicenseNum').value.trim().toUpperCase(),
             licenseState: document.getElementById('dpLicenseState').value.trim().toUpperCase(),
             licenseExp: document.getElementById('dpLicenseExp').value || '',
